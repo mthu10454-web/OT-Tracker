@@ -415,6 +415,48 @@
     </div>
 
     <script>
+        const memoryStore = {};
+
+        function safeGetItem(key) {
+            try {
+                if (window.localStorage) {
+                    return window.localStorage.getItem(key);
+                }
+            } catch (_) {}
+            return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+        }
+
+        function safeSetItem(key, value) {
+            try {
+                if (window.localStorage) {
+                    window.localStorage.setItem(key, value);
+                }
+            } catch (_) {}
+            memoryStore[key] = String(value);
+        }
+
+        function safeRemoveItem(key) {
+            try {
+                if (window.localStorage) {
+                    window.localStorage.removeItem(key);
+                }
+            } catch (_) {}
+            delete memoryStore[key];
+        }
+
+        function safeGetAllKeys() {
+            const keys = new Set(Object.keys(memoryStore));
+            try {
+                if (window.localStorage) {
+                    for (let i = 0; i < window.localStorage.length; i++) {
+                        const k = window.localStorage.key(i);
+                        if (k) keys.add(k);
+                    }
+                }
+            } catch (_) {}
+            return Array.from(keys);
+        }
+
         const translations = {
             my: {
                 langLabel: 'ဘာသာစကားရွေးရန်',
@@ -453,28 +495,4 @@
                 pastModalTitle: 'ရက်ဟောင်း မှတ်တမ်းထည့်ရန်',
                 pastModalSubtitle: 'ပြီးခဲ့သည့် ရက်စွဲအလိုက် အလုပ်ဆင်းရက်နှင့် OT ထည့်သွင်းပါ',
                 pastDateLabel: 'ရက်စွဲ ရွေးချယ်ရန်',
-                pastDayLabel: 'အလုပ်ဆင်းရက် (ဥပမာ - 1, 0.5, 0)',
-                pastOtLabel: 'OT နာရီ (ဥပမာ - 3, 1.5, 0)',
-                cancelBtn: 'မလုပ်တော့',
-                pastSaveBtn: 'ထည့်သွင်းမည်',
-                editModalTitle: 'မှတ်တမ်း ပြင်ဆင်ရန်',
-                editDatePrefix: 'ရက်စွဲ: ',
-                editDayLabel: 'အလုပ်ဆင်းရက် (ဥပမာ - 1, 0.5, 0)',
-                editOtLabel: 'OT နာရီ (ဥပမာ - 3, 1.5, 0)',
-                deleteBtn: 'ဖျက်မည်',
-                saveBtn: 'သိမ်းမည်',
-                alertSelectDate: 'ကျေးဇူးပြု၍ ရက်စွဲ ရွေးချယ်ပါ။',
-                confirmOverwrite: (date) => `${date} အတွက် မှတ်တမ်းရှိပြီးသားဖြစ်ပါသည်။ အသစ်ဖြင့် အစားထိုးသိမ်းမလား?\n(OK = အစားထိုးမည် / Cancel = ပေါင်းထည့်မည်)`,
-                confirmDeleteItem: 'ဒီရက်ရဲ့ မှတ်တမ်းကို ဖျက်မှာ သေချာပါသလား?',
-                confirmResetAll: (y, m) => `${y} ခုနှစ်၊ ${m} လ စာရင်းအားလုံးကို ဖျက်မှာ သေချာပါသလား?`
-            },
-            en: {
-                langLabel: 'Select Language',
-                todayPrefix: 'Today: ',
-                installBtn: '📲 Install App',
-                telegramTitle: 'App Download Tutorial',
-                telegramSub: 'Open Telegram Channel',
-                telegramBtn: '✈️ Open Channel',
-                mainLog: '✓ Regular Workday (1 Day)',
-                otSection: '+ Select OT Hours',
-             
+                pastDayLabel: 'အလုပ်ဆင်းရ
