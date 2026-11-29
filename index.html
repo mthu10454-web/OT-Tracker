@@ -131,7 +131,7 @@
             background: #0369a1;
         }
 
-.btn-main { width: 100%; padding: 16px; background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; border-radius: 12px; font-size: 17px; font-weight: 700; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.25); margin-bottom: 20px; cursor: pointer; }
+        .btn-main { width: 100%; padding: 16px; background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; border-radius: 12px; font-size: 17px; font-weight: 700; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.25); margin-bottom: 20px; cursor: pointer; }
         .btn-main:active { transform: scale(0.98); }
         
         .section-title { font-size: 14px; font-weight: 700; color: #475569; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -210,8 +210,7 @@
         .modal-subtitle { font-size: 13px; color: #64748b; margin: 0 0 16px 0; }
         .form-group { margin-bottom: 14px; }
         .form-group label { display: block; font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 6px; }
-
-.form-group input {
+        .form-group input {
             width: 100%;
             padding: 11px 12px;
             border: 1.5px solid #cbd5e1;
@@ -264,7 +263,7 @@
                 <span class="telegram-title" id="telegramTitle">App ဒေါင်းနည်း tutorial</span>
                 <span class="telegram-sub" id="telegramSub">Telegram Channel ထဲ ဝင်ကြည့်ရန်</span>
             </div>
-            <a href="https://t.me/kankaung183007" target="_blank" rel="noopener noreferrer" class="btn-telegram" id="telegramBtn">
+            <a href="https://t.me/your_channel_username" target="_blank" rel="noopener noreferrer" class="btn-telegram" id="telegramBtn">
                 ✈️ Channel ဖွင့်မည်
             </a>
         </div>
@@ -299,7 +298,7 @@
             </div>
         </div>
 
-<div class="section-title">
+        <div class="section-title">
             <span id="historySectionTitle">ရက်အလိုက် မှတ်တမ်းများ</span>
             <button type="button" class="btn-add-past" id="btnAddPast" onclick="openPastModal()">+ ရက်ဟောင်းထည့်မည်</button>
         </div>
@@ -380,12 +379,11 @@
                     '2.5': '+ 2 နာရီခွဲ',
                     '3': '+ 3 နာရီ',
                     '3.5': '+ 3 နာရီခွဲ',
-
-'4': '+ 4 နာရီ',
+                    '4': '+ 4 နာရီ',
                     '4.5': '+ 4 နာရီခွဲ',
                     '5': '+ 5 နာရီ'
                 },
-                monthTitle: (y, m) => ${y} ခုနှစ်၊ ${m} လပိုင်း စာရင်း,
+                monthTitle: (y, m) => `${y} ခုနှစ်၊ ${m} လပိုင်း စာရင်း`,
                 totalDaysLabel: 'အလုပ်ဆင်းရက်',
                 totalOtLabel: 'OT စုစုပေါင်း',
                 dayUnit: 'ရက်',
@@ -393,7 +391,7 @@
                 historySection: 'ရက်အလိုက် မှတ်တမ်းများ',
                 addPastBtn: '+ ရက်ဟောင်းထည့်မည်',
                 noLogs: 'မှတ်တမ်း မရှိသေးပါ။',
-                historyItem: (date, day, ot) => 📅 <b>${date}</b> — အလုပ်: ${day} ရက် | OT: ${ot} နာရီ,
+                historyItem: (date, day, ot) => `📅 <b>${date}</b> — အလုပ်: ${day} ရက် | OT: ${ot} နာရီ`,
                 editTitleAttr: 'ပြင်ဆင်ရန်',
                 resetBtn: 'စာရင်းအားလုံး ဖျက်မည် (Reset)',
                 pastModalTitle: 'ရက်ဟောင်း မှတ်တမ်းထည့်ရန်',
@@ -410,7 +408,7 @@
                 deleteBtn: 'ဖျက်မည်',
                 saveBtn: 'သိမ်းမည်',
                 alertSelectDate: 'ကျေးဇူးပြု၍ ရက်စွဲ ရွေးချယ်ပါ။',
-                confirmOverwrite: (date) => ${date} အတွက် မှတ်တမ်းရှိပြီးသားဖြစ်ပါသည်။ အသစ်ဖြင့် အစားထိုးသိမ်းမလား?\n(OK = အစားထိုးမည် / Cancel = ပေါင်းထည့်မည်),
+                confirmOverwrite: (date) => `${date} အတွက် မှတ်တမ်းရှိပြီးသားဖြစ်ပါသည်။ အသစ်ဖြင့် အစားထိုးသိမ်းမလား?\n(OK = အစားထိုးမည် / Cancel = ပေါင်းထည့်မည်)`,
                 confirmDeleteItem: 'ဒီရက်ရဲ့ မှတ်တမ်းကို ဖျက်မှာ သေချာပါသလား?',
                 confirmResetAll: 'ယခုလ စာရင်းအားလုံးကို ဖျက်မှာ သေချာပါသလား?'
             },
@@ -434,7 +432,7 @@
                     '4.5': '+ 4.5 hrs',
                     '5': '+ 5 hrs'
                 },
-                monthTitle: (y, m) => ${y}-${String(m).padStart(2, '0')} Summary,
+                monthTitle: (y, m) => `${y}-${String(m).padStart(2, '0')} Summary`,
                 totalDaysLabel: 'Workdays',
                 totalOtLabel: 'Total OT',
                 dayUnit: 'days',
@@ -442,7 +440,7 @@
                 historySection: 'Daily Logs',
                 addPastBtn: '+ Add Past Date',
                 noLogs: 'No records yet.',
-                historyItem: (date, day, ot) => 📅 <b>${date}</b> — Work: ${day} d | OT: ${ot} h,
+                historyItem: (date, day, ot) => `📅 <b>${date}</b> — Work: ${day} d | OT: ${ot} h`,
                 editTitleAttr: 'Edit',
                 resetBtn: 'Reset All Records',
                 pastModalTitle: 'Add Past Date Record',
@@ -456,16 +454,298 @@
                 editDatePrefix: 'Date: ',
                 editDayLabel: 'Workdays (e.g., 1, 0.5, 0)',
                 editOtLabel: 'OT Hours (e.g., 3, 1.5, 0)',
-
-deleteBtn: 'Delete',
+                deleteBtn: 'Delete',
                 saveBtn: 'Save',
                 alertSelectDate: 'Please select a date.',
-                confirmOverwrite: (date) => A record already exists for ${date}. Overwrite with new values?\n(OK = Overwrite / Cancel = Add to existing),
+                confirmOverwrite: (date) => `A record already exists for ${date}. Overwrite with new values?\n(OK = Overwrite / Cancel = Add to existing)`,
                 confirmDeleteItem: 'Are you sure you want to delete this day’s record?',
                 confirmResetAll: 'Are you sure you want to delete all records for this month?'
             }
         };
 
-        let currentLang = localSto
+        let currentLang = localStorage.getItem('appLang') || 'my';
 
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = now.getMonth() + 1;
+        const todayStr = year + '-' + String(month).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
 
+        let storageKey = 'historyLogs_' + year + '_' + month;
+        let historyLogs = JSON.parse(localStorage.getItem(storageKey)) || [];
+        let editingIndex = null;
+
+        function applyLanguageUI() {
+            const t = translations[currentLang] || translations.my;
+            document.documentElement.lang = currentLang;
+
+            document.getElementById('btnLangMy').classList.toggle('active', currentLang === 'my');
+            document.getElementById('btnLangEn').classList.toggle('active', currentLang === 'en');
+
+            document.getElementById('langSelectLabel').innerText = t.langLabel;
+            document.getElementById('currentDateDisplay').innerText = `${t.todayPrefix}${todayStr}`;
+            document.getElementById('installAppBtn').innerText = t.installBtn;
+
+            document.getElementById('telegramTitle').innerText = t.telegramTitle;
+            document.getElementById('telegramSub').innerText = t.telegramSub;
+            document.getElementById('telegramBtn').innerText = t.telegramBtn;
+
+            document.getElementById('btnMainLog').innerText = t.mainLog;
+            document.getElementById('otSectionTitle').innerText = t.otSection;
+
+            document.querySelectorAll('.btn-ot[data-ot]').forEach(btn => {
+                const key = btn.getAttribute('data-ot');
+                if (t.otButtons[key]) {
+                    btn.innerText = t.otButtons[key];
+                }
+            });
+
+            document.getElementById('monthTitle').innerText = t.monthTitle(year, month);
+            document.getElementById('labelTotalDays').innerText = t.totalDaysLabel;
+            document.getElementById('labelTotalOt').innerText = t.totalOtLabel;
+            document.getElementById('historySectionTitle').innerText = t.historySection;
+            document.getElementById('btnAddPast').innerText = t.addPastBtn;
+            document.getElementById('btnReset').innerText = t.resetBtn;
+
+            // Past Modal
+            document.getElementById('pastModalTitle').innerText = t.pastModalTitle;
+            document.getElementById('pastModalSubtitle').innerText = t.pastModalSubtitle;
+            document.getElementById('pastDateLabel').innerText = t.pastDateLabel;
+            document.getElementById('pastDayLabel').innerText = t.pastDayLabel;
+            document.getElementById('pastOtLabel').innerText = t.pastOtLabel;
+            document.getElementById('pastCancelBtn').innerText = t.cancelBtn;
+            document.getElementById('pastSaveBtn').innerText = t.pastSaveBtn;
+
+            // Edit Modal
+            document.getElementById('editModalTitle').innerText = t.editModalTitle;
+            document.getElementById('editDayLabel').innerText = t.editDayLabel;
+            document.getElementById('editOtInputLabel').innerText = t.editOtLabel;
+            document.getElementById('editDeleteBtn').innerText = t.deleteBtn;
+            document.getElementById('editCancelBtn').innerText = t.cancelBtn;
+            document.getElementById('editSaveBtn').innerText = t.saveBtn;
+
+            if (editingIndex !== null && historyLogs[editingIndex]) {
+                document.getElementById('editDateLabel').innerText = `${t.editDatePrefix}${historyLogs[editingIndex].date}`;
+            }
+
+            updateDisplay();
+        }
+
+        function setLanguage(lang) {
+            if (!translations[lang]) return;
+            currentLang = lang;
+            localStorage.setItem('appLang', lang);
+            applyLanguageUI();
+        }
+
+        function sortLogsByDateDesc() {
+            historyLogs.sort(function(a, b) {
+                return b.date.localeCompare(a.date);
+            });
+        }
+
+        function calculateTotals() {
+            let d = 0;
+            let o = 0;
+            historyLogs.forEach(function(log) {
+                d += Number(log.day) || 0;
+                o += Number(log.ot) || 0;
+            });
+            return { d: d, o: o };
+        }
+
+        function updateDisplay() {
+            const t = translations[currentLang] || translations.my;
+            let totals = calculateTotals();
+            document.getElementById('totalDays').innerText = `${totals.d} ${t.dayUnit}`;
+            document.getElementById('totalOt').innerText = `${totals.o} ${t.hourUnit}`;
+
+            const historyDiv = document.getElementById('logHistory');
+            if (historyLogs.length === 0) {
+                historyDiv.innerHTML = `<div style="text-align:center; padding: 10px;">${t.noLogs}</div>`;
+            } else {
+                let htmlContent = '';
+                for (let i = 0; i < historyLogs.length; i++) {
+                    let log = historyLogs[i];
+                    htmlContent += `
+                        <div class="history-item">
+                            <span class="history-text">${t.historyItem(log.date, log.day, log.ot)}</span>
+                            <button type="button" class="btn-edit" onclick="openEditModal(${i})" title="${t.editTitleAttr}">✏️</button>
+                        </div>
+                    `;
+                }
+                historyDiv.innerHTML = htmlContent;
+            }
+        }
+
+        function upsertAttendance(targetDate, addDay, addOt, isOverwrite) {
+            let existingLog = null;
+            for (let i = 0; i < historyLogs.length; i++) {
+                if (historyLogs[i].date === targetDate) {
+                    existingLog = historyLogs[i];
+                    break;
+                }
+            }
+
+            if (existingLog) {
+                if (isOverwrite) {
+                    existingLog.day = Number(addDay) || 0;
+                    existingLog.ot = Number(addOt) || 0;
+                } else {
+                    if (addDay > 0) {
+                        existingLog.day = (Number(existingLog.day) || 0) + addDay;
+                    }
+                    if (addOt > 0) {
+                        existingLog.ot = (Number(existingLog.ot) || 0) + addOt;
+                    }
+                }
+            } else {
+                historyLogs.push({
+                    date: targetDate,
+                    day: Number(addDay) || 0,
+                    ot: Number(addOt) || 0
+                });
+            }
+
+            sortLogsByDateDesc();
+            localStorage.setItem(storageKey, JSON.stringify(historyLogs));
+            updateDisplay();
+        }
+
+        function logAttendance(addDay, addOt) {
+            upsertAttendance(todayStr, addDay, addOt, false);
+        }
+
+        /* Past Date Modal Functions */
+        function openPastModal() {
+            const monthStart = year + '-' + String(month).padStart(2, '0') + '-01';
+            const dateInput = document.getElementById('pastDateInput');
+            dateInput.min = monthStart;
+            dateInput.max = todayStr;
+            dateInput.value = todayStr;
+            document.getElementById('pastDayInput').value = 1;
+            document.getElementById('pastOtInput').value = 0;
+            document.getElementById('pastModal').classList.add('active');
+        }
+
+        function closePastModal() {
+            document.getElementById('pastModal').classList.remove('active');
+        }
+
+        function savePastLog() {
+            const t = translations[currentLang] || translations.my;
+            const selectedDate = document.getElementById('pastDateInput').value;
+            if (!selectedDate) {
+                alert(t.alertSelectDate);
+                return;
+            }
+            const dayVal = parseFloat(document.getElementById('pastDayInput').value);
+            const otVal = parseFloat(document.getElementById('pastOtInput').value);
+
+            const cleanDay = isNaN(dayVal) ? 0 : dayVal;
+            const cleanOt = isNaN(otVal) ? 0 : otVal;
+
+            const hasExisting = historyLogs.some(item => item.date === selectedDate);
+            if (hasExisting) {
+                const replaceConfirm = confirm(t.confirmOverwrite(selectedDate));
+                upsertAttendance(selectedDate, cleanDay, cleanOt, replaceConfirm);
+            } else {
+                upsertAttendance(selectedDate, cleanDay, cleanOt, true);
+            }
+
+            closePastModal();
+        }
+
+        /* Edit Modal Functions */
+        function openEditModal(index) {
+            const t = translations[currentLang] || translations.my;
+            editingIndex = index;
+            const log = historyLogs[index];
+            document.getElementById('editDateLabel').innerText = `${t.editDatePrefix}${log.date}`;
+            document.getElementById('editDayInput').value = log.day;
+            document.getElementById('editOtInput').value = log.ot;
+            document.getElementById('editModal').classList.add('active');
+        }
+
+        function closeEditModal() {
+            editingIndex = null;
+            document.getElementById('editModal').classList.remove('active');
+        }
+
+        function saveEditLog() {
+            if (editingIndex === null) return;
+            const newDay = parseFloat(document.getElementById('editDayInput').value);
+            const newOt = parseFloat(document.getElementById('editOtInput').value);
+
+            historyLogs[editingIndex].day = isNaN(newDay) ? 0 : newDay;
+            historyLogs[editingIndex].ot = isNaN(newOt) ? 0 : newOt;
+
+            sortLogsByDateDesc();
+            localStorage.setItem(storageKey, JSON.stringify(historyLogs));
+            updateDisplay();
+            closeEditModal();
+        }
+
+        function deleteLogItem() {
+            const t = translations[currentLang] || translations.my;
+            if (editingIndex === null) return;
+            if (confirm(t.confirmDeleteItem)) {
+                historyLogs.splice(editingIndex, 1);
+                localStorage.setItem(storageKey, JSON.stringify(historyLogs));
+                updateDisplay();
+                closeEditModal();
+            }
+        }
+
+        function resetData() {
+            const t = translations[currentLang] || translations.my;
+            if (confirm(t.confirmResetAll)) {
+                localStorage.removeItem(storageKey);
+                historyLogs = [];
+                updateDisplay();
+            }
+        }
+
+        // Close modal when clicking outside card
+        document.getElementById('editModal').addEventListener('click', function(e) {
+            if (e.target === this) closeEditModal();
+        });
+        document.getElementById('pastModal').addEventListener('click', function(e) {
+            if (e.target === this) closePastModal();
+        });
+
+        // Initial Language & Display Render
+        applyLanguageUI();
+
+        // In-app Install Prompt
+        let deferredPrompt = null;
+        const installAppBtn = document.getElementById('installAppBtn');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installAppBtn.style.display = 'block';
+        });
+
+        installAppBtn.addEventListener('click', async () => {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            installAppBtn.style.display = 'none';
+        });
+
+        window.addEventListener('appinstalled', () => {
+            installAppBtn.style.display = 'none';
+            deferredPrompt = null;
+        });
+    </script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js');
+        });
+      }
+    </script>
+
+</body>
+</html>
