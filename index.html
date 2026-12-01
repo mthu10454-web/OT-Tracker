@@ -3,7 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OT & Attendance Tracker</title>
+
+    <!-- Primary SEO Meta Tags -->
+    <title>OAKKER KYAW - OT & Attendance Tracker (အလုပ်ဆင်းရက်နှင့် OT မှတ်တမ်း)</title>
+    <meta name="title" content="OAKKER KYAW - OT & Attendance Tracker (အလုပ်ဆင်းရက်နှင့် OT မှတ်တမ်း)">
+    <meta name="description" content="နေ့စဉ် အလုပ်ဆင်းရက်နှင့် အချိန်ပို (OT) နာရီများကို လအလိုက် လွယ်ကူစွာ မှတ်သားတွက်ချက်နိုင်သော အခမဲ့ Web App (OAKKER KYAW OT & Attendance Tracker)။">
+    <meta name="keywords" content="OAKKER KYAW, OT Tracker, Attendance Tracker, အလုပ်ဆင်းရက်မှတ်တမ်း, OT မှတ်တမ်း, အချိန်ပိုတွက်စက်">
+    <meta name="author" content="OAKKER KYAW">
+    <meta name="robots" content="index, follow">
+
+    <!-- Google Search Console Verification Tag (သင့် Verification Code ကို အစားထိုးထည့်ပါ) -->
+    <meta name="google-site-verification" content="YOUR_GOOGLE_VERIFICATION_CODE" />
+
+    <!-- Open Graph / Facebook / Telegram Link Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="OAKKER KYAW - OT & Attendance Tracker">
+    <meta property="og:description" content="နေ့စဉ် အလုပ်ဆင်းရက်နှင့် OT နာရီများကို လအလိုက် လွယ်ကူစွာ မှတ်သားတွက်ချက်နိုင်သော App။">
+
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#2563eb">
 
@@ -153,10 +169,121 @@
         .btn-ot.span-2 { grid-column: span 2; }
         
         .summary-box { background: #f8fafc; border-radius: 12px; padding: 15px; border: 1px solid #e2e8f0; margin-bottom: 20px; }
+        .month-filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .month-select {
+            flex: 1;
+            min-width: 140px;
+            padding: 7px 10px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .btn-current-month {
+            padding: 7px 10px;
+            background: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-current-month:active {
+            background: #2563eb;
+            color: #ffffff;
+        }
+        .viewing-note {
+            font-size: 12px;
+            color: #0369a1;
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 8px;
+            padding: 6px 10px;
+            margin-bottom: 8px;
+            display: none;
+        }
+        .viewing-note.active {
+            display: block;
+        }
+
         .summary-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 15px; border-bottom: 1px dashed #cbd5e1; }
         .summary-row:last-child { border-bottom: none; }
         .summary-label { color: #475569; }
         .summary-val { font-weight: 700; color: #0f172a; }
+
+        /* Salary Calculator Section */
+        .salary-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 12px;
+        }
+        .salary-header {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .rate-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .rate-field label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+        .rate-field input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #0f172a;
+            background: #f8fafc;
+        }
+        .rate-field input:focus {
+            outline: none;
+            border-color: #2563eb;
+            background: #ffffff;
+        }
+        .salary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 13px;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+        .salary-row:last-child {
+            border-bottom: none;
+            padding-top: 8px;
+            font-size: 15px;
+        }
+        .salary-total-val {
+            font-weight: 800;
+            color: #059669;
+        }
         
         .history-box { max-height: 220px; overflow-y: auto; background: #fafafa; border-radius: 10px; padding: 10px; border: 1px solid #f1f5f9; font-size: 13px; color: #64748b; }
         .history-item {
@@ -287,6 +414,11 @@
         </div>
 
         <div class="summary-box">
+            <div class="month-filter-bar">
+                <select id="monthSelector" class="month-select" onchange="selectMonth(this.value)" aria-label="Select month"></select>
+                <button type="button" class="btn-current-month" id="btnCurrentMonth" onclick="goToCurrentMonth()">ယခုလသို့</button>
+            </div>
+            <div class="viewing-note" id="viewingArchiveNote"></div>
             <div class="section-title" id="monthTitle" style="margin-top: 0;">ဒီလ စုစုပေါင်း စာရင်း</div>
             <div class="summary-row">
                 <span class="summary-label" id="labelTotalDays">အလုပ်ဆင်းရက်</span>
@@ -295,6 +427,35 @@
             <div class="summary-row">
                 <span class="summary-label" id="labelTotalOt">OT စုစုပေါင်း</span>
                 <span class="summary-val" id="totalOt">0 နာရီ</span>
+            </div>
+
+            <!-- Salary Calculator -->
+            <div class="salary-box">
+                <div class="salary-header">
+                    <span id="salaryCalcTitle">💰 လစာ ခန့်မှန်းတွက်ချက်မှု</span>
+                </div>
+                <div class="rate-grid">
+                    <div class="rate-field">
+                        <label for="dailyRateInput" id="dailyRateLabel">၁ ရက်စာ လုပ်ခ</label>
+                        <input type="number" id="dailyRateInput" min="0" step="any" placeholder="0" oninput="updateSalaryRates()">
+                    </div>
+                    <div class="rate-field">
+                        <label for="otRateInput" id="otRateLabel">၁ နာရီစာ OT နှုန်း</label>
+                        <input type="number" id="otRateInput" min="0" step="any" placeholder="0" oninput="updateSalaryRates()">
+                    </div>
+                </div>
+                <div class="salary-row">
+                    <span class="summary-label" id="labelRegularPay">ပုံမှန်ရက် လုပ်ခ</span>
+                    <span class="summary-val" id="regularPayVal">0</span>
+                </div>
+                <div class="salary-row">
+                    <span class="summary-label" id="labelOtPay">OT လုပ်ခ</span>
+                    <span class="summary-val" id="otPayVal">0</span>
+                </div>
+                <div class="salary-row">
+                    <span class="summary-label" id="labelTotalPay" style="font-weight:700; color:#0f172a;">စုစုပေါင်း လစာ</span>
+                    <span class="salary-total-val" id="totalPayVal">0</span>
+                </div>
             </div>
         </div>
 
@@ -362,6 +523,48 @@
     </div>
 
     <script>
+        const memoryStore = {};
+
+        function safeGetItem(key) {
+            try {
+                if (window.localStorage) {
+                    return window.localStorage.getItem(key);
+                }
+            } catch (_) {}
+            return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+        }
+
+        function safeSetItem(key, value) {
+            try {
+                if (window.localStorage) {
+                    window.localStorage.setItem(key, value);
+                }
+            } catch (_) {}
+            memoryStore[key] = String(value);
+        }
+
+        function safeRemoveItem(key) {
+            try {
+                if (window.localStorage) {
+                    window.localStorage.removeItem(key);
+                }
+            } catch (_) {}
+            delete memoryStore[key];
+        }
+
+        function safeGetAllKeys() {
+            const keys = new Set(Object.keys(memoryStore));
+            try {
+                if (window.localStorage) {
+                    for (let i = 0; i < window.localStorage.length; i++) {
+                        const k = window.localStorage.key(i);
+                        if (k) keys.add(k);
+                    }
+                }
+            } catch (_) {}
+            return Array.from(keys);
+        }
+
         const translations = {
             my: {
                 langLabel: 'ဘာသာစကားရွေးရန်',
@@ -383,11 +586,20 @@
                     '4.5': '+ 4 နာရီခွဲ',
                     '5': '+ 5 နာရီ'
                 },
+                currentMonthBtn: 'ယခုလသို့',
+                monthOption: (y, m, isCurrent) => isCurrent ? `${y} ခုနှစ်၊ ${m} လ (ယခုလ)` : `${y} ခုနှစ်၊ ${m} လ (မှတ်တမ်းဟောင်း)`,
+                viewingArchiveNote: (y, m) => `${y} ခုနှစ်၊ ${m} လ မှတ်တမ်းကို ကြည့်နေပါသည်။ (အသစ်မှတ်ရန် ယခုလသို့ ပြန်သွားပါ)`,
                 monthTitle: (y, m) => `${y} ခုနှစ်၊ ${m} လပိုင်း စာရင်း`,
                 totalDaysLabel: 'အလုပ်ဆင်းရက်',
                 totalOtLabel: 'OT စုစုပေါင်း',
                 dayUnit: 'ရက်',
                 hourUnit: 'နာရီ',
+                salaryCalcTitle: '💰 လစာ ခန့်မှန်းတွက်ချက်မှု',
+                dailyRateLabel: '၁ ရက်စာ လုပ်ခ',
+                otRateLabel: '၁ နာရီစာ OT နှုန်း',
+                regularPayLabel: 'ပုံမှန်ရက် လုပ်ခ',
+                otPayLabel: 'OT လုပ်ခ',
+                totalPayLabel: 'စုစုပေါင်း လစာ',
                 historySection: 'ရက်အလိုက် မှတ်တမ်းများ',
                 addPastBtn: '+ ရက်ဟောင်းထည့်မည်',
                 noLogs: 'မှတ်တမ်း မရှိသေးပါ။',
@@ -410,7 +622,7 @@
                 alertSelectDate: 'ကျေးဇူးပြု၍ ရက်စွဲ ရွေးချယ်ပါ။',
                 confirmOverwrite: (date) => `${date} အတွက် မှတ်တမ်းရှိပြီးသားဖြစ်ပါသည်။ အသစ်ဖြင့် အစားထိုးသိမ်းမလား?\n(OK = အစားထိုးမည် / Cancel = ပေါင်းထည့်မည်)`,
                 confirmDeleteItem: 'ဒီရက်ရဲ့ မှတ်တမ်းကို ဖျက်မှာ သေချာပါသလား?',
-                confirmResetAll: 'ယခုလ စာရင်းအားလုံးကို ဖျက်မှာ သေချာပါသလား?'
+                confirmResetAll: (y, m) => `${y} ခုနှစ်၊ ${m} လ စာရင်းအားလုံးကို ဖျက်မှာ သေချာပါသလား?`
             },
             en: {
                 langLabel: 'Select Language',
@@ -432,11 +644,20 @@
                     '4.5': '+ 4.5 hrs',
                     '5': '+ 5 hrs'
                 },
+                currentMonthBtn: 'Current Month',
+                monthOption: (y, m, isCurrent) => isCurrent ? `${y}-${String(m).padStart(2, '0')} (Current)` : `${y}-${String(m).padStart(2, '0')} (Saved)`,
+                viewingArchiveNote: (y, m) => `Viewing saved records for ${y}-${String(m).padStart(2, '0')}. Switch to Current Month to log new entries.`,
                 monthTitle: (y, m) => `${y}-${String(m).padStart(2, '0')} Summary`,
                 totalDaysLabel: 'Workdays',
                 totalOtLabel: 'Total OT',
                 dayUnit: 'days',
                 hourUnit: 'hrs',
+                salaryCalcTitle: '💰 Estimated Salary',
+                dailyRateLabel: 'Daily Rate',
+                otRateLabel: 'OT Rate / hr',
+                regularPayLabel: 'Regular Pay',
+                otPayLabel: 'OT Pay',
+                totalPayLabel: 'Total Estimated Pay',
                 historySection: 'Daily Logs',
                 addPastBtn: '+ Add Past Date',
                 noLogs: 'No records yet.',
@@ -459,293 +680,54 @@
                 alertSelectDate: 'Please select a date.',
                 confirmOverwrite: (date) => `A record already exists for ${date}. Overwrite with new values?\n(OK = Overwrite / Cancel = Add to existing)`,
                 confirmDeleteItem: 'Are you sure you want to delete this day’s record?',
-                confirmResetAll: 'Are you sure you want to delete all records for this month?'
+                confirmResetAll: (y, m) => `Are you sure you want to delete all records for ${y}-${String(m).padStart(2, '0')}?`
             }
         };
 
-        let currentLang = localStorage.getItem('appLang') || 'my';
+        let currentLang = safeGetItem('appLang') || 'my';
+        let dailyRate = parseFloat(safeGetItem('dailyRate')) || 0;
+        let otRate = parseFloat(safeGetItem('otRate')) || 0;
 
         const now = new Date();
-        const year = now.getFullYear();
-        const month = now.getMonth() + 1;
-        const todayStr = year + '-' + String(month).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+        const currentYear = now.getFullYear();
+        const currentMonth = now.getMonth() + 1;
+        const todayStr = currentYear + '-' + String(currentMonth).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
 
-        let storageKey = 'historyLogs_' + year + '_' + month;
-        let historyLogs = JSON.parse(localStorage.getItem(storageKey)) || [];
+        let viewedYear = currentYear;
+        let viewedMonth = currentMonth;
+
+        function getStorageKeyFor(y, m) {
+            return 'historyLogs_' + y + '_' + m;
+        }
+
+        function loadLogsFor(y, m) {
+            try {
+                const raw = safeGetItem(getStorageKeyFor(y, m));
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function saveLogsFor(y, m, logs) {
+            safeSetItem(getStorageKeyFor(y, m), JSON.stringify(logs));
+        }
+
+        let historyLogs = loadLogsFor(viewedYear, viewedMonth);
         let editingIndex = null;
 
-        function applyLanguageUI() {
-            const t = translations[currentLang] || translations.my;
-            document.documentElement.lang = currentLang;
+        function formatMoney(num) {
+            const val = Number(num) || 0;
+            return val.toLocaleString(undefined, { maximumFractionDigits: 2 });
+        }
 
-            document.getElementById('btnLangMy').classList.toggle('active', currentLang === 'my');
-            document.getElementById('btnLangEn').classList.toggle('active', currentLang === 'en');
-
-            document.getElementById('langSelectLabel').innerText = t.langLabel;
-            document.getElementById('currentDateDisplay').innerText = `${t.todayPrefix}${todayStr}`;
-            document.getElementById('installAppBtn').innerText = t.installBtn;
-
-            document.getElementById('telegramTitle').innerText = t.telegramTitle;
-            document.getElementById('telegramSub').innerText = t.telegramSub;
-            document.getElementById('telegramBtn').innerText = t.telegramBtn;
-
-            document.getElementById('btnMainLog').innerText = t.mainLog;
-            document.getElementById('otSectionTitle').innerText = t.otSection;
-
-            document.querySelectorAll('.btn-ot[data-ot]').forEach(btn => {
-                const key = btn.getAttribute('data-ot');
-                if (t.otButtons[key]) {
-                    btn.innerText = t.otButtons[key];
-                }
-            });
-
-            document.getElementById('monthTitle').innerText = t.monthTitle(year, month);
-            document.getElementById('labelTotalDays').innerText = t.totalDaysLabel;
-            document.getElementById('labelTotalOt').innerText = t.totalOtLabel;
-            document.getElementById('historySectionTitle').innerText = t.historySection;
-            document.getElementById('btnAddPast').innerText = t.addPastBtn;
-            document.getElementById('btnReset').innerText = t.resetBtn;
-
-            // Past Modal
-            document.getElementById('pastModalTitle').innerText = t.pastModalTitle;
-            document.getElementById('pastModalSubtitle').innerText = t.pastModalSubtitle;
-            document.getElementById('pastDateLabel').innerText = t.pastDateLabel;
-            document.getElementById('pastDayLabel').innerText = t.pastDayLabel;
-            document.getElementById('pastOtLabel').innerText = t.pastOtLabel;
-            document.getElementById('pastCancelBtn').innerText = t.cancelBtn;
-            document.getElementById('pastSaveBtn').innerText = t.pastSaveBtn;
-
-            // Edit Modal
-            document.getElementById('editModalTitle').innerText = t.editModalTitle;
-            document.getElementById('editDayLabel').innerText = t.editDayLabel;
-            document.getElementById('editOtInputLabel').innerText = t.editOtLabel;
-            document.getElementById('editDeleteBtn').innerText = t.deleteBtn;
-            document.getElementById('editCancelBtn').innerText = t.cancelBtn;
-            document.getElementById('editSaveBtn').innerText = t.saveBtn;
-
-            if (editingIndex !== null && historyLogs[editingIndex]) {
-                document.getElementById('editDateLabel').innerText = `${t.editDatePrefix}${historyLogs[editingIndex].date}`;
-            }
-
+        function updateSalaryRates() {
+            const dVal = parseFloat(document.getElementById('dailyRateInput').value);
+            const oVal = parseFloat(document.getElementById('otRateInput').value);
+            dailyRate = isNaN(dVal) || dVal < 0 ? 0 : dVal;
+            otRate = isNaN(oVal) || oVal < 0 ? 0 : oVal;
+            safeSetItem('dailyRate', String(dailyRate));
+            safeSetItem('otRate', String(otRate));
             updateDisplay();
         }
-
-        function setLanguage(lang) {
-            if (!translations[lang]) return;
-            currentLang = lang;
-            localStorage.setItem('appLang', lang);
-            applyLanguageUI();
-        }
-
-        function sortLogsByDateDesc() {
-            historyLogs.sort(function(a, b) {
-                return b.date.localeCompare(a.date);
-            });
-        }
-
-        function calculateTotals() {
-            let d = 0;
-            let o = 0;
-            historyLogs.forEach(function(log) {
-                d += Number(log.day) || 0;
-                o += Number(log.ot) || 0;
-            });
-            return { d: d, o: o };
-        }
-
-        function updateDisplay() {
-            const t = translations[currentLang] || translations.my;
-            let totals = calculateTotals();
-            document.getElementById('totalDays').innerText = `${totals.d} ${t.dayUnit}`;
-            document.getElementById('totalOt').innerText = `${totals.o} ${t.hourUnit}`;
-
-            const historyDiv = document.getElementById('logHistory');
-            if (historyLogs.length === 0) {
-                historyDiv.innerHTML = `<div style="text-align:center; padding: 10px;">${t.noLogs}</div>`;
-            } else {
-                let htmlContent = '';
-                for (let i = 0; i < historyLogs.length; i++) {
-                    let log = historyLogs[i];
-                    htmlContent += `
-                        <div class="history-item">
-                            <span class="history-text">${t.historyItem(log.date, log.day, log.ot)}</span>
-                            <button type="button" class="btn-edit" onclick="openEditModal(${i})" title="${t.editTitleAttr}">✏️</button>
-                        </div>
-                    `;
-                }
-                historyDiv.innerHTML = htmlContent;
-            }
-        }
-
-        function upsertAttendance(targetDate, addDay, addOt, isOverwrite) {
-            let existingLog = null;
-            for (let i = 0; i < historyLogs.length; i++) {
-                if (historyLogs[i].date === targetDate) {
-                    existingLog = historyLogs[i];
-                    break;
-                }
-            }
-
-            if (existingLog) {
-                if (isOverwrite) {
-                    existingLog.day = Number(addDay) || 0;
-                    existingLog.ot = Number(addOt) || 0;
-                } else {
-                    if (addDay > 0) {
-                        existingLog.day = (Number(existingLog.day) || 0) + addDay;
-                    }
-                    if (addOt > 0) {
-                        existingLog.ot = (Number(existingLog.ot) || 0) + addOt;
-                    }
-                }
-            } else {
-                historyLogs.push({
-                    date: targetDate,
-                    day: Number(addDay) || 0,
-                    ot: Number(addOt) || 0
-                });
-            }
-
-            sortLogsByDateDesc();
-            localStorage.setItem(storageKey, JSON.stringify(historyLogs));
-            updateDisplay();
-        }
-
-        function logAttendance(addDay, addOt) {
-            upsertAttendance(todayStr, addDay, addOt, false);
-        }
-
-        /* Past Date Modal Functions */
-        function openPastModal() {
-            const monthStart = year + '-' + String(month).padStart(2, '0') + '-01';
-            const dateInput = document.getElementById('pastDateInput');
-            dateInput.min = monthStart;
-            dateInput.max = todayStr;
-            dateInput.value = todayStr;
-            document.getElementById('pastDayInput').value = 1;
-            document.getElementById('pastOtInput').value = 0;
-            document.getElementById('pastModal').classList.add('active');
-        }
-
-        function closePastModal() {
-            document.getElementById('pastModal').classList.remove('active');
-        }
-
-        function savePastLog() {
-            const t = translations[currentLang] || translations.my;
-            const selectedDate = document.getElementById('pastDateInput').value;
-            if (!selectedDate) {
-                alert(t.alertSelectDate);
-                return;
-            }
-            const dayVal = parseFloat(document.getElementById('pastDayInput').value);
-            const otVal = parseFloat(document.getElementById('pastOtInput').value);
-
-            const cleanDay = isNaN(dayVal) ? 0 : dayVal;
-            const cleanOt = isNaN(otVal) ? 0 : otVal;
-
-            const hasExisting = historyLogs.some(item => item.date === selectedDate);
-            if (hasExisting) {
-                const replaceConfirm = confirm(t.confirmOverwrite(selectedDate));
-                upsertAttendance(selectedDate, cleanDay, cleanOt, replaceConfirm);
-            } else {
-                upsertAttendance(selectedDate, cleanDay, cleanOt, true);
-            }
-
-            closePastModal();
-        }
-
-        /* Edit Modal Functions */
-        function openEditModal(index) {
-            const t = translations[currentLang] || translations.my;
-            editingIndex = index;
-            const log = historyLogs[index];
-            document.getElementById('editDateLabel').innerText = `${t.editDatePrefix}${log.date}`;
-            document.getElementById('editDayInput').value = log.day;
-            document.getElementById('editOtInput').value = log.ot;
-            document.getElementById('editModal').classList.add('active');
-        }
-
-        function closeEditModal() {
-            editingIndex = null;
-            document.getElementById('editModal').classList.remove('active');
-        }
-
-        function saveEditLog() {
-            if (editingIndex === null) return;
-            const newDay = parseFloat(document.getElementById('editDayInput').value);
-            const newOt = parseFloat(document.getElementById('editOtInput').value);
-
-            historyLogs[editingIndex].day = isNaN(newDay) ? 0 : newDay;
-            historyLogs[editingIndex].ot = isNaN(newOt) ? 0 : newOt;
-
-            sortLogsByDateDesc();
-            localStorage.setItem(storageKey, JSON.stringify(historyLogs));
-            updateDisplay();
-            closeEditModal();
-        }
-
-        function deleteLogItem() {
-            const t = translations[currentLang] || translations.my;
-            if (editingIndex === null) return;
-            if (confirm(t.confirmDeleteItem)) {
-                historyLogs.splice(editingIndex, 1);
-                localStorage.setItem(storageKey, JSON.stringify(historyLogs));
-                updateDisplay();
-                closeEditModal();
-            }
-        }
-
-        function resetData() {
-            const t = translations[currentLang] || translations.my;
-            if (confirm(t.confirmResetAll)) {
-                localStorage.removeItem(storageKey);
-                historyLogs = [];
-                updateDisplay();
-            }
-        }
-
-        // Close modal when clicking outside card
-        document.getElementById('editModal').addEventListener('click', function(e) {
-            if (e.target === this) closeEditModal();
-        });
-        document.getElementById('pastModal').addEventListener('click', function(e) {
-            if (e.target === this) closePastModal();
-        });
-
-        // Initial Language & Display Render
-        applyLanguageUI();
-
-        // In-app Install Prompt
-        let deferredPrompt = null;
-        const installAppBtn = document.getElementById('installAppBtn');
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            installAppBtn.style.display = 'block';
-        });
-
-        installAppBtn.addEventListener('click', async () => {
-            if (!deferredPrompt) return;
-            deferredPrompt.prompt();
-            await deferredPrompt.userChoice;
-            deferredPrompt = null;
-            installAppBtn.style.display = 'none';
-        });
-
-        window.addEventListener('appinstalled', () => {
-            installAppBtn.style.display = 'none';
-            deferredPrompt = null;
-        });
-    </script>
-    <script>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js');
-        });
-      }
-    </script>
-
-</body>
-</html>
