@@ -1,733 +1,1175 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Primary SEO Meta Tags -->
-    <title>OAKKER KYAW - OT & Attendance Tracker (အလုပ်ဆင်းရက်နှင့် OT မှတ်တမ်း)</title>
-    <meta name="title" content="OAKKER KYAW - OT & Attendance Tracker (အလုပ်ဆင်းရက်နှင့် OT မှတ်တမ်း)">
-    <meta name="description" content="နေ့စဉ် အလုပ်ဆင်းရက်နှင့် အချိန်ပို (OT) နာရီများကို လအလိုက် လွယ်ကူစွာ မှတ်သားတွက်ချက်နိုင်သော အခမဲ့ Web App (OAKKER KYAW OT & Attendance Tracker)။">
-    <meta name="keywords" content="OAKKER KYAW, OT Tracker, Attendance Tracker, အလုပ်ဆင်းရက်မှတ်တမ်း, OT မှတ်တမ်း, အချိန်ပိုတွက်စက်">
-    <meta name="author" content="OAKKER KYAW">
-    <meta name="robots" content="index, follow">
+  <!-- Primary SEO Meta Tags -->
+  <title>OAKKER KYAW - OT & Attendance Tracker</title>
+  <meta name="title" content="OAKKER KYAW - OT & Attendance Tracker" />
+  <meta name="description" content="နေ့စဉ် အလုပ်ဆင်းရက်နှင့် အချိန်ပို (OT) နာရီများကို လွယ်ကူလျင်မြန်စွာ မှတ်သားပြီး လစာတွက်ချက်နိုင်သော App" />
+  <meta name="keywords" content="OT Tracker, Attendance Tracker, အချိန်ပို, လစာတွက်, OAKKER KYAW" />
+  <meta name="author" content="OAKKER KYAW" />
+  <meta name="robots" content="index, follow" />
 
-    <!-- Google Search Console Verification Tag (သင့် Verification Code ကို အစားထိုးထည့်ပါ) -->
-    <meta name="google-site-verification" content="YOUR_GOOGLE_VERIFICATION_CODE" />
+  <!-- Google Search Console Verification Tag -->
+  <meta name="google-site-verification" content="YOUR_GOOGLE_VERIFICATION_CODE" />
 
-    <!-- Open Graph / Facebook / Telegram Link Preview -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="OAKKER KYAW - OT & Attendance Tracker">
-    <meta property="og:description" content="နေ့စဉ် အလုပ်ဆင်းရက်နှင့် OT နာရီများကို လအလိုက် လွယ်ကူစွာ မှတ်သားတွက်ချက်နိုင်သော App။">
+  <!-- Open Graph / Facebook / Telegram Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="OAKKER KYAW - OT & Attendance Tracker" />
+  <meta property="og:description" content="နေ့စဉ် အလုပ်ဆင်းရက်နှင့် အချိန်ပို (OT) နာရီများကို လွယ်ကူလျင်မြန်စွာ မှတ်သားနိုင်သော App" />
 
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2563eb" />
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K7NPT2RY02"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-67NPT2RYS2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-67NPT2RYS2');
+  </script>
 
-      gtag('config', 'G-K7NPT2RY02');
-    </script>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background-color: #f1f5f9; margin: 0; padding: 16px; display: flex; justify-content: center; }
+    .app-card {
+      position: relative;
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
 
-    <style>
-        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-        body { background-color: #f0f2f5; margin: 0; padding: 15px; display: flex; justify-content: center; }
-        .app-card {
-            position: relative;
-            background: white;
-            width: 100%;
-            max-width: 480px;
-            border-radius: 16px;
-            padding: 20px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-        }
+    /* Top-Right Language Selector */
+    .lang-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .lang-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+    }
+    .lang-switcher {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lang-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 2px 5px rgba(37, 99, 235, 0.25);
+    }
 
-        /* Top-Right Language Selector */
-        .lang-bar {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 6px;
-            margin-bottom: 8px;
-            flex-wrap: wrap;
-        }
-        .lang-label {
-            font-size: 11px;
-            font-weight: 600;
-            color: #64748b;
-        }
-        .lang-switcher {
-            display: inline-flex;
-            background: #f1f5f9;
-            padding: 2px;
-            border-radius: 8px;
-            border: 1px solid #e2e8f0;
-        }
-        .lang-btn {
-            border: none;
-            background: transparent;
-            color: #475569;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 4px 8px;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-        .lang-btn.active {
-            background: #2563eb;
-            color: #ffffff;
-            box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25);
-        }
+    header { text-align: center; margin-bottom: 16px; }
+    header h1 { margin: 0 0 6px 0; color: #0f172a; font-size: 23px; font-weight: 800; letter-spacing: 0.5px; }
+    header p { margin: 0; color: #64748b; font-size: 13px; }
 
-        .header { text-align: center; margin-bottom: 20px; }
-        .header h2 { margin: 0 0 4px 0; color: #1e293b; font-size: 22px; }
-        .header p { margin: 0; color: #64748b; font-size: 13px; font-weight: 500; }
+    /* Install App Button */
+    .btn-install {
+      display: none;
+      width: 100%;
+      padding: 13px;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-install.show {
+      display: flex;
+    }
+    .btn-install:active { transform: scale(0.98); }
 
-        .btn-install {
-            display: none;
-            width: 100%;
-            padding: 13px;
-            margin-bottom: 12px;
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            color: #ffffff;
-            border: none;
-            border-radius: 12px;
-            font-size: 15px;
-            font-weight: 700;
-            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
-            cursor: pointer;
-        }
-        .btn-install:active { transform: scale(0.98); }
+    /* Telegram Tutorial Box */
+    .telegram-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .telegram-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .telegram-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+    .telegram-sub {
+      font-size: 11.5px;
+      color: #475569;
+    }
+    .btn-telegram {
+      background: #229ED9;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 13px;
+      border-radius: 10px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(34, 158, 217, 0.3);
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-telegram:active {
+      transform: scale(0.97);
+      background: #1d8ec4;
+    }
 
-        /* Telegram Tutorial Box */
-        .telegram-box {
-            background: #f0f9ff;
-            border: 1.5px solid #bae6fd;
-            border-radius: 12px;
-            padding: 12px 14px;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-        .telegram-info {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
-        .telegram-title {
-            font-size: 13px;
-            font-weight: 700;
-            color: #0369a1;
-        }
-        .telegram-sub {
-            font-size: 12px;
-            color: #475569;
-        }
-        .btn-telegram {
-            background: #0284c7;
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 700;
-            padding: 9px 12px;
-            border-radius: 10px;
-            white-space: nowrap;
-            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
-            flex-shrink: 0;
-        }
-        .btn-telegram:active {
-            transform: scale(0.97);
-            background: #0369a1;
-        }
+    .btn-main {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+      transition: transform 0.1s ease;
+    }
+    .btn-main:active { transform: scale(0.98); }
 
-        .btn-main { width: 100%; padding: 16px; background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; border-radius: 12px; font-size: 17px; font-weight: 700; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.25); margin-bottom: 20px; cursor: pointer; }
-        .btn-main:active { transform: scale(0.98); }
-        
-        .section-title { font-size: 14px; font-weight: 700; color: #475569; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-        .btn-add-past {
-            background: #eff6ff;
-            color: #2563eb;
-            border: 1px solid #bfdbfe;
-            border-radius: 8px;
-            padding: 5px 10px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .btn-add-past:active { background: #2563eb; color: white; }
-        
-        .grid-ot { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 25px; }
-        .btn-ot { padding: 14px 10px; background: #f8fafc; color: #2563eb; border: 1.5px solid #dbeafe; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
-        .btn-ot:active { background: #2563eb; color: white; border-color: #2563eb; }
-        .btn-ot.span-2 { grid-column: span 2; }
-        
-        .summary-box { background: #f8fafc; border-radius: 12px; padding: 15px; border: 1px solid #e2e8f0; margin-bottom: 20px; }
-        .month-filter-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 10px;
-            flex-wrap: wrap;
-        }
-        .month-select {
-            flex: 1;
-            min-width: 140px;
-            padding: 7px 10px;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 8px;
-            background: #ffffff;
-            color: #0f172a;
-            font-size: 13px;
-            font-weight: 600;
-        }
-        .btn-current-month {
-            padding: 7px 10px;
-            background: #eff6ff;
-            color: #2563eb;
-            border: 1px solid #bfdbfe;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-        .btn-current-month:active {
-            background: #2563eb;
-            color: #ffffff;
-        }
-        .viewing-note {
-            font-size: 12px;
-            color: #0369a1;
-            background: #f0f9ff;
-            border: 1px solid #bae6fd;
-            border-radius: 8px;
-            padding: 6px 10px;
-            margin-bottom: 8px;
-            display: none;
-        }
-        .viewing-note.active {
-            display: block;
-        }
+    .section-title { font-size: 13.5px; font-weight: 700; color: #334155; margin-bottom: 10px; }
 
-        .summary-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 15px; border-bottom: 1px dashed #cbd5e1; }
-        .summary-row:last-child { border-bottom: none; }
-        .summary-label { color: #475569; }
-        .summary-val { font-weight: 700; color: #0f172a; }
+    .grid-ot {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .btn-ot {
+      padding: 13px 10px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      color: #1d4ed8;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-ot:hover { background: #eff6ff; border-color: #93c5fd; }
+    .btn-ot:active { transform: scale(0.97); background: #dbeafe; }
 
-        /* Salary Calculator Section */
-        .salary-box {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 12px;
-            margin-top: 12px;
-        }
-        .salary-header {
-            font-size: 13px;
-            font-weight: 700;
-            color: #1e293b;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .rate-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-        .rate-field label {
-            display: block;
-            font-size: 11px;
-            font-weight: 600;
-            color: #64748b;
-            margin-bottom: 4px;
-        }
-        .rate-field input {
-            width: 100%;
-            padding: 8px 10px;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 600;
-            color: #0f172a;
-            background: #f8fafc;
-        }
-        .rate-field input:focus {
-            outline: none;
-            border-color: #2563eb;
-            background: #ffffff;
-        }
-        .salary-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 6px 0;
-            font-size: 13px;
-            border-bottom: 1px dashed #e2e8f0;
-        }
-        .salary-row:last-child {
-            border-bottom: none;
-            padding-top: 8px;
-            font-size: 15px;
-        }
-        .salary-total-val {
-            font-weight: 800;
-            color: #059669;
-        }
-        
-        .history-box { max-height: 220px; overflow-y: auto; background: #fafafa; border-radius: 10px; padding: 10px; border: 1px solid #f1f5f9; font-size: 13px; color: #64748b; }
-        .history-item {
-            padding: 8px 4px;
-            border-bottom: 1px solid #f1f5f9;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .history-item:last-child { border-bottom: none; }
-        .history-text { flex: 1; line-height: 1.4; }
-        .btn-edit {
-            background: #eff6ff;
-            color: #2563eb;
-            border: 1px solid #bfdbfe;
-            border-radius: 8px;
-            padding: 6px 10px;
-            font-size: 14px;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-        .btn-edit:active {
-            background: #2563eb;
-            color: white;
-        }
-        
-        .btn-reset { width: 100%; margin-top: 20px; padding: 12px; background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .grid-ot-single {
+      margin-bottom: 20px;
+    }
+    .grid-ot-single .btn-ot {
+      width: 100%;
+    }
 
-        /* Modal Styles (Edit & Past Date) */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.5);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-        .modal-overlay.active { display: flex; }
-        .modal-card {
-            background: white;
-            width: 100%;
-            max-width: 360px;
-            border-radius: 16px;
-            padding: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-        }
-        .modal-title { font-size: 17px; font-weight: 700; color: #1e293b; margin: 0 0 4px 0; }
-        .modal-subtitle { font-size: 13px; color: #64748b; margin: 0 0 16px 0; }
-        .form-group { margin-bottom: 14px; }
-        .form-group label { display: block; font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 6px; }
-        .form-group input {
-            width: 100%;
-            padding: 11px 12px;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 10px;
-            font-size: 15px;
-            color: #0f172a;
-        }
-        .form-group input:focus { outline: none; border-color: #2563eb; }
-        .modal-actions {
-            display: flex;
-            gap: 8px;
-            margin-top: 18px;
-        }
-        .modal-btn {
-            flex: 1;
-            padding: 11px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 700;
-            border: none;
-            cursor: pointer;
-        }
-        .btn-save { background: #2563eb; color: white; }
-        .btn-cancel { background: #f1f5f9; color: #475569; }
-        .btn-delete-row { background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3; }
-    </style>
+    .summary-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .month-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .month-select {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 13.5px;
+      font-weight: 600;
+      outline: none;
+    }
+    .btn-current-month {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-current-month:active {
+      background: #dbeafe;
+    }
+    .viewing-note {
+      font-size: 12px;
+      color: #b45309;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      padding: 7px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-weight: 600;
+      display: none;
+    }
+    .viewing-note.active {
+      display: block;
+    }
+    .summary-title { font-size: 13px; color: #64748b; font-weight: 600; margin-bottom: 8px; }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed #cbd5e1;
+      font-size: 14.5px;
+    }
+    .summary-row:last-of-type { border-bottom: none; }
+    .summary-val { font-weight: 800; color: #0f172a; font-size: 16px; }
+
+    /* Salary Calculator Section */
+    .salary-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+    .salary-header {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #166534;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .rate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .rate-field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+    .rate-field input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .rate-field input:focus {
+      outline: none;
+      border-color: #16a34a;
+    }
+    .salary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      font-size: 13px;
+      color: #334155;
+      border-bottom: 1px dashed #bbf7d0;
+    }
+    .salary-row:last-child {
+      border-bottom: none;
+      padding-top: 10px;
+      margin-top: 2px;
+    }
+    .salary-total-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: #15803d;
+    }
+
+    .history-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .history-box { max-height: 240px; overflow-y: auto; background: #f8fafc; border-radius: 12px; padding: 10px; border: 1px solid #e2e8f0; }
+    .history-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 6px; border-bottom: 1px solid #e2e8f0; font-size: 13.5px; line-height: 1.4; }
+    .history-item:last-child { border-bottom: none; }
+    .history-info { color: #334155; }
+    .history-badge {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #1d4ed8;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-left: 4px;
+    }
+    .btn-edit-item {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+    .btn-edit-item:active { background: #dbeafe; }
+
+    .btn-add-past {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-add-past:active { background: #dbeafe; }
+
+    .btn-reset { width: 100%; margin-top: 16px; padding: 12px; background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3; border-radius: 12px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .btn-reset:active { background: #ffe4e6; }
+
+    /* Modal Styles (Edit & Past Date) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 370px;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 35px rgba(15, 23, 42, 0.25);
+    }
+    .modal-title { font-size: 16px; font-weight: 700; color: #0f172a; margin: 0 0 4px 0; }
+    .modal-subtitle { font-size: 13px; color: #64748b; margin: 0 0 16px 0; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .form-group input:focus { outline: none; border-color: #2563eb; }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .modal-btn {
+      flex: 1;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-save { background: #2563eb; color: white; }
+    .btn-cancel { background: #f1f5f9; color: #475569; }
+    .btn-delete { background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3; }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 2000;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 </head>
 <body>
-
-    <div class="app-card">
-        <!-- Top-Right Language Selector -->
-        <div class="lang-bar">
-            <span class="lang-label" id="langSelectLabel">ဘာသာစကားရွေးရန်</span>
-            <div class="lang-switcher" role="group" aria-label="Language switcher">
-                <button type="button" class="lang-btn active" id="btnLangMy" onclick="setLanguage('my')">မြန်မာ</button>
-                <button type="button" class="lang-btn" id="btnLangEn" onclick="setLanguage('en')">English</button>
-            </div>
-        </div>
-
-        <div class="header">
-            <h2>OAKKER KYAW</h2>
-            <p id="currentDateDisplay">ယနေ့ရက်စွဲ: -</p>
-        </div>
-
-        <button id="installAppBtn" class="btn-install">📲 App အဖြစ် Install လုပ်မည်</button>
-
-        <!-- App ဒေါင်းနည်း Tutorial Telegram Link -->
-        <div class="telegram-box">
-            <div class="telegram-info">
-                <span class="telegram-title" id="telegramTitle">App ဒေါင်းနည်း tutorial</span>
-                <span class="telegram-sub" id="telegramSub">Telegram Channel ထဲ ဝင်ကြည့်ရန်</span>
-            </div>
-            <a href="https://t.me/kankaung183007" target="_blank" rel="noopener noreferrer" class="btn-telegram" id="telegramBtn">
-                ✈️ Channel ဖွင့်မည်
-            </a>
-        </div>
-        
-        <button class="btn-main" id="btnMainLog" onclick="logAttendance(1, 0)">✓ ပုံမှန်အလုပ်ဆင်းရက် (၁ ရက်)</button>
-        
-        <div class="section-title">
-            <span id="otSectionTitle">+ OT အချိန် ရွေးချယ်ရန်</span>
-        </div>
-        
-        <div class="grid-ot">
-            <button class="btn-ot" onclick="logAttendance(0, 1)" data-ot="1">+ 1 နာရီ</button>
-            <button class="btn-ot" onclick="logAttendance(0, 1.5)" data-ot="1.5">+ 1 နာရီခွဲ</button>
-            <button class="btn-ot" onclick="logAttendance(0, 2)" data-ot="2">+ 2 နာရီ</button>
-            <button class="btn-ot" onclick="logAttendance(0, 2.5)" data-ot="2.5">+ 2 နာရီခွဲ</button>
-            <button class="btn-ot" onclick="logAttendance(0, 3)" data-ot="3">+ 3 နာရီ</button>
-            <button class="btn-ot" onclick="logAttendance(0, 3.5)" data-ot="3.5">+ 3 နာရီခွဲ</button>
-            <button class="btn-ot" onclick="logAttendance(0, 4)" data-ot="4">+ 4 နာရီ</button>
-            <button class="btn-ot" onclick="logAttendance(0, 4.5)" data-ot="4.5">+ 4 နာရီခွဲ</button>
-            <button class="btn-ot span-2" onclick="logAttendance(0, 5)" data-ot="5">+ 5 နာရီ</button>
-        </div>
-
-        <div class="summary-box">
-            <div class="month-filter-bar">
-                <select id="monthSelector" class="month-select" onchange="selectMonth(this.value)" aria-label="Select month"></select>
-                <button type="button" class="btn-current-month" id="btnCurrentMonth" onclick="goToCurrentMonth()">ယခုလသို့</button>
-            </div>
-            <div class="viewing-note" id="viewingArchiveNote"></div>
-            <div class="section-title" id="monthTitle" style="margin-top: 0;">ဒီလ စုစုပေါင်း စာရင်း</div>
-            <div class="summary-row">
-                <span class="summary-label" id="labelTotalDays">အလုပ်ဆင်းရက်</span>
-                <span class="summary-val" id="totalDays">0 ရက်</span>
-            </div>
-            <div class="summary-row">
-                <span class="summary-label" id="labelTotalOt">OT စုစုပေါင်း</span>
-                <span class="summary-val" id="totalOt">0 နာရီ</span>
-            </div>
-
-            <!-- Salary Calculator -->
-            <div class="salary-box">
-                <div class="salary-header">
-                    <span id="salaryCalcTitle">💰 လစာ ခန့်မှန်းတွက်ချက်မှု</span>
-                </div>
-                <div class="rate-grid">
-                    <div class="rate-field">
-                        <label for="dailyRateInput" id="dailyRateLabel">၁ ရက်စာ လုပ်ခ</label>
-                        <input type="number" id="dailyRateInput" min="0" step="any" placeholder="0" oninput="updateSalaryRates()">
-                    </div>
-                    <div class="rate-field">
-                        <label for="otRateInput" id="otRateLabel">၁ နာရီစာ OT နှုန်း</label>
-                        <input type="number" id="otRateInput" min="0" step="any" placeholder="0" oninput="updateSalaryRates()">
-                    </div>
-                </div>
-                <div class="salary-row">
-                    <span class="summary-label" id="labelRegularPay">ပုံမှန်ရက် လုပ်ခ</span>
-                    <span class="summary-val" id="regularPayVal">0</span>
-                </div>
-                <div class="salary-row">
-                    <span class="summary-label" id="labelOtPay">OT လုပ်ခ</span>
-                    <span class="summary-val" id="otPayVal">0</span>
-                </div>
-                <div class="salary-row">
-                    <span class="summary-label" id="labelTotalPay" style="font-weight:700; color:#0f172a;">စုစုပေါင်း လစာ</span>
-                    <span class="salary-total-val" id="totalPayVal">0</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="section-title">
-            <span id="historySectionTitle">ရက်အလိုက် မှတ်တမ်းများ</span>
-            <button type="button" class="btn-add-past" id="btnAddPast" onclick="openPastModal()">+ ရက်ဟောင်းထည့်မည်</button>
-        </div>
-        <div class="history-box" id="logHistory">
-            မှတ်တမ်း မရှိသေးပါ။
-        </div>
-        
-        <button class="btn-reset" id="btnReset" onclick="resetData()">စာရင်းအားလုံး ဖျက်မည် (Reset)</button>
+  <div class="app-card">
+    <!-- Top-Right Language Selector -->
+    <div class="lang-bar">
+      <span class="lang-label" id="langLabel">ဘာသာစကားရွေးရန်</span>
+      <div class="lang-switcher" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" id="btnLangMy" onclick="setLanguage('my')">မြန်မာ</button>
+        <button type="button" class="lang-btn" id="btnLangEn" onclick="setLanguage('en')">English</button>
+      </div>
     </div>
 
-    <!-- Past Date Modal -->
-    <div class="modal-overlay" id="pastModal">
-        <div class="modal-card">
-            <h3 class="modal-title" id="pastModalTitle">ရက်ဟောင်း မှတ်တမ်းထည့်ရန်</h3>
-            <p class="modal-subtitle" id="pastModalSubtitle">ပြီးခဲ့သည့် ရက်စွဲအလိုက် အလုပ်ဆင်းရက်နှင့် OT ထည့်သွင်းပါ</p>
+    <header>
+      <h1>OAKKER KYAW</h1>
+      <p id="todayDate">ယနေ့ရက်စွဲ -</p>
+    </header>
 
-            <div class="form-group">
-                <label for="pastDateInput" id="pastDateLabel">ရက်စွဲ ရွေးချယ်ရန်</label>
-                <input type="date" id="pastDateInput">
-            </div>
+    <!-- Install App Button -->
+    <button type="button" class="btn-install" id="btnInstall" onclick="installPWA()">📲 <span id="installBtnText">App ကို Install လုပ်ရန်</span></button>
 
-            <div class="form-group">
-                <label for="pastDayInput" id="pastDayLabel">အလုပ်ဆင်းရက် (ဥပမာ - 1, 0.5, 0)</label>
-                <input type="number" id="pastDayInput" step="0.5" min="0" value="1">
-            </div>
-
-            <div class="form-group">
-                <label for="pastOtInput" id="pastOtLabel">OT နာရီ (ဥပမာ - 3, 1.5, 0)</label>
-                <input type="number" id="pastOtInput" step="0.5" min="0" value="0">
-            </div>
-
-            <div class="modal-actions">
-                <button type="button" class="modal-btn btn-cancel" id="pastCancelBtn" onclick="closePastModal()">မလုပ်တော့</button>
-                <button type="button" class="modal-btn btn-save" id="pastSaveBtn" onclick="savePastLog()">ထည့်သွင်းမည်</button>
-            </div>
-        </div>
+    <!-- App Tutorial Telegram Link -->
+    <div class="telegram-box">
+      <div class="telegram-info">
+        <span class="telegram-title" id="tutorialTitle">App အသုံးပြုနည်း Tutorial</span>
+        <span class="telegram-sub" id="tutorialSub">Telegram Channel တွင် ဝင်ရောက်ကြည့်ရှုပါ</span>
+      </div>
+      <a href="https://t.me/oakkerkyaw2026" target="_blank" rel="noopener noreferrer" class="btn-telegram" id="telegramBtn">✈️ Channel ဖွင့်မည်</a>
     </div>
 
-    <!-- Edit Modal -->
-    <div class="modal-overlay" id="editModal">
-        <div class="modal-card">
-            <h3 class="modal-title" id="editModalTitle">မှတ်တမ်း ပြင်ဆင်ရန်</h3>
-            <p class="modal-subtitle" id="editDateLabel">ရက်စွဲ: -</p>
-            
-            <div class="form-group">
-                <label for="editDayInput" id="editDayLabel">အလုပ်ဆင်းရက် (ဥပမာ - 1, 0.5, 0)</label>
-                <input type="number" id="editDayInput" step="0.5" min="0">
-            </div>
-            
-            <div class="form-group">
-                <label for="editOtInput" id="editOtInputLabel">OT နာရီ (ဥပမာ - 3, 1.5, 0)</label>
-                <input type="number" id="editOtInput" step="0.5" min="0">
-            </div>
+    <button type="button" class="btn-main" id="btnRegular" onclick="logAttendance(1, 0)">✅ ပုံမှန်အလုပ်ဆင်းရက် (၁ ရက်)</button>
 
-            <div class="modal-actions">
-                <button type="button" class="modal-btn btn-delete-row" id="editDeleteBtn" onclick="deleteLogItem()">ဖျက်မည်</button>
-                <button type="button" class="modal-btn btn-cancel" id="editCancelBtn" onclick="closeEditModal()">မလုပ်တော့</button>
-                <button type="button" class="modal-btn btn-save" id="editSaveBtn" onclick="saveEditLog()">သိမ်းမည်</button>
-            </div>
-        </div>
+    <div class="section-title" id="otSectionTitle">+ OT အချိန်ပို ရွေးချယ်ထည့်ရန်</div>
+    <div class="grid-ot">
+      <button type="button" class="btn-ot" id="btnOt05" onclick="logAttendance(0, 0.5)">+ 1 နာရီခွဲ</button>
+      <button type="button" class="btn-ot" id="btnOt1" onclick="logAttendance(0, 1)">+ 1 နာရီ</button>
+      <button type="button" class="btn-ot" id="btnOt15" onclick="logAttendance(0, 1.5)">+ 2 နာရီခွဲ</button>
+      <button type="button" class="btn-ot" id="btnOt2" onclick="logAttendance(0, 2)">+ 2 နာရီ</button>
+      <button type="button" class="btn-ot" id="btnOt25" onclick="logAttendance(0, 2.5)">+ 3 နာရီခွဲ</button>
+      <button type="button" class="btn-ot" id="btnOt3" onclick="logAttendance(0, 3)">+ 3 နာရီ</button>
+      <button type="button" class="btn-ot" id="btnOt35" onclick="logAttendance(0, 3.5)">+ 4 နာရီခွဲ</button>
+      <button type="button" class="btn-ot" id="btnOt4" onclick="logAttendance(0, 4)">+ 4 နာရီ</button>
+    </div>
+    <div class="grid-ot-single">
+      <button type="button" class="btn-ot" id="btnOt5" onclick="logAttendance(0, 5)">+ 5 နာရီ</button>
     </div>
 
-    <script>
-        const memoryStore = {};
+    <div class="summary-box">
+      <div class="month-bar">
+        <select class="month-select" id="monthSelect" onchange="onMonthSelectChange()"></select>
+        <button type="button" class="btn-current-month" id="btnCurrentMonth" onclick="switchToCurrentMonth()">ယခုလသို့</button>
+      </div>
+      <div class="viewing-note" id="viewingNote"></div>
+      <div class="summary-title" id="summaryTitle">ဒီလ စုစုပေါင်း စာရင်း</div>
+      <div class="summary-row">
+        <span id="daysLabel">အလုပ်ဆင်းရက်</span>
+        <span class="summary-val" id="totalDays">0 ရက်</span>
+      </div>
+      <div class="summary-row">
+        <span id="otLabel">OT စုစုပေါင်း</span>
+        <span class="summary-val" id="totalOT">0 နာရီ</span>
+      </div>
 
-        function safeGetItem(key) {
-            try {
-                if (window.localStorage) {
-                    return window.localStorage.getItem(key);
-                }
-            } catch (_) {}
-            return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+      <!-- Salary Calculator -->
+      <div class="salary-box">
+        <div class="salary-header">
+          <span id="salaryTitle">💰 လစာ ခန့်မှန်းတွက်ချက်မှု</span>
+        </div>
+        <div class="rate-grid">
+          <div class="rate-field">
+            <label for="dailyRateInput" id="dailyRateLabel">၁ ရက်စာ လုပ်ခ</label>
+            <input type="number" id="dailyRateInput" min="0" step="any" placeholder="0" oninput="onRateInputChange()" />
+          </div>
+          <div class="rate-field">
+            <label for="otRateInput" id="otRateLabel">၁ နာရီစာ OT နှုန်း</label>
+            <input type="number" id="otRateInput" min="0" step="any" placeholder="0" oninput="onRateInputChange()" />
+          </div>
+        </div>
+        <div class="salary-row">
+          <span id="regularPayLabel">ပုံမှန်ရက် လုပ်ခ</span>
+          <span id="regularPayVal">0</span>
+        </div>
+        <div class="salary-row">
+          <span id="otPayLabel">OT လုပ်ခ</span>
+          <span id="otPayVal">0</span>
+        </div>
+        <div class="salary-row">
+          <strong id="totalPayLabel" style="color: #166534;">စုစုပေါင်း လစာ</strong>
+          <span class="salary-total-val" id="totalPayVal">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="history-header-row">
+      <div class="section-title" id="historyTitle" style="margin-bottom: 0;">ရက်အလိုက် မှတ်တမ်းများ</div>
+      <button type="button" class="btn-add-past" id="btnAddPast" onclick="openPastDateModal()">+ ရက်ဟောင်းထည့်မည်</button>
+    </div>
+    <div class="history-box" id="historyList"></div>
+
+    <button type="button" class="btn-reset" id="btnReset" onclick="resetAllData()">စာရင်းအားလုံး ဖျက်မည် (Reset)</button>
+  </div>
+
+  <!-- Past Date Modal -->
+  <div class="modal-overlay" id="pastDateModal">
+    <div class="modal-card">
+      <h3 class="modal-title" id="pastModalTitle">ရက်ဟောင်း စာရင်းထည့်ရန်</h3>
+      <p class="modal-subtitle" id="pastModalSubtitle">ယခင်ရက်စွဲအတွက် အလုပ်ဆင်းရက်နှင့် OT နာရီထည့်ပါ</p>
+
+      <div class="form-group">
+        <label for="pastDateInput" id="pastDateLabel">ရက်စွဲ ရွေးချယ်ပါ</label>
+        <input type="date" id="pastDateInput" />
+      </div>
+
+      <div class="form-group">
+        <label for="pastDaysInput" id="pastDaysLabel">အလုပ်ဆင်းရက် (ဥပမာ - 1, 0.5, 0)</label>
+        <input type="number" id="pastDaysInput" min="0" step="0.5" value="1" />
+      </div>
+
+      <div class="form-group">
+        <label for="pastOtInput" id="pastOtLabel">OT နာရီ (ဥပမာ - 1, 1.5, 2)</label>
+        <input type="number" id="pastOtInput" min="0" step="0.5" value="0" />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="modal-btn btn-cancel" id="btnPastCancel" onclick="closePastDateModal()">မလုပ်တော့ပါ</button>
+        <button type="button" class="modal-btn btn-save" id="btnPastSave" onclick="savePastDate()">သိမ်းမည်</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal-card">
+      <h3 class="modal-title" id="modalTitle">စာရင်းပြင်ဆင်ရန်</h3>
+      <p class="modal-subtitle" id="editModalDate">-</p>
+
+      <div class="form-group">
+        <label for="editDaysInput" id="editDaysLabel">အလုပ်ဆင်းရက် (ဥပမာ - 1, 0.5, 0)</label>
+        <input type="number" id="editDaysInput" min="0" step="0.5" />
+      </div>
+
+      <div class="form-group">
+        <label for="editOtInput" id="editOtLabel">OT နာရီ (ဥပမာ - 1, 1.5, 2)</label>
+        <input type="number" id="editOtInput" min="0" step="0.5" />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="modal-btn btn-delete" id="btnModalDelete" onclick="deleteRecord()">ဖျက်မည်</button>
+        <button type="button" class="modal-btn btn-cancel" id="btnModalCancel" onclick="closeEditModal()">မလုပ်တော့ပါ</button>
+        <button type="button" class="modal-btn btn-save" id="btnModalSave" onclick="saveEdit()">သိမ်းမည်</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Message -->
+  <div class="toast" id="toastMsg"></div>
+
+  <script>
+    const memoryStore = {};
+
+    function safeGetItem(key) {
+      try {
+        if (window.localStorage) {
+          return window.localStorage.getItem(key);
         }
+      } catch (e) {}
+      return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+    }
 
-        function safeSetItem(key, value) {
-            try {
-                if (window.localStorage) {
-                    window.localStorage.setItem(key, value);
-                }
-            } catch (_) {}
-            memoryStore[key] = String(value);
+    function safeSetItem(key, value) {
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(key, value);
         }
+      } catch (e) {}
+      memoryStore[key] = String(value);
+    }
 
-        function safeRemoveItem(key) {
-            try {
-                if (window.localStorage) {
-                    window.localStorage.removeItem(key);
-                }
-            } catch (_) {}
-            delete memoryStore[key];
+    function safeRemoveItem(key) {
+      try {
+        if (window.localStorage) {
+          window.localStorage.removeItem(key);
         }
+      } catch (e) {}
+      delete memoryStore[key];
+    }
 
-        function safeGetAllKeys() {
-            const keys = new Set(Object.keys(memoryStore));
-            try {
-                if (window.localStorage) {
-                    for (let i = 0; i < window.localStorage.length; i++) {
-                        const k = window.localStorage.key(i);
-                        if (k) keys.add(k);
-                    }
-                }
-            } catch (_) {}
-            return Array.from(keys);
+    function safeGetAllKeys() {
+      const keys = new Set(Object.keys(memoryStore));
+      try {
+        if (window.localStorage) {
+          for (let i = 0; i < window.localStorage.length; i++) {
+            const k = window.localStorage.key(i);
+            if (k) keys.add(k);
+          }
         }
+      } catch (e) {}
+      return Array.from(keys);
+    }
 
-        const translations = {
-            my: {
-                langLabel: 'ဘာသာစကားရွေးရန်',
-                todayPrefix: 'ယနေ့ရက်စွဲ: ',
-                installBtn: '📲 App အဖြစ် Install လုပ်မည်',
-                telegramTitle: 'App ဒေါင်းနည်း tutorial',
-                telegramSub: 'Telegram Channel ထဲ ဝင်ကြည့်ရန်',
-                telegramBtn: '✈️ Channel ဖွင့်မည်',
-                mainLog: '✓ ပုံမှန်အလုပ်ဆင်းရက် (၁ ရက်)',
-                otSection: '+ OT အချိန် ရွေးချယ်ရန်',
-                otButtons: {
-                    '1': '+ 1 နာရီ',
-                    '1.5': '+ 1 နာရီခွဲ',
-                    '2': '+ 2 နာရီ',
-                    '2.5': '+ 2 နာရီခွဲ',
-                    '3': '+ 3 နာရီ',
-                    '3.5': '+ 3 နာရီခွဲ',
-                    '4': '+ 4 နာရီ',
-                    '4.5': '+ 4 နာရီခွဲ',
-                    '5': '+ 5 နာရီ'
-                },
-                currentMonthBtn: 'ယခုလသို့',
-                monthOption: (y, m, isCurrent) => isCurrent ? `${y} ခုနှစ်၊ ${m} လ (ယခုလ)` : `${y} ခုနှစ်၊ ${m} လ (မှတ်တမ်းဟောင်း)`,
-                viewingArchiveNote: (y, m) => `${y} ခုနှစ်၊ ${m} လ မှတ်တမ်းကို ကြည့်နေပါသည်။ (အသစ်မှတ်ရန် ယခုလသို့ ပြန်သွားပါ)`,
-                monthTitle: (y, m) => `${y} ခုနှစ်၊ ${m} လပိုင်း စာရင်း`,
-                totalDaysLabel: 'အလုပ်ဆင်းရက်',
-                totalOtLabel: 'OT စုစုပေါင်း',
-                dayUnit: 'ရက်',
-                hourUnit: 'နာရီ',
-                salaryCalcTitle: '💰 လစာ ခန့်မှန်းတွက်ချက်မှု',
-                dailyRateLabel: '၁ ရက်စာ လုပ်ခ',
-                otRateLabel: '၁ နာရီစာ OT နှုန်း',
-                regularPayLabel: 'ပုံမှန်ရက် လုပ်ခ',
-                otPayLabel: 'OT လုပ်ခ',
-                totalPayLabel: 'စုစုပေါင်း လစာ',
-                historySection: 'ရက်အလိုက် မှတ်တမ်းများ',
-                addPastBtn: '+ ရက်ဟောင်းထည့်မည်',
-                noLogs: 'မှတ်တမ်း မရှိသေးပါ။',
-                historyItem: (date, day, ot) => `📅 <b>${date}</b> — အလုပ်: ${day} ရက် | OT: ${ot} နာရီ`,
-                editTitleAttr: 'ပြင်ဆင်ရန်',
-                resetBtn: 'စာရင်းအားလုံး ဖျက်မည် (Reset)',
-                pastModalTitle: 'ရက်ဟောင်း မှတ်တမ်းထည့်ရန်',
-                pastModalSubtitle: 'ပြီးခဲ့သည့် ရက်စွဲအလိုက် အလုပ်ဆင်းရက်နှင့် OT ထည့်သွင်းပါ',
-                pastDateLabel: 'ရက်စွဲ ရွေးချယ်ရန်',
-                pastDayLabel: 'အလုပ်ဆင်းရက် (ဥပမာ - 1, 0.5, 0)',
-                pastOtLabel: 'OT နာရီ (ဥပမာ - 3, 1.5, 0)',
-                cancelBtn: 'မလုပ်တော့',
-                pastSaveBtn: 'ထည့်သွင်းမည်',
-                editModalTitle: 'မှတ်တမ်း ပြင်ဆင်ရန်',
-                editDatePrefix: 'ရက်စွဲ: ',
-                editDayLabel: 'အလုပ်ဆင်းရက် (ဥပမာ - 1, 0.5, 0)',
-                editOtLabel: 'OT နာရီ (ဥပမာ - 3, 1.5, 0)',
-                deleteBtn: 'ဖျက်မည်',
-                saveBtn: 'သိမ်းမည်',
-                alertSelectDate: 'ကျေးဇူးပြု၍ ရက်စွဲ ရွေးချယ်ပါ။',
-                confirmOverwrite: (date) => `${date} အတွက် မှတ်တမ်းရှိပြီးသားဖြစ်ပါသည်။ အသစ်ဖြင့် အစားထိုးသိမ်းမလား?\n(OK = အစားထိုးမည် / Cancel = ပေါင်းထည့်မည်)`,
-                confirmDeleteItem: 'ဒီရက်ရဲ့ မှတ်တမ်းကို ဖျက်မှာ သေချာပါသလား?',
-                confirmResetAll: (y, m) => `${y} ခုနှစ်၊ ${m} လ စာရင်းအားလုံးကို ဖျက်မှာ သေချာပါသလား?`
-            },
-            en: {
-                langLabel: 'Select Language',
-                todayPrefix: 'Today: ',
-                installBtn: '📲 Install App',
-                telegramTitle: 'App Download Tutorial',
-                telegramSub: 'Open Telegram Channel',
-                telegramBtn: '✈️ Open Channel',
-                mainLog: '✓ Regular Workday (1 Day)',
-                otSection: '+ Select OT Hours',
-                otButtons: {
-                    '1': '+ 1 hr',
-                    '1.5': '+ 1.5 hrs',
-                    '2': '+ 2 hrs',
-                    '2.5': '+ 2.5 hrs',
-                    '3': '+ 3 hrs',
-                    '3.5': '+ 3.5 hrs',
-                    '4': '+ 4 hrs',
-                    '4.5': '+ 4.5 hrs',
-                    '5': '+ 5 hrs'
-                },
-                currentMonthBtn: 'Current Month',
-                monthOption: (y, m, isCurrent) => isCurrent ? `${y}-${String(m).padStart(2, '0')} (Current)` : `${y}-${String(m).padStart(2, '0')} (Saved)`,
-                viewingArchiveNote: (y, m) => `Viewing saved records for ${y}-${String(m).padStart(2, '0')}. Switch to Current Month to log new entries.`,
-                monthTitle: (y, m) => `${y}-${String(m).padStart(2, '0')} Summary`,
-                totalDaysLabel: 'Workdays',
-                totalOtLabel: 'Total OT',
-                dayUnit: 'days',
-                hourUnit: 'hrs',
-                salaryCalcTitle: '💰 Estimated Salary',
-                dailyRateLabel: 'Daily Rate',
-                otRateLabel: 'OT Rate / hr',
-                regularPayLabel: 'Regular Pay',
-                otPayLabel: 'OT Pay',
-                totalPayLabel: 'Total Estimated Pay',
-                historySection: 'Daily Logs',
-                addPastBtn: '+ Add Past Date',
-                noLogs: 'No records yet.',
-                historyItem: (date, day, ot) => `📅 <b>${date}</b> — Work: ${day} d | OT: ${ot} h`,
-                editTitleAttr: 'Edit',
-                resetBtn: 'Reset All Records',
-                pastModalTitle: 'Add Past Date Record',
-                pastModalSubtitle: 'Enter workdays and OT hours for a past date',
-                pastDateLabel: 'Select Date',
-                pastDayLabel: 'Workdays (e.g., 1, 0.5, 0)',
-                pastOtLabel: 'OT Hours (e.g., 3, 1.5, 0)',
-                cancelBtn: 'Cancel',
-                pastSaveBtn: 'Add Record',
-                editModalTitle: 'Edit Record',
-                editDatePrefix: 'Date: ',
-                editDayLabel: 'Workdays (e.g., 1, 0.5, 0)',
-                editOtLabel: 'OT Hours (e.g., 3, 1.5, 0)',
-                deleteBtn: 'Delete',
-                saveBtn: 'Save',
-                alertSelectDate: 'Please select a date.',
-                confirmOverwrite: (date) => `A record already exists for ${date}. Overwrite with new values?\n(OK = Overwrite / Cancel = Add to existing)`,
-                confirmDeleteItem: 'Are you sure you want to delete this day’s record?',
-                confirmResetAll: (y, m) => `Are you sure you want to delete all records for ${y}-${String(m).padStart(2, '0')}?`
-            }
-        };
+    const translations = {
+      my: {
+        langLabel: 'ဘာသာစကားရွေးရန်',
+        installBtn: 'App ကို Install လုပ်ရန်',
+        tutorialTitle: 'App အသုံးပြုနည်း Tutorial',
+        tutorialSub: 'Telegram Channel တွင် ဝင်ရောက်ကြည့်ရှုပါ',
+        telegramBtn: '✈️ Channel ဖွင့်မည်',
+        todayPrefix: 'ယနေ့ရက်စွဲ -',
+        btnRegular: '✅ ပုံမှန်အလုပ်ဆင်းရက် (၁ ရက်)',
+        otSection: '+ OT အချိန်ပို ရွေးချယ်ထည့်ရန်',
+        otButtons: {
+          '0.5': '+ 1 နာရီခွဲ',
+          '1': '+ 1 နာရီ',
+          '1.5': '+ 2 နာရီခွဲ',
+          '2': '+ 2 နာရီ',
+          '2.5': '+ 3 နာရီခွဲ',
+          '3': '+ 3 နာရီ',
+          '3.5': '+ 4 နာရီခွဲ',
+          '4': '+ 4 နာရီ',
+          '5': '+ 5 နာရီ'
+        },
+        currentMonthBtn: 'ယခုလသို့',
+        viewingNote: (m, y, isCurrent) => isCurrent ? '' : `⚠️ ယခုကြည့်ရှုနေသည်မှာ (${y}-${String(m).padStart(2, '0')}) မှတ်တမ်းဟောင်းဖြစ်ပါသည်။ စာရင်းအသစ်မှတ်ရန် ယခုလသို့ ပြန်သွားပါ။`,
+        summaryTitle: (m, y, isCurrent) => isCurrent ? 'ဒီလ စုစုပေါင်း စာရင်း' : `${y}-${String(m).padStart(2, '0')} စုစုပေါင်း စာရင်း`,
+        daysLabel: 'အလုပ်ဆင်းရက်',
+        otLabel: 'OT စုစုပေါင်း',
+        dayUnit: 'ရက်',
+        hrUnit: 'နာရီ',
+        salaryTitle: '💰 လစာ ခန့်မှန်းတွက်ချက်မှု',
+        dailyRateLabel: '၁ ရက်စာ လုပ်ခ',
+        otRateLabel: '၁ နာရီစာ OT နှုန်း',
+        regularPayLabel: 'ပုံမှန်ရက် လုပ်ခ',
+        otPayLabel: 'OT လုပ်ခ',
+        totalPayLabel: 'စုစုပေါင်း လစာ',
+        historyTitle: 'ရက်အလိုက် မှတ်တမ်းများ',
+        btnAddPast: '+ ရက်ဟောင်းထည့်မည်',
+        emptyHistory: 'မှတ်တမ်း မရှိသေးပါ။',
+        editBtn: 'ပြင်ရန်',
+        btnReset: 'စာရင်းအားလုံး ဖျက်မည် (Reset)',
+        pastModalTitle: 'ရက်ဟောင်း စာရင်းထည့်ရန်',
+        pastModalSubtitle: 'ယခင်ရက်စွဲအတွက် အလုပ်ဆင်းရက်နှင့် OT နာရီထည့်ပါ',
+        pastDateLabel: 'ရက်စွဲ ရွေးချယ်ပါ',
+        pastDaysLabel: 'အလုပ်ဆင်းရက် (ဥပမာ - 1, 0.5, 0)',
+        pastOtLabel: 'OT နာရီ (ဥပမာ - 1, 1.5, 2)',
+        modalTitle: 'စာရင်းပြင်ဆင်ရန်',
+        editDaysLabel: 'အလုပ်ဆင်းရက် (ဥပမာ - 1, 0.5, 0)',
+        editOtLabel: 'OT နာရီ (ဥပမာ - 1, 1.5, 2)',
+        btnDelete: 'ဖျက်မည်',
+        btnCancel: 'မလုပ်တော့ပါ',
+        btnSave: 'သိမ်းမည်',
+        alertSelectDate: 'ကျေးဇူးပြု၍ ရက်စွဲ ရွေးချယ်ပါ။',
+        confirmOverwrite: (d) => `${d} အတွက် စာရင်းရှိပြီးသား ဖြစ်ပါသည်။ အသစ်ပြင်သိမ်းမလား? (OK = ပြင်သိမ်းမည် / Cancel = ပေါင်းထည့်မည်)`,
+        confirmDelete: (d) => `${d} ရက်စွဲ မှတ်တမ်းကို ဖျက်မှာ သေချာပါသလား?`,
+        confirmReset: (m, y) => `${y}-${String(m).padStart(2, '0')} လအတွက် စာရင်းအားလုံးကို ဖျက်မှာ သေချာပါသလား?`,
+        toastSaved: '✅ မှတ်တမ်းသိမ်းပြီးပါပြီ',
+        toastUpdated: '✅ ပြင်ဆင်ပြီးပါပြီ',
+        toastDeleted: '🗑️ မှတ်တမ်းဖျက်ပြီးပါပြီ',
+        toastReset: '🗑️ စာရင်းအားလုံး ဖျက်ပြီးပါပြီ',
+        toastInstallHelp: 'Browser Menu (⋮) မှ "Add to Home screen" သို့မဟုတ် "Install app" ကို နှိပ်၍ ထည့်သွင်းနိုင်ပါသည်။'
+      },
+      en: {
+        langLabel: 'Select Language',
+        installBtn: 'Install App',
+        tutorialTitle: 'App Tutorial',
+        tutorialSub: 'Watch guide on Telegram Channel',
+        telegramBtn: '✈️ Open Channel',
+        todayPrefix: 'Today -',
+        btnRegular: '✅ Regular Workday (1 Day)',
+        otSection: '+ Select OT Hours',
+        otButtons: {
+          '0.5': '+ 1.5 hrs',
+          '1': '+ 1 hr',
+          '1.5': '+ 2.5 hrs',
+          '2': '+ 2 hrs',
+          '2.5': '+ 3.5 hrs',
+          '3': '+ 3 hrs',
+          '3.5': '+ 4.5 hrs',
+          '4': '+ 4 hrs',
+          '5': '+ 5 hrs'
+        },
+        currentMonthBtn: 'Current Month',
+        viewingNote: (m, y, isCurrent) => isCurrent ? '' : `⚠️ Viewing past records for (${y}-${String(m).padStart(2, '0')}). Switch to Current Month to log new entries.`,
+        summaryTitle: (m, y, isCurrent) => isCurrent ? "This Month's Summary" : `${y}-${String(m).padStart(2, '0')} Summary`,
+        daysLabel: 'Workdays',
+        otLabel: 'Total OT',
+        dayUnit: 'days',
+        hrUnit: 'hrs',
+        salaryTitle: '💰 Estimated Salary',
+        dailyRateLabel: 'Daily Rate',
+        otRateLabel: 'OT Hourly Rate',
+        regularPayLabel: 'Regular Pay',
+        otPayLabel: 'OT Pay',
+        totalPayLabel: 'Total Estimated Pay',
+        historyTitle: 'Daily Records',
+        btnAddPast: '+ Add Past Date',
+        emptyHistory: 'No records yet.',
+        editBtn: 'Edit',
+        btnReset: 'Reset All Records',
+        pastModalTitle: 'Add Past Date Record',
+        pastModalSubtitle: 'Enter workdays and OT hours for a past date',
+        pastDateLabel: 'Select Date',
+        pastDaysLabel: 'Workdays (e.g., 1, 0.5, 0)',
+        pastOtLabel: 'OT Hours (e.g., 1, 1.5, 2)',
+        modalTitle: 'Edit Record',
+        editDaysLabel: 'Workdays (e.g., 1, 0.5, 0)',
+        editOtLabel: 'OT Hours (e.g., 1, 1.5, 2)',
+        btnDelete: 'Delete',
+        btnCancel: 'Cancel',
+        btnSave: 'Save',
+        alertSelectDate: 'Please select a date.',
+        confirmOverwrite: (d) => `A record already exists for ${d}. Overwrite with new values? (OK = Overwrite / Cancel = Add to existing)`,
+        confirmDelete: (d) => `Are you sure you want to delete ${d}'s record?`,
+        confirmReset: (m, y) => `Are you sure you want to delete all records for ${y}-${String(m).padStart(2, '0')}?`,
+        toastSaved: '✅ Record saved',
+        toastUpdated: '✅ Record updated',
+        toastDeleted: '🗑️ Record deleted',
+        toastReset: '🗑️ All records cleared',
+        toastInstallHelp: 'Tap Browser Menu (⋮) and select "Install app" or "Add to Home screen".'
+      }
+    };
 
-        let currentLang = safeGetItem('appLang') || 'my';
-        let dailyRate = parseFloat(safeGetItem('dailyRate')) || 0;
-        let otRate = parseFloat(safeGetItem('otRate')) || 0;
+    let currentLang = safeGetItem('appLang') || 'my';
+    let editingDateKey = null;
 
-        const now = new Date();
-        const currentYear = now.getFullYear();
-        const currentMonth = now.getMonth() + 1;
-        const todayStr = currentYear + '-' + String(currentMonth).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    const currentMonth = now.getMonth() + 1;
+    const todayKey = `${currentYear}-${String(currentMonth).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
-        let viewedYear = currentYear;
-        let viewedMonth = currentMonth;
+    let viewedYear = currentYear;
+    let viewedMonth = currentMonth;
 
-        function getStorageKeyFor(y, m) {
-            return 'historyLogs_' + y + '_' + m;
+    function getStorageKey(y, m) {
+      return `attendance_${y}_${m}`;
+    }
+
+    function loadDataFor(y, m) {
+      try {
+        const raw = safeGetItem(getStorageKey(y, m));
+        const parsed = raw ? JSON.parse(raw) : {};
+        return (parsed && typeof parsed === 'object') ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveDataFor(y, m, dataObj) {
+      safeSetItem(getStorageKey(y, m), JSON.stringify(dataObj));
+    }
+
+    let attendanceData = loadDataFor(viewedYear, viewedMonth);
+
+    function formatNumber(num) {
+      return Number(num || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastMsg');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    function onRateInputChange() {
+      const daily = parseFloat(document.getElementById('dailyRateInput').value) || 0;
+      const ot = parseFloat(document.getElementById('otRateInput').value) || 0;
+      safeSetItem('salaryRates', JSON.stringify({ daily, ot }));
+      updateDisplay();
+    }
+
+    function loadRates() {
+      try {
+        const raw = safeGetItem('salaryRates');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.daily) document.getElementById('dailyRateInput').value = parsed.daily;
+          if (parsed.ot) document.getElementById('otRateInput').value = parsed.ot;
         }
+      } catch (e) {}
+    }
 
-        function loadLogsFor(y, m) {
-            try {
-                const raw = safeGetItem(getStorageKeyFor(y, m));
-                const parsed = raw ? JSON.parse(raw) : [];
-                return Array.isArray(parsed) ? parsed : [];
-            } catch (_) {
-                return [];
-            }
+    function populateMonthDropdown() {
+      const select = document.getElementById('monthSelect');
+      if (!select) return;
+
+      const keys = safeGetAllKeys().filter(k => k.startsWith('attendance_'));
+      const ymSet = new Set([`${currentYear}_${currentMonth}`, `${viewedYear}_${viewedMonth}`]);
+
+      keys.forEach(k => {
+        const parts = k.split('_');
+        if (parts.length === 3) {
+          ymSet.add(`${parts[1]}_${parts[2]}`);
         }
+      });
 
-        function saveLogsFor(y, m, logs) {
-            safeSetItem(getStorageKeyFor(y, m), JSON.stringify(logs));
+      const sorted = Array.from(ymSet).sort((a, b) => {
+        const [ya, ma] = a.split('_').map(Number);
+        const [yb, mb] = b.split('_').map(Number);
+        return (yb * 12 + mb) - (ya * 12 + ma);
+      });
+
+      select.innerHTML = '';
+      sorted.forEach(ym => {
+        const [y, m] = ym.split('_').map(Number);
+        const opt = document.createElement('option');
+        opt.value = ym;
+        opt.textContent = `${y}-${String(m).padStart(2, '0')}`;
+        if (y === viewedYear && m === viewedMonth) {
+          opt.selected = true;
         }
+        select.appendChild(opt);
+      });
+    }
 
-        let historyLogs = loadLogsFor(viewedYear, viewedMonth);
-        let editingIndex = null;
+    function onMonthSelectChange() {
+      const select = document.getElementById('monthSelect');
+      const [y, m] = select.value.split('_').map(Number);
+      viewedYear = y;
+      viewedMonth = m;
+      attendanceData = loadDataFor(viewedYear, viewedMonth);
+      updateDisplay();
+    }
 
-        function formatMoney(num) {
-            const val = Number(num) || 0;
-            return val.toLocaleString(undefined, { maximumFractionDigits: 2 });
+    function switchToCurrentMonth() {
+      viewedYear = currentYear;
+      viewedMonth = currentMonth;
+      attendanceData = loadDataFor(viewedYear, viewedMonth);
+      populateMonthDropdown();
+      updateDisplay();
+    }
+
+    function logAttendance(daysToAdd, otToAdd) {
+      if (viewedYear !== currentYear || viewedMonth !== currentMonth) {
+        viewedYear = currentYear;
+        viewedMonth = currentMonth;
+        attendanceData = loadDataFor(viewedYear, viewedMonth);
+      }
+
+      if (!attendanceData[todayKey]) {
+        attendanceData[todayKey] = { days: 0, ot: 0 };
+      }
+
+      attendanceData[todayKey].days = Number((attendanceData[todayKey].days + daysToAdd).toFixed(2));
+      attendanceData[todayKey].ot = Number((attendanceData[todayKey].ot + otToAdd).toFixed(2));
+
+      saveDataFor(viewedYear, viewedMonth, attendanceData);
+      populateMonthDropdown();
+      updateDisplay();
+      showToast(translations[currentLang].toastSaved);
+    }
+
+    function openPastDateModal() {
+      document.getElementById('pastDateInput').value = todayKey;
+      document.getElementById('pastDaysInput').value = 1;
+      document.getElementById('pastOtInput').value = 0;
+      document.getElementById('pastDateModal').classList.add('active');
+    }
+
+    function closePastDateModal() {
+      document.getElementById('pastDateModal').classList.remove('active');
+    }
+
+    function savePastDate() {
+      const t = translations[currentLang];
+      const dateStr = document.getElementById('pastDateInput').value;
+      if (!dateStr) {
+        alert(t.alertSelectDate);
+        return;
+      }
+      const daysVal = parseFloat(document.getElementById('pastDaysInput').value) || 0;
+      const otVal = parseFloat(document.getElementById('pastOtInput').value) || 0;
+
+      const [y, m] = dateStr.split('-').map(Number);
+      const targetData = loadDataFor(y, m);
+
+      if (targetData[dateStr]) {
+        const overwrite = confirm(t.confirmOverwrite(dateStr));
+        if (overwrite) {
+          targetData[dateStr] = { days: daysVal, ot: otVal };
+        } else {
+          targetData[dateStr].days = Number((targetData[dateStr].days + daysVal).toFixed(2));
+          targetData[dateStr].ot = Number((targetData[dateStr].ot + otVal).toFixed(2));
         }
+      } else {
+        targetData[dateStr] = { days: daysVal, ot: otVal };
+      }
 
-        function updateSalaryRates() {
-            const dVal = parseFloat(document.getElementById('dailyRateInput').value);
-            const oVal = parseFloat(document.getElementById('otRateInput').value);
-            dailyRate = isNaN(dVal) || dVal < 0 ? 0 : dVal;
-            otRate = isNaN(oVal) || oVal < 0 ? 0 : oVal;
-            safeSetItem('dailyRate', String(dailyRate));
-            safeSetItem('otRate', String(otRate));
-            updateDisplay();
+      saveDataFor(y, m, targetData);
+      viewedYear = y;
+      viewedMonth = m;
+      attendanceData = targetData;
+
+      closePastDateModal();
+      populateMonthDropdown();
+      updateDisplay();
+      showToast(t.toastSaved);
+    }
+
+    function openEditModal(dateKey) {
+      editingDateKey = dateKey;
+      const rec = attendanceData[dateKey] || { days: 0, ot: 0 };
+      document.getElementById('editModalDate').textContent = dateKey;
+      document.getElementById('editDaysInput').value = rec.days;
+      document.getElementById('editOtInput').value = rec.ot;
+      document.getElementById('editModal').classList.add('active');
+    }
+
+    function closeEditModal() {
+      editingDateKey = null;
+      document.getElementById('editModal').classList.remove('active');
+    }
+
+    function saveEdit() {
+      if (!editingDateKey) return;
+      const daysVal = parseFloat(document.getElementById('editDaysInput').value) || 0;
+      const otVal = parseFloat(document.getElementById('editOtInput').value) || 0;
+
+      if (daysVal <= 0 && otVal <= 0) {
+        delete attendanceData[editingDateKey];
+      } else {
+        attendanceData[editingDateKey] = { days: daysVal, ot: otVal };
+      }
+
+      saveDataFor(viewedYear, viewedMonth, attendanceData);
+      closeEditModal();
+      updateDisplay();
+      showToast(translations[currentLang].toastUpdated);
+    }
+
+    function deleteRecord() {
+      if (!editingDateKey) return;
+      const t = translations[currentLang];
+      if (!confirm(t.confirmDelete(editingDateKey))) return;
+
+      delete attendanceData[editingDateKey];
+      saveDataFor(viewedYear, viewedMonth, attendanceData);
+      closeEditModal();
+      updateDisplay();
+      showToast(t.toastDeleted);
+    }
+
+    function resetAllData() {
+      const t = translations[currentLang];
+      if (!confirm(t.confirmReset(viewedMonth, viewedYear))) return;
+
+      attendanceData = {};
+      safeRemoveItem(getStorageKey(viewedYear, viewedMonth));
+      populateMonthDropdown();
+      updateDisplay();
+      showToast(t.toastReset);
+    }
+function updateDisplay() {
+      const t = translations[currentLang];
+      const isCurrent = (viewedYear === currentYear && viewedMonth === currentMonth);
+
+      document.getElementById('todayDate').textContent = `${t.todayPrefix} ${todayKey}`;
+
+      const noteEl = document.getElementById('viewingNote');
+      if (isCurrent) {
+        noteEl.classList.remove('active');
+        noteEl.textContent = '';
+      } else {
+        noteEl.classList.add('active');
+        noteEl.textContent = t.viewingNote(viewedMonth, viewedYear, isCurrent);
+      }
+
+      document.getElementById('summaryTitle').textContent = t.summaryTitle(viewedMonth, viewedYear, isCurrent);
+
+      let sumDays = 0;
+      let sumOT = 0;
+
+      const sortedDates = Object.keys(attendanceData).sort((a, b) => b.localeCompare(a));
+
+      sortedDates.forEach(date => {
+        const rec = attendanceData[date];
+        sumDays += Number(rec.days || 0);
+        sumOT += Number(rec.ot || 0);
+      });
+
+      document.getElementById('totalDays').textContent = `${formatNumber(sumDays)} ${t.dayUnit}`;
+      document.getElementById('totalOT').textContent = `${formatNumber(sumOT)} ${t.hrUnit}`;
+
+      // Salary calculation
+      const dailyRate = parseFloat(document.getElementById('dailyRateInput').value) || 0;
+      const otRate = parseFloat(document.getElementById('otRateInput').value) || 0;
+      const regPay = sumDays * dailyRate;
+      const otPay = sumOT * otRate;
+      const totalPay = regPay + otPay;
+
+      document.getElementById('regularPayVal').textContent = formatNumber(regPay);
+      document.getElementById('otPayVal').textContent = formatNumber(otPay);
+      document.getElementById('totalPayVal').textContent = formatNumber(totalPay);
+
+      // History list
+      const historyList = document.getElementById('historyList');
+      if (sortedDates.length === 0) {
+        historyList.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:13px; padding:16px 0;">${t.emptyHistory}</div>`;
+      } else {
+        historyList.innerHTML = sortedDates.map(date => {
+          const rec = attendanceData[date];
+          const dayBadge = rec.days > 0 ? `<span class="history-badge">${formatNumber(rec.days)} ${t.dayUnit}</span>` : '';
+          const otBadge = rec.ot > 0 ? `<span class="history-badge" style="background:#dcfce7; color:#15803d;">OT ${formatNumber(rec.ot)} ${t.hrUnit}</span>` : '';
+          return `
+            <div class="history-item">
+              <div class="history-info">
+                <strong>${date}</strong> ${dayBadge} ${otBadge}
+              </div>
+              <button type="button" class="btn-edit-item" onclick="openEditModal('${date}')">${t.editBtn}</button>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      safeSetItem('appLang', lang);
+
+      document.getElementById('btnLangMy').classList.toggle('active', lang === 'my');
+      document.getElementById('btnLangEn').classList.toggle('active', lang === 'en');
+
+      const t = translations[lang];
+      document.getElementById('langLabel').textContent = t.langLabel;
+      document.getElementById('installBtnText').textContent = t.installBtn;
+      document.getElementById('tutorialTitle').textContent = t.tutorialTitle;
+      document.getElementById('tutorialSub').textContent = t.tutorialSub;
+      document.getElementById('telegramBtn').textContent = t.telegramBtn;
+      document.getElementById('btnRegular').textContent = t.btnRegular;
+      document.getElementById('otSectionTitle').textContent = t.otSection;
+
+      document.getElementById('btnOt05').textContent = t.otButtons['0.5'];
+      document.getElementById('btnOt1').textContent = t.otButtons['1'];
+      document.getElementById('btnOt15').textContent = t.otButtons['1.5'];
+      document.getElementById('btnOt2').textContent = t.otButtons['2'];
+      document.getElementById('btnOt25').textContent = t.otButtons['2.5'];
+      document.getElementById('btnOt3').textContent = t.otButtons['3'];
+      document.getElementById('btnOt35').textContent = t.otButtons['3.5'];
+      document.getElementById('btnOt4').textContent = t.otButtons['4'];
+      document.getElementById('btnOt5').textContent = t.otButtons['5'];
+
+      document.getElementById('btnCurrentMonth').textContent = t.currentMonthBtn;
+      document.getElementById('daysLabel').textContent = t.daysLabel;
+      document.getElementById('otLabel').textContent = t.otLabel;
+      document.getElementById('salaryTitle').textContent = t.salaryTitle;
+      document.getElementById('dailyRateLabel').textContent = t.dailyRateLabel;
+      document.getElementById('otRateLabel').textContent = t.otRateLabel;
+      document.getElementById('regularPayLabel').textContent = t.regularPayLabel;
+      document.getElementById('otPayLabel').textContent = t.otPayLabel;
+      document.getElementById('totalPayLabel').textContent = t.totalPayLabel;
+      document.getElementById('historyTitle').textContent = t.historyTitle;
+      document.getElementById('btnAddPast').textContent = t.btnAddPast;
+      document.getElementById('btnReset').textContent = t.btnReset;
+
+      document.getElementById('pastModalTitle').textContent = t.pastModalTitle;
+      document.getElementById('pastModalSubtitle').textContent = t.pastModalSubtitle;
+      document.getElementById('pastDateLabel').textContent = t.pastDateLabel;
+      document.getElementById('pastDaysLabel').textContent = t.pastDaysLabel;
+      document.getElementById('pastOtLabel').textContent = t.pastOtLabel;
+      document.getElementById('btnPastCancel').textContent = t.btnCancel;
+      document.getElementById('btnPastSave').textContent = t.btnSave;
+
+      document.getElementById('modalTitle').textContent = t.modalTitle;
+      document.getElementById('editDaysLabel').textContent = t.editDaysLabel;
+      document.getElementById('editOtLabel').textContent = t.editOtLabel;
+      document.getElementById('btnModalDelete').textContent = t.btnDelete;
+      document.getElementById('btnModalCancel').textContent = t.btnCancel;
+      document.getElementById('btnModalSave').textContent = t.btnSave;
+
+      updateDisplay();
+    }
+   // PWA Install Prompt Handling
+    let deferredPrompt = null;
+    const installBtn = document.getElementById('btnInstall');
+
+    // Show install button if not already installed as standalone app
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (!isStandalone && installBtn) {
+      installBtn.classList.add('show');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installBtn) {
+        installBtn.classList.add('show');
+      }
+    });
+
+    async function installPWA() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          deferredPrompt = null;
+          if (installBtn) installBtn.classList.remove('show');
         }
+      } else {
+        alert(translations[currentLang].toastInstallHelp);
+      }
+    }
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      if (installBtn) installBtn.classList.remove('show');
+    });
+
+    // Register Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Initialize App
+    loadRates();
+    populateMonthDropdown();
+    setLanguage(currentLang);
+  </script>
+</body>
+</html>
