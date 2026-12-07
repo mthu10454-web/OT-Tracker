@@ -129,7 +129,7 @@
     }
     .btn-main:active { transform: scale(0.98); }
 
-   .section-title {
+    .section-title {
       font-size: 13px;
       font-weight: 800;
       color: #334155;
@@ -457,6 +457,7 @@
       font-weight: 800;
       color: var(--success-dark);
     }
+
     .btn-pdf {
       width: 100%;
       margin-top: 12px;
@@ -528,8 +529,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-
-    /* Footer */
+/* Footer */
     .telegram-mini {
       display: flex;
       justify-content: space-between;
@@ -704,6 +704,7 @@
         <button type="button" class="lang-btn" id="btnLangEn" onclick="setLanguage('en')">English</button>
       </div>
     </div>
+
     <header>
       <h1>OAKKER KYAW</h1>
       <p id="todayDate">ယနေ့ရက်စွဲ -</p>
@@ -745,7 +746,6 @@
       </div>
 
       <div class="viewing-note" id="viewingNote"></div>
-
       <!-- Colored Header like Traditional Calendar -->
       <div class="cal-weekdays" id="calWeekdays">
         <div class="cal-wd wd-sun">SUNDAY<br>တနင်္ဂနွေ</div>
@@ -865,7 +865,7 @@
       </div>
     </div>
 
-<!-- DAILY RECORDS LIST -->
+    <!-- DAILY RECORDS LIST -->
     <div class="history-header-row">
       <div class="section-title" id="historyTitle" style="margin-bottom: 0;">ရက်အလိုက် မှတ်တမ်းများ</div>
       <button type="button" class="btn-add-past" id="btnAddPast" onclick="openPastDateModal()">+ ရက်ဟောင်းထည့်မည်</button>
@@ -909,7 +909,6 @@
       </div>
     </div>
   </div>
-
   <!-- Edit Modal (Includes Custom Single-Day Wage Override) -->
   <div class="modal-overlay" id="editModal">
     <div class="modal-card">
@@ -1022,7 +1021,7 @@
           '2027-07-18': 'Asalha Bucha ဝါဆိုလပြည့်'
         }
       },
-MM: {
+      MM: {
         fixed: {
           '01-01': 'New Year နှစ်သစ်ကူး',
           '01-04': 'လွတ်လပ်ရေးနေ့',
@@ -1152,7 +1151,7 @@ MM: {
           '4': '+ 4 hrs',
           '5': '+ 5 hrs'
         },
-        currentMonthBtn: 'Today',
+currentMonthBtn: 'Today',
         legWork: 'Worked',
         legCustom: 'Custom Day Pay (75%)',
         legHoliday: 'Public Holiday',
@@ -1294,7 +1293,7 @@ MM: {
       } catch (e) {}
     }
 
-function populateMonthDropdown() {
+    function populateMonthDropdown() {
       const select = document.getElementById('monthSelect');
       if (!select) return;
 
@@ -1336,8 +1335,7 @@ function populateMonthDropdown() {
       loadRatesForViewedMonth();
       updateDisplay();
     }
-
-    function changeMonthBy(delta) {
+function changeMonthBy(delta) {
       const d = new Date(viewedYear, viewedMonth - 1 + delta, 1);
       viewedYear = d.getFullYear();
       viewedMonth = d.getMonth() + 1;
@@ -1525,7 +1523,7 @@ function populateMonthDropdown() {
       showToast(translations[currentLang].toastUpdated);
     }
 
-function deleteRecord() {
+    function deleteRecord() {
       if (!editingDateKey) return;
       const t = translations[currentLang];
       if (!confirm(t.confirmDelete(editingDateKey))) return;
@@ -1540,8 +1538,7 @@ function deleteRecord() {
     function resetAllData() {
       const t = translations[currentLang];
       if (!confirm(t.confirmReset(viewedMonth, viewedYear))) return;
-
-      attendanceData = {};
+attendanceData = {};
       safeRemoveItem(getStorageKey(viewedYear, viewedMonth));
       populateMonthDropdown();
       updateDisplay();
@@ -1686,7 +1683,7 @@ function deleteRecord() {
       }
     }
 
-function exportPaySlipPDF() {
+    function exportPaySlipPDF() {
       const calc = getCalculatedTotals();
       const ymStr = `${viewedYear}-${String(viewedMonth).padStart(2, '0')}`;
       document.getElementById('slipMonthText').textContent = `လစဉ်စာရင်း (Period): ${ymStr}`;
@@ -1741,8 +1738,7 @@ function exportPaySlipPDF() {
           <td class="num">${formatNumber(calc.totalPay)}</td>
         </tr>
       `;
-
-      window.print();
+window.print();
     }
 
     function setLanguage(lang) {
@@ -1871,3 +1867,7 @@ function exportPaySlipPDF() {
   </script>
 </body>
 </html>
+
+
+
+
