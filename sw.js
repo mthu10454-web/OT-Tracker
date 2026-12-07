@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ot-tracker-v27';
+const CACHE_NAME = 'ot-tracker-v28';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
