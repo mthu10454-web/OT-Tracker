@@ -14,6 +14,7 @@
       --primary-dark: #1d4ed8;
       --success: #16a34a;
       --success-dark: #15803d;
+      --danger: #dc2626;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
@@ -30,7 +31,7 @@
     body {
       background-color: var(--bg);
       margin: 0;
-      padding: 12px;
+      padding: 10px;
       display: flex;
       justify-content: center;
       color: var(--text);
@@ -39,10 +40,10 @@
     .app-card {
       background: var(--card);
       width: 100%;
-      max-width: 450px;
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+      max-width: 460px;
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
 
     /* Top Bar */
@@ -50,7 +51,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .app-badge {
       font-size: 11px;
@@ -82,21 +83,21 @@
       background: var(--primary);
       color: #ffffff;
     }
-    header { text-align: center; margin-bottom: 14px; }
-    header h1 { margin: 0 0 4px 0; font-size: 21px; font-weight: 800; letter-spacing: 0.4px; }
-    header p { margin: 0; color: var(--muted); font-size: 13px; font-weight: 600; }
 
-    /* Install & Telegram Compact */
+    header { text-align: center; margin-bottom: 12px; }
+    header h1 { margin: 0 0 3px 0; font-size: 20px; font-weight: 800; }
+    header p { margin: 0; color: var(--muted); font-size: 12.5px; font-weight: 600; }
+
     .btn-install {
       display: none;
       width: 100%;
-      padding: 12px;
+      padding: 11px;
       margin-bottom: 12px;
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff;
       border: none;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       align-items: center;
@@ -105,27 +106,26 @@
     }
     .btn-install.show { display: flex; }
 
-    /* PRIMARY ACTION ZONE (Highlighted) */
+    /* PRIMARY ACTION ZONE */
     .action-zone {
       background: #f8fafc;
       border: 1.5px solid #cbd5e1;
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 18px;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 16px;
     }
     .btn-main {
       width: 100%;
-      padding: 16px;
+      padding: 15px;
       background: linear-gradient(135deg, var(--success), var(--success-dark));
       color: white;
       border: none;
-      border-radius: 14px;
-      font-size: 16px;
+      border-radius: 13px;
+      font-size: 15.5px;
       font-weight: 800;
       cursor: pointer;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
-      transition: transform 0.1s ease;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
     }
     .btn-main:active { transform: scale(0.98); }
 
@@ -142,18 +142,17 @@
     .grid-ot {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 7px;
     }
     .btn-ot {
-      padding: 11px 6px;
+      padding: 10px 5px;
       background: #ffffff;
       border: 1.5px solid #cbd5e1;
-      border-radius: 11px;
+      border-radius: 10px;
       color: var(--primary-dark);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.12s ease;
     }
     .btn-ot:active {
       transform: scale(0.96);
@@ -161,162 +160,231 @@
       border-color: var(--primary);
     }
 
-    /* Month Selector & Mini Calendar */
+    /* CLASSIC WALL-CALENDAR STYLE WITH HOLIDAYS */
     .calendar-card {
       background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 18px;
+      border: 2px solid #94a3b8;
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
     }
-    .month-bar {
+    .cal-top-controls {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .month-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: 1;
     }
     .month-select {
       flex: 1;
-      padding: 8px 10px;
-      border-radius: 10px;
+      min-width: 110px;
+      padding: 6px 8px;
+      border-radius: 8px;
       border: 1.5px solid #cbd5e1;
       background: #f8fafc;
       color: var(--text);
-      font-size: 13.5px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+       .holiday-select {
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1.5px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      font-size: 12px;
       font-weight: 700;
-      outline: none;
     }
     .btn-nav {
-      padding: 8px 11px;
-      border-radius: 10px;
+      padding: 6px 9px;
+      border-radius: 8px;
       border: 1px solid #bfdbfe;
       background: #eff6ff;
       color: var(--primary-dark);
-      font-size: 12.5px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 800;
       cursor: pointer;
     }
     .viewing-note {
-      font-size: 11.5px;
+      font-size: 11px;
       color: #b45309;
       background: #fef3c7;
       border: 1px solid #fde68a;
-      padding: 6px 10px;
-      border-radius: 8px;
-      margin-bottom: 10px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      margin-bottom: 8px;
       font-weight: 600;
       display: none;
     }
     .viewing-note.active { display: block; }
 
-    /* Mini Calendar Grid */
+    /* Traditional Colored Header Row like Wall Calendar */
     .cal-weekdays {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      text-align: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
+      gap: 2px;
+      margin-bottom: 3px;
     }
+    .cal-wd {
+      text-align: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: #ffffff;
+      padding: 5px 1px;
+      border-radius: 5px;
+      line-height: 1.15;
+    }
+    .wd-sun { background: #dc2626; }
+    .wd-mon { background: #1d4ed8; }
+    .wd-tue { background: #2563eb; }
+    .wd-wed { background: #1d4ed8; }
+    .wd-thu { background: #2563eb; }
+    .wd-fri { background: #1d4ed8; }
+    .wd-sat { background: #dc2626; }
+
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
+      gap: 2px;
+      background: #cbd5e1;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      overflow: hidden;
     }
     .cal-cell {
-      aspect-ratio: 1 / 1;
-      border-radius: 9px;
-      border: 1px solid #f1f5f9;
-      background: #f8fafc;
+      min-height: 52px;
+      background: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
+      justify-content: space-between;
+      padding: 3px 2px;
       cursor: pointer;
       position: relative;
-      padding: 2px;
+      text-align: center;
     }
- .cal-cell.empty {
-      background: transparent;
-      border: none;
+    .cal-cell.empty {
+      background: #f8fafc;
       cursor: default;
     }
     .cal-cell.today {
-      border: 2px solid var(--primary);
+      box-shadow: inset 0 0 0 2px #2563eb;
     }
     .cal-cell.has-work {
       background: #dcfce7;
-      border-color: #86efac;
-      color: #14532d;
+    }
+    .cal-cell.has-custom {
+      background: #fef9c3;
+    }
+    .cal-day-num {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .cal-day-num.is-holiday, .cal-day-num.is-weekend {
+      color: #dc2626;
+    }
+    .cal-holiday-name {
+      font-size: 7.5px;
+      font-weight: 700;
+      color: #dc2626;
+      line-height: 1.05;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+    .cal-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1px;
+      width: 100%;
     }
     .cal-ot-tag {
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 800;
       background: #2563eb;
       color: #fff;
-      padding: 1px 4px;
-      border-radius: 4px;
-      margin-top: 1px;
-      line-height: 1.1;
+      padding: 0 3px;
+      border-radius: 3px;
+      line-height: 1.2;
     }
+    .cal-custom-tag {
+      font-size: 8px;
+      font-weight: 800;
+      background: #d97706;
+      color: #fff;
+      padding: 0 3px;
+      border-radius: 3px;
+      line-height: 1.2;
+    }
+
     .cal-legend {
       display: flex;
-      justify-content: flex-end;
-      gap: 12px;
-      margin-top: 8px;
-      font-size: 11px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 7px;
+      font-size: 10.5px;
       color: var(--muted);
+      font-weight: 600;
     }
     .legend-dot {
       display: inline-block;
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      margin-right: 4px;
+      margin-right: 3px;
     }
 
-    /* Summary & Salary Box */
+    /* SUMMARY & SALARY BOX */
     .summary-box {
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .summary-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 7px 0;
+      padding: 6px 0;
       border-bottom: 1px dashed #cbd5e1;
-      font-size: 14px;
+      font-size: 13.5px;
     }
     .summary-row:last-of-type { border-bottom: none; }
-    .summary-val { font-weight: 800; font-size: 15.5px; }
+    .summary-val { font-weight: 800; font-size: 15px; }
 
-    /* Salary & Welfare Calculator */
     .salary-box {
       background: #f0fdf4;
       border: 1.5px solid #bbf7d0;
       border-radius: 14px;
-      padding: 14px;
-      margin-top: 12px;
+      padding: 13px;
+      margin-top: 10px;
     }
     .salary-header {
       font-size: 14px;
       font-weight: 800;
       color: #166534;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .sub-group-label {
       font-size: 11.5px;
       font-weight: 800;
       color: #15803d;
-      margin: 10px 0 6px 0;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
+      margin: 8px 0 5px 0;
     }
     .rate-grid {
       display: grid;
@@ -335,16 +403,16 @@
       font-size: 11px;
       font-weight: 700;
       color: #334155;
-      margin-bottom: 4px;
-      line-height: 1.25;
+      margin-bottom: 3px;
+      line-height: 1.2;
     }
     .rate-field input {
       width: 100%;
       padding: 8px;
       border: 1.5px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 13.5px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 800;
       color: var(--text);
       background: #ffffff;
     }
@@ -365,7 +433,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 5px 0;
-      font-size: 13px;
+      font-size: 12.5px;
       color: #334155;
       border-bottom: 1px dashed #e2e8f0;
     }
@@ -379,9 +447,7 @@
       font-weight: 800;
       color: var(--success-dark);
     }
-
-/* PDF Export Button */
-    .btn-pdf {
+   .btn-pdf {
       width: 100%;
       margin-top: 12px;
       padding: 13px;
@@ -389,16 +455,14 @@
       color: #ffffff;
       border: none;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
     }
-    .btn-pdf:active { transform: scale(0.98); }
 
     /* History List */
     .history-header-row {
@@ -408,7 +472,7 @@
       margin-bottom: 8px;
     }
     .history-box {
-      max-height: 210px;
+      max-height: 220px;
       overflow-y: auto;
       background: #f8fafc;
       border-radius: 12px;
@@ -421,7 +485,7 @@
       align-items: center;
       padding: 8px 6px;
       border-bottom: 1px solid var(--border);
-      font-size: 13px;
+      font-size: 12.5px;
     }
     .history-item:last-child { border-bottom: none; }
     .history-badge {
@@ -429,10 +493,10 @@
       background: #e0e7ff;
       color: var(--primary-dark);
       font-weight: 700;
-      font-size: 11.5px;
-      padding: 2px 7px;
+      font-size: 11px;
+      padding: 2px 6px;
       border-radius: 6px;
-      margin-left: 4px;
+      margin-left: 3px;
     }
     .btn-edit-item {
       background: #eff6ff;
@@ -455,7 +519,7 @@
       cursor: pointer;
     }
 
-    /* Footer Links & Reset */
+    /* Footer */
     .telegram-mini {
       display: flex;
       justify-content: space-between;
@@ -504,24 +568,33 @@
     .modal-card {
       background: #ffffff;
       width: 100%;
-      max-width: 360px;
+      max-width: 370px;
       border-radius: 18px;
       padding: 18px;
       box-shadow: 0 20px 35px rgba(15, 23, 42, 0.25);
     }
     .modal-title { font-size: 16px; font-weight: 800; margin: 0 0 4px 0; }
-    .modal-subtitle { font-size: 12.5px; color: var(--muted); margin: 0 0 14px 0; }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+    .modal-subtitle { font-size: 12.5px; color: var(--muted); margin: 0 0 12px 0; }
+    .form-group { margin-bottom: 11px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
     .form-group input {
       width: 100%;
-      padding: 10px;
+      padding: 9px 10px;
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
-      font-size: 14.5px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
     }
-    .modal-actions { display: flex; gap: 8px; margin-top: 16px; }
+    .helper-hint {
+      font-size: 11px;
+      color: #b45309;
+      background: #fef3c7;
+      padding: 6px 8px;
+      border-radius: 7px;
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+    .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
     .modal-btn {
       flex: 1;
       padding: 10px;
@@ -534,7 +607,8 @@
     .btn-save { background: var(--primary); color: white; }
     .btn-cancel { background: #f1f5f9; color: #475569; }
     .btn-delete { background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3; }
-   /* Toast */
+
+    /* Toast */
     .toast {
       position: fixed;
       bottom: 22px;
@@ -592,7 +666,7 @@
         border: 1px solid #cbd5e1;
         padding: 9px 12px;
         text-align: left;
-        font-size: 13.5px;
+        font-size: 13px;
       }
       .slip-table th { background: #f1f5f9; }
       .slip-table td.num { text-align: right; font-weight: 700; }
@@ -646,27 +720,43 @@
       </div>
     </div>
 
-   <!-- MINI CALENDAR & MONTH ARCHIVE VIEWER -->
+    <!-- CLASSIC WALL CALENDAR WITH PUBLIC HOLIDAYS -->
     <div class="calendar-card">
-      <div class="month-bar">
-        <button type="button" class="btn-nav" onclick="changeMonthBy(-1)">◀</button>
-        <select class="month-select" id="monthSelect" onchange="onMonthSelectChange()"></select>
-        <button type="button" class="btn-nav" onclick="changeMonthBy(1)">▶</button>
-        <button type="button" class="btn-nav" id="btnCurrentMonth" onclick="switchToCurrentMonth()">ယခုလ</button>
+      <div class="cal-top-controls">
+        <div class="month-nav-group">
+          <button type="button" class="btn-nav" onclick="changeMonthBy(-1)">◀</button>
+          <select class="month-select" id="monthSelect" onchange="onMonthSelectChange()"></select>
+          <button type="button" class="btn-nav" onclick="changeMonthBy(1)">▶</button>
+          <button type="button" class="btn-nav" id="btnCurrentMonth" onclick="switchToCurrentMonth()">ယခုလ</button>
+        </div>
+        <select class="holiday-select" id="holidayCountrySelect" onchange="onHolidayCountryChange()">
+          <option value="TH">🇹🇭 ထိုင်း ရုံးပိတ်ရက်</option>
+          <option value="MM">🇲🇲 မြန်မာ ရုံးပိတ်ရက်</option>
+        </select>
       </div>
+
       <div class="viewing-note" id="viewingNote"></div>
 
+      <!-- Colored Header like Traditional Calendar -->
       <div class="cal-weekdays" id="calWeekdays">
-        <div>တနင်္ဂနွေ</div><div>တနင်္လာ</div><div>အင်္ဂါ</div><div>ဗုဒ္ဓဟူး</div><div>ကြာသပတေး</div><div>သောကြာ</div><div>စနေ</div>
+        <div class="cal-wd wd-sun">SUNDAY<br>တနင်္ဂနွေ</div>
+        <div class="cal-wd wd-mon">MONDAY<br>တနင်္လာ</div>
+        <div class="cal-wd wd-tue">TUESDAY<br>အင်္ဂါ</div>
+        <div class="cal-wd wd-wed">WEDNESDAY<br>ဗုဒ္ဓဟူး</div>
+        <div class="cal-wd wd-thu">THURSDAY<br>ကြာသပတေး</div>
+        <div class="cal-wd wd-fri">FRIDAY<br>သောကြာ</div>
+        <div class="cal-wd wd-sat">SATURDAY<br>စနေ</div>
       </div>
+
       <div class="cal-grid" id="calendarGrid"></div>
+
       <div class="cal-legend">
         <span><i class="legend-dot" style="background:#22c55e;"></i><span id="legWork">အလုပ်ဆင်း</span></span>
-        <span><i class="legend-dot" style="background:#2563eb;"></i><span id="legOt">OT နာရီ</span></span>
+        <span><i class="legend-dot" style="background:#f59e0b;"></i><span id="legCustom">သီးသန့်နေ့စားခ (75%)</span></span>
+        <span><i class="legend-dot" style="background:#dc2626;"></i><span id="legHoliday">ရုံးပိတ်ရက်</span></span>
       </div>
     </div>
-
-    <!-- SUMMARY & SALARY + WELFARE CALCULATOR -->
+   <!-- SUMMARY & SALARY + WELFARE CALCULATOR -->
     <div class="summary-box">
       <div class="section-title" id="summaryTitle">ဒီလ စုစုပေါင်း စာရင်း</div>
       <div class="summary-row">
@@ -687,11 +777,11 @@
         <div class="rate-grid">
           <div class="rate-field">
             <label for="dailyRateInput" id="dailyRateLabel">နေ့စား ၁ ရက် လုပ်အားခ</label>
-            <input type="number" id="dailyRateInput" min="0" step="any" placeholder="0" oninput="onRateInputChange()" />
+            <input type="number" id="dailyRateInput" min="0" step="any" placeholder="0" oninput="onRateInputChange()" onchange="onRateInputChange()" onkeyup="onRateInputChange()" />
           </div>
           <div class="rate-field">
             <label for="otRateInput" id="otRateLabel">OT ၁ နာရီ လုပ်အားခ</label>
-            <input type="number" id="otRateInput" min="0" step="any" placeholder="0" oninput="onRateInputChange()" />
+            <input type="number" id="otRateInput" min="0" step="any" placeholder="0" oninput="onRateInputChange()" onchange="onRateInputChange()" onkeyup="onRateInputChange()" />
           </div>
         </div>
 
@@ -700,15 +790,15 @@
         <div class="rate-grid-3">
           <div class="rate-field">
             <label for="lunchRateInput" id="lunchRateLabel">နေ့လည် ထမင်းစရိတ် (၁ရက်)</label>
-            <input type="number" id="lunchRateInput" min="0" step="any" placeholder="0" oninput="onRateInputChange()" />
+            <input type="number" id="lunchRateInput" min="0" step="any" placeholder="0" oninput="onRateInputChange()" onchange="onRateInputChange()" onkeyup="onRateInputChange()" />
           </div>
           <div class="rate-field">
             <label for="dinnerRateInput" id="dinnerRateLabel">ညနေ မုန့်ဖိုး/ထမင်း (၁ရက်)</label>
-            <input type="number" id="dinnerRateInput" min="0" step="any" placeholder="0" oninput="onRateInputChange()" />
+            <input type="number" id="dinnerRateInput" min="0" step="any" placeholder="0" oninput="onRateInputChange()" onchange="onRateInputChange()" onkeyup="onRateInputChange()" />
           </div>
           <div class="rate-field">
             <label for="diligenceInput" id="diligenceLabel">ရက်မှန်ကြေး (လစဉ်)</label>
-            <input type="number" id="diligenceInput" min="0" step="any" placeholder="0" oninput="onRateInputChange()" />
+            <input type="number" id="diligenceInput" min="0" step="any" placeholder="0" oninput="onRateInputChange()" onchange="onRateInputChange()" onkeyup="onRateInputChange()" />
           </div>
         </div>
 
@@ -717,6 +807,10 @@
           <div class="salary-row">
             <span id="regularPayLabel">ပုံမှန်ရက် လုပ်အားခ</span>
             <strong id="regularPayVal">0</strong>
+          </div>
+          <div class="salary-row" id="customPayRow" style="display:none; color:#b45309;">
+            <span id="customPayLabel">သီးသန့်ပြင်ထားသော နေ့စားခ (75% စသည်)</span>
+            <strong id="customPayVal">0</strong>
           </div>
           <div class="salary-row">
             <span id="otPayLabel">OT အချိန်ပို လုပ်အားခ</span>
@@ -763,10 +857,10 @@
     <button type="button" class="btn-reset" id="btnReset" onclick="resetAllData()">ဒီလ စာရင်းအားလုံး ဖျက်မည် (Reset)</button>
   </div>
 
-  <!-- Past Date Modal -->
+  <!-- Past Date / Calendar Cell Add Modal -->
   <div class="modal-overlay" id="pastDateModal">
     <div class="modal-card">
-      <h3 class="modal-title" id="pastModalTitle">ရက်ဟောင်း စာရင်းထည့်ရန်</h3>
+      <h3 class="modal-title" id="pastModalTitle">ရက်စွဲအလိုက် စာရင်းထည့်ရန်</h3>
       <p class="modal-subtitle" id="pastModalSubtitle">ရက်စွဲရွေးချယ်ပြီး အလုပ်ဆင်းရက်နှင့် OT ထည့်ပါ</p>
       <div class="form-group">
         <label for="pastDateInput" id="pastDateLabel">ရက်စွဲ ရွေးချယ်ပါ</label>
@@ -780,6 +874,11 @@
         <label for="pastOtInput" id="pastOtLabel">OT နာရီ (ဥပမာ - 1, 1.5, 2)</label>
         <input type="number" id="pastOtInput" min="0" step="0.5" value="0" />
       </div>
+      <div class="form-group">
+        <label for="pastCustomWageInput" id="pastCustomWageLabel">ဒီတစ်ရက်စာ သီးသန့်နေ့စားခ (Optional)</label>
+        <input type="number" id="pastCustomWageInput" min="0" step="any" placeholder="ပုံမှန်နှုန်းအတိုင်းဆို ဗလာထားပါ" />
+        <div class="helper-hint" id="pastCustomHint">💡 စက်ရုံပိတ်၍ 75% (ဥပမာ 300 ဘတ်) ရသည့်ရက်မျိုးဆိုလျှင် ဤနေရာတွင် 300 ဟု ရိုက်ထည့်ပါ။</div>
+      </div>
       <div class="modal-actions">
         <button type="button" class="modal-btn btn-cancel" id="btnPastCancel" onclick="closePastDateModal()">မလုပ်တော့ပါ</button>
         <button type="button" class="modal-btn btn-save" id="btnPastSave" onclick="savePastDate()">သိမ်းမည်</button>
@@ -787,7 +886,7 @@
     </div>
   </div>
 
-  <!-- Edit Modal -->
+  <!-- Edit Modal (Includes Custom Single-Day Wage Override) -->
   <div class="modal-overlay" id="editModal">
     <div class="modal-card">
       <h3 class="modal-title" id="modalTitle">စာရင်းပြင်ဆင်ရန်</h3>
@@ -799,6 +898,11 @@
       <div class="form-group">
         <label for="editOtInput" id="editOtLabel">OT နာရီ (ဥပမာ - 1, 1.5, 2)</label>
         <input type="number" id="editOtInput" min="0" step="0.5" />
+      </div>
+      <div class="form-group">
+        <label for="editCustomWageInput" id="editCustomWageLabel">ဒီတစ်ရက်စာ သီးသန့်နေ့စားခ (75% / 300 ဘတ် စသည်)</label>
+        <input type="number" id="editCustomWageInput" min="0" step="any" placeholder="ပုံမှန်နှုန်းအတိုင်းဆို ဗလာထားပါ" />
+        <div class="helper-hint" id="editCustomHint">💡 ဒီတစ်ရက်တည်းကို နေ့စားခ ပြင်ချင်ရင် (ဥပမာ 300) ထည့်ပါ။ ပုံမှန်နှုန်း ပြန်သုံးချင်ရင် ဖျက်ပြီး ဗလာထားပါ။</div>
       </div>
       <div class="modal-actions">
         <button type="button" class="modal-btn btn-delete" id="btnModalDelete" onclick="deleteRecord()">ဖျက်မည်</button>
@@ -837,7 +941,7 @@
   </div>
 
   <script>
-    // Safe Storage Engine (Crash-free across all Android WebViews & browsers)
+    // Safe Storage Engine
     const memoryStore = {};
     function safeGetItem(key) {
       try { if (window.localStorage) return window.localStorage.getItem(key); } catch (e) {}
@@ -864,7 +968,72 @@
       return Array.from(keys);
     }
 
-const translations = {
+    // Public Holidays Database (Recurring MM-DD + Specific Year Dates for TH & MM)
+    const publicHolidays = {
+      TH: {
+        fixed: {
+          '01-01': 'New Year နှစ်သစ်ကူး',
+          '04-06': 'Chakri Day',
+          '04-13': 'Songkran သင်္ကြန်',
+          '04-14': 'Songkran သင်္ကြန်',
+          '04-15': 'Songkran သင်္ကြန်',
+          '05-01': 'Labour Day အလုပ်သမားနေ့',
+          '05-04': 'Coronation Day',
+          '06-03': 'Queen Birthday',
+          '07-28': 'King Birthday',
+          '08-12': 'Mother Day အမေများနေ့',
+          '10-13': 'Rama IX Memorial',
+          '10-23': 'Chulalongkorn Day',
+          '12-05': 'Father Day အဖေများနေ့',
+          '12-10': 'Constitution Day',
+          '12-31': 'New Year Eve'
+        },
+        yearly: {
+          '2026-03-03': 'Makha Bucha မာဃပူဇာ',
+          '2026-05-31': 'Visakha Bucha ဝိသာခပူဇာ',
+          '2026-07-29': 'Asalha Bucha ဝါဆိုလပြည့်',
+          '2026-07-30': 'Buddhist Lent ဝါတွင်း',
+          '2027-02-21': 'Makha Bucha မာဃပူဇာ',
+          '2027-05-20': 'Visakha Bucha ဝိသာခပူဇာ',
+          '2027-07-18': 'Asalha Bucha ဝါဆိုလပြည့်'
+        }
+      },
+      MM: {
+        fixed: {
+          '01-01': 'New Year နှစ်သစ်ကူး',
+          '01-04': 'လွတ်လပ်ရေးနေ့',
+          '02-12': 'ပြည်ထောင်စုနေ့',
+          '03-02': 'တောင်သူလယ်သမားနေ့',
+          '03-27': 'တပ်မတော်နေ့',
+          '04-13': 'မဟာသင်္ကြန်အကြို',
+          '04-14': 'မဟာသင်္ကြန်အကျ',
+          '04-15': 'မဟာသင်္ကြန်အကြတ်',
+          '04-16': 'မဟာသင်္ကြန်အတက်',
+          '04-17': 'မြန်မာနှစ်ဆန်း ၁ ရက်',
+          '05-01': 'ကမ္ဘာ့အလုပ်သမားနေ့',
+          '07-19': 'အာဇာနည်နေ့',
+          '12-25': 'ခရစ္စမတ်နေ့'
+        },
+        yearly: {
+          '2026-03-02': 'တပေါင်းလပြည့်နေ့',
+          '2026-04-30': 'ကဆုန်လပြည့်နေ့',
+          '2026-07-29': 'ဝါဆိုလပြည့်နေ့',
+          '2026-10-26': 'သီတင်းကျွတ်လပြည့်',
+          '2026-11-24': 'တန်ဆောင်မုန်းလပြည့်',
+          '2026-12-04': 'အမျိုးသားနေ့'
+        }
+      }
+    };
+
+    function getHolidayName(y, m, d) {
+      const country = safeGetItem('holidayCountry') || 'TH';
+      const db = publicHolidays[country] || publicHolidays.TH;
+      const mmdd = `${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const yyyymmdd = `${y}-${mmdd}`;
+      return db.yearly[yyyymmdd] || db.fixed[mmdd] || '';
+    }
+
+    const translations = {
       my: {
         installBtn: 'App ကို Install လုပ်ရန်',
         todayPrefix: 'ယနေ့ရက်စွဲ -',
@@ -882,9 +1051,9 @@ const translations = {
           '5': '+ 5 နာရီ'
         },
         currentMonthBtn: 'ယခုလ',
-        weekdays: ['တနင်္ဂနွေ', 'တနင်္လာ', 'အင်္ဂါ', 'ဗုဒ္ဓဟူး', 'ကြာသပတေး', 'သောကြာ', 'စနေ'],
         legWork: 'အလုပ်ဆင်း',
-        legOt: 'OT နာရီ',
+        legCustom: 'သီးသန့်နေ့စားခ (75%)',
+        legHoliday: 'ရုံးပိတ်ရက်',
         viewingNote: (m, y, isCurrent) => isCurrent ? '' : `⚠️ ယခုကြည့်ရှုနေသည်မှာ (${y}-${String(m).padStart(2, '0')}) မှတ်တမ်းဟောင်း ဖြစ်ပါသည်။`,
         summaryTitle: (m, y, isCurrent) => isCurrent ? 'ဒီလ စုစုပေါင်း စာရင်း' : `${y}-${String(m).padStart(2, '0')} စုစုပေါင်း စာရင်း`,
         daysLabel: 'အလုပ်ဆင်းရက် စုစုပေါင်း',
@@ -900,6 +1069,7 @@ const translations = {
         dinnerRateLabel: 'ညနေ မုန့်ဖိုး/ထမင်း (၁ရက်)',
         diligenceLabel: 'ရက်မှန်ကြေး (လစဉ်)',
         regularPayLabel: 'ပုံမှန်ရက် လုပ်အားခ',
+        customPayLabel: 'သီးသန့်ပြင်ထားသော နေ့စားခ (75% စသည်)',
         otPayLabel: 'OT အချိန်ပို လုပ်အားခ',
         lunchPayLabel: 'နေ့လည် ထမင်းစရိတ် စုစုပေါင်း',
         dinnerPayLabel: 'ညနေ ထမင်းစရိတ်/မုန့်ဖိုး စုစုပေါင်း',
@@ -913,19 +1083,23 @@ const translations = {
         tutorialTitle: 'App အသုံးပြုနည်း Tutorial',
         telegramBtn: '✈️ Telegram',
         btnReset: 'ဒီလ စာရင်းအားလုံး ဖျက်မည် (Reset)',
-        pastModalTitle: 'ရက်ဟောင်း စာရင်းထည့်ရန်',
+        pastModalTitle: 'ရက်စွဲအလိုက် စာရင်းထည့်ရန်',
         pastModalSubtitle: 'ရက်စွဲရွေးချယ်ပြီး အလုပ်ဆင်းရက်နှင့် OT ထည့်ပါ',
         pastDateLabel: 'ရက်စွဲ ရွေးချယ်ပါ',
         pastDaysLabel: 'အလုပ်ဆင်းရက် (ဥပမာ - 1, 0.5, 0)',
         pastOtLabel: 'OT နာရီ (ဥပမာ - 1, 1.5, 2)',
+        pastCustomWageLabel: 'ဒီတစ်ရက်စာ သီးသန့်နေ့စားခ (Optional)',
+        pastCustomHint: '💡 စက်ရုံပိတ်၍ 75% (ဥပမာ 300 ဘတ်) ရသည့်ရက်မျိုးဆိုလျှင် ဤနေရာတွင် 300 ဟု ရိုက်ထည့်ပါ။',
         modalTitle: 'စာရင်းပြင်ဆင်ရန်',
         editDaysLabel: 'အလုပ်ဆင်းရက် (ဥပမာ - 1, 0.5, 0)',
         editOtLabel: 'OT နာရီ (ဥပမာ - 1, 1.5, 2)',
+        editCustomWageLabel: 'ဒီတစ်ရက်စာ သီးသန့်နေ့စားခ (75% / 300 ဘတ် စသည်)',
+        editCustomHint: '💡 ဒီတစ်ရက်တည်းကို နေ့စားခ ပြင်ချင်ရင် (ဥပမာ 300) ထည့်ပါ။ ပုံမှန်နှုန်း ပြန်သုံးချင်ရင် ဖျက်ပြီး ဗလာထားပါ။',
         btnDelete: 'ဖျက်မည်',
         btnCancel: 'မလုပ်တော့ပါ',
         btnSave: 'သိမ်းမည်',
         alertSelectDate: 'ကျေးဇူးပြု၍ ရက်စွဲ ရွေးချယ်ပါ။',
-        confirmOverwrite: (d) => `${d} အတွက် စာရင်းရှိပြီးသား ဖြစ်ပါသည်။ အသစ်ပြင်သိမ်းမလား? (OK = ပြင်သိမ်းမည် / Cancel = ပေါင်းထည့်မည်)`,
+        confirmOverwrite: (d) => `${d} အတွက် စာရင်းရှိပြီးသား ဖြစ်ပါသည်။ အသစ်ပြင်သိမ်းမလား?`,
         confirmDelete: (d) => `${d} ရက်စွဲ မှတ်တမ်းကို ဖျက်မှာ သေချာပါသလား?`,
         confirmReset: (m, y) => `${y}-${String(m).padStart(2, '0')} လအတွက် စာရင်းအားလုံးကို ဖျက်မှာ သေချာပါသလား?`,
         toastSaved: '✅ မှတ်တမ်းသိမ်းပြီးပါပြီ',
@@ -950,10 +1124,10 @@ const translations = {
           '4': '+ 4 hrs',
           '5': '+ 5 hrs'
         },
-        currentMonthBtn: 'Today',
-        weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+currentMonthBtn: 'Today',
         legWork: 'Worked',
-        legOt: 'OT Hrs',
+        legCustom: 'Custom Day Pay (75%)',
+        legHoliday: 'Public Holiday',
         viewingNote: (m, y, isCurrent) => isCurrent ? '' : `⚠️ Viewing past archive for (${y}-${String(m).padStart(2, '0')}).`,
         summaryTitle: (m, y, isCurrent) => isCurrent ? "This Month's Summary" : `${y}-${String(m).padStart(2, '0')} Summary`,
         daysLabel: 'Total Workdays',
@@ -969,6 +1143,7 @@ const translations = {
         dinnerRateLabel: 'Dinner/Snack (/Day)',
         diligenceLabel: 'Diligence Bonus (/Mo)',
         regularPayLabel: 'Regular Work Pay',
+        customPayLabel: 'Custom Single-Day Pay (75% etc.)',
         otPayLabel: 'OT Overtime Pay',
         lunchPayLabel: 'Total Lunch Allowance',
         dinnerPayLabel: 'Total Dinner Allowance',
@@ -982,19 +1157,23 @@ const translations = {
         tutorialTitle: 'App Tutorial Guide',
         telegramBtn: '✈️ Telegram',
         btnReset: 'Reset This Month',
-        pastModalTitle: 'Add Past Date Record',
-        pastModalSubtitle: 'Select date and enter workdays & OT hours',
+        pastModalTitle: 'Add Date Record',
+        pastModalSubtitle: 'Select date and enter workdays, OT & custom pay',
         pastDateLabel: 'Select Date',
         pastDaysLabel: 'Workdays (e.g., 1, 0.5, 0)',
         pastOtLabel: 'OT Hours (e.g., 1, 1.5, 2)',
+        pastCustomWageLabel: 'Custom Single-Day Wage (Optional)',
+        pastCustomHint: '💡 For 75% factory shutdown pay (e.g. 300 Baht), enter 300 here.',
         modalTitle: 'Edit Record',
         editDaysLabel: 'Workdays (e.g., 1, 0.5, 0)',
         editOtLabel: 'OT Hours (e.g., 1, 1.5, 2)',
+        editCustomWageLabel: 'Custom Single-Day Wage (e.g. 300 Baht)',
+        editCustomHint: '💡 Enter a specific amount (e.g. 300) for this day only, or leave blank to use standard daily rate.',
         btnDelete: 'Delete',
         btnCancel: 'Cancel',
         btnSave: 'Save',
         alertSelectDate: 'Please select a date.',
-        confirmOverwrite: (d) => `Record exists for ${d}. Overwrite? (OK = Overwrite / Cancel = Add)`,
+        confirmOverwrite: (d) => `Record exists for ${d}. Overwrite?`,
         confirmDelete: (d) => `Delete record for ${d}?`,
         confirmReset: (m, y) => `Reset all records for ${y}-${String(m).padStart(2, '0')}?`,
         toastSaved: '✅ Saved successfully',
@@ -1004,7 +1183,8 @@ const translations = {
         toastInstallHelp: 'Tap Browser Menu (⋮) and select "Install app" or "Add to Home screen".'
       }
     };
-let currentLang = safeGetItem('appLang') || 'my';
+
+    let currentLang = safeGetItem('appLang') || 'my';
     let editingDateKey = null;
 
     const now = new Date();
@@ -1015,13 +1195,8 @@ let currentLang = safeGetItem('appLang') || 'my';
     let viewedYear = currentYear;
     let viewedMonth = currentMonth;
 
-    function getStorageKey(y, m) {
-      return `attendance_${y}_${m}`;
-    }
-
-    function getRateStorageKey(y, m) {
-      return `rates_${y}_${m}`;
-    }
+    function getStorageKey(y, m) { return `attendance_${y}_${m}`; }
+    function getRateStorageKey(y, m) { return `rates_${y}_${m}`; }
 
     function loadDataFor(y, m) {
       try {
@@ -1050,7 +1225,12 @@ let currentLang = safeGetItem('appLang') || 'my';
       toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
     }
 
-    // Save rates both globally (default for new months) and per-month (so past months keep their exact rates!)
+    function onHolidayCountryChange() {
+      const val = document.getElementById('holidayCountrySelect').value;
+      safeSetItem('holidayCountry', val);
+      renderCalendar();
+    }
+
     function onRateInputChange() {
       const rates = {
         daily: parseFloat(document.getElementById('dailyRateInput').value) || 0,
@@ -1070,11 +1250,11 @@ let currentLang = safeGetItem('appLang') || 'my';
         const defaultRaw = safeGetItem('salaryRatesDefault') || safeGetItem('salaryRates');
         const parsed = monthRaw ? JSON.parse(monthRaw) : (defaultRaw ? JSON.parse(defaultRaw) : {});
 
-        document.getElementById('dailyRateInput').value = parsed.daily || '';
-        document.getElementById('otRateInput').value = parsed.ot || '';
-        document.getElementById('lunchRateInput').value = parsed.lunch || '';
-        document.getElementById('dinnerRateInput').value = parsed.dinner || '';
-        document.getElementById('diligenceInput').value = parsed.diligence || '';
+        document.getElementById('dailyRateInput').value = parsed.daily ? parsed.daily : '';
+        document.getElementById('otRateInput').value = parsed.ot ? parsed.ot : '';
+        document.getElementById('lunchRateInput').value = parsed.lunch ? parsed.lunch : '';
+        document.getElementById('dinnerRateInput').value = parsed.dinner ? parsed.dinner : '';
+        document.getElementById('diligenceInput').value = parsed.diligence ? parsed.diligence : '';
       } catch (e) {}
     }
 
@@ -1085,8 +1265,7 @@ let currentLang = safeGetItem('appLang') || 'my';
       const keys = safeGetAllKeys().filter(k => k.startsWith('attendance_'));
       const ymSet = new Set([`${currentYear}_${currentMonth}`, `${viewedYear}_${viewedMonth}`]);
 
-      // Also include past 12 months so users can easily browse any month/year
-      for (let i = 0; i < 12; i++) {
+      for (let i = -3; i < 18; i++) {
         const d = new Date(currentYear, currentMonth - 1 - i, 1);
         ymSet.add(`${d.getFullYear()}_${d.getMonth() + 1}`);
       }
@@ -1121,7 +1300,8 @@ let currentLang = safeGetItem('appLang') || 'my';
       loadRatesForViewedMonth();
       updateDisplay();
     }
-function changeMonthBy(delta) {
+
+    function changeMonthBy(delta) {
       const d = new Date(viewedYear, viewedMonth - 1 + delta, 1);
       viewedYear = d.getFullYear();
       viewedMonth = d.getMonth() + 1;
@@ -1155,8 +1335,7 @@ function changeMonthBy(delta) {
       updateDisplay();
       showToast(translations[currentLang].toastSaved);
     }
-
-    // Mini Calendar Renderer
+    // Wall-Calendar Renderer with Holidays & Custom Single-Day Pay
     function renderCalendar() {
       const grid = document.getElementById('calendarGrid');
       if (!grid) return;
@@ -1171,15 +1350,37 @@ function changeMonthBy(delta) {
 
       for (let day = 1; day <= daysInMonth; day++) {
         const dateStr = `${viewedYear}-${String(viewedMonth).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const dayOfWeek = (firstDayOfWeek + day - 1) % 7;
+        const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6);
+        const holidayName = getHolidayName(viewedYear, viewedMonth, day);
         const rec = attendanceData[dateStr];
         const isToday = (dateStr === todayKey);
-        const hasWork = rec && (rec.days > 0 || rec.ot > 0);
-        const otBadge = (rec && rec.ot > 0) ? `<span class="cal-ot-tag">+${rec.ot}h</span>` : '';
+
+        const hasCustom = rec && rec.customWage !== undefined && rec.customWage !== null && rec.customWage !== '';
+        const hasWork = rec && (rec.days > 0 || rec.ot > 0 || hasCustom);
+
+        let cellClass = 'cal-cell';
+        if (isToday) cellClass += ' today';
+        if (hasCustom) cellClass += ' has-custom';
+        else if (hasWork) cellClass += ' has-work';
+
+        const numClass = `cal-day-num ${(holidayName || isWeekend) ? 'is-holiday' : ''}`;
+        const holidayHtml = holidayName ? `<div class="cal-holiday-name">${holidayName}</div>` : '';
+
+        let badgesHtml = '<div class="cal-badges">';
+        if (hasCustom) {
+          badgesHtml += `<span class="cal-custom-tag">${formatNumber(rec.customWage)}</span>`;
+        }
+        if (rec && rec.ot > 0) {
+          badgesHtml += `<span class="cal-ot-tag">+${rec.ot}h</span>`;
+        }
+        badgesHtml += '</div>';
 
         html += `
-          <div class="cal-cell ${isToday ? 'today' : ''} ${hasWork ? 'has-work' : ''}" onclick="onCalendarCellClick('${dateStr}')">
-            <span>${day}</span>
-            ${otBadge}
+          <div class="${cellClass}" onclick="onCalendarCellClick('${dateStr}')">
+            <span class="${numClass}">${day}</span>
+            ${holidayHtml}
+            ${badgesHtml}
           </div>
         `;
       }
@@ -1193,6 +1394,7 @@ function changeMonthBy(delta) {
         document.getElementById('pastDateInput').value = dateStr;
         document.getElementById('pastDaysInput').value = 1;
         document.getElementById('pastOtInput').value = 0;
+        document.getElementById('pastCustomWageInput').value = '';
         document.getElementById('pastDateModal').classList.add('active');
       }
     }
@@ -1201,6 +1403,7 @@ function changeMonthBy(delta) {
       document.getElementById('pastDateInput').value = todayKey;
       document.getElementById('pastDaysInput').value = 1;
       document.getElementById('pastOtInput').value = 0;
+      document.getElementById('pastCustomWageInput').value = '';
       document.getElementById('pastDateModal').classList.add('active');
     }
 
@@ -1215,18 +1418,25 @@ function changeMonthBy(delta) {
 
       const daysVal = parseFloat(document.getElementById('pastDaysInput').value) || 0;
       const otVal = parseFloat(document.getElementById('pastOtInput').value) || 0;
+      const customRaw = document.getElementById('pastCustomWageInput').value.trim();
+      const customVal = customRaw !== '' ? (parseFloat(customRaw) || 0) : null;
+
       const [y, m] = dateStr.split('-').map(Number);
       const targetData = loadDataFor(y, m);
 
+      const newRec = { days: daysVal, ot: otVal };
+      if (customVal !== null) newRec.customWage = customVal;
+
       if (targetData[dateStr]) {
         if (confirm(t.confirmOverwrite(dateStr))) {
-          targetData[dateStr] = { days: daysVal, ot: otVal };
+          targetData[dateStr] = newRec;
         } else {
-          targetData[dateStr].days = Number((targetData[dateStr].days + daysVal).toFixed(2));
-          targetData[dateStr].ot = Number((targetData[dateStr].ot + otVal).toFixed(2));
+          targetData[dateStr].days = Number(((targetData[dateStr].days || 0) + daysVal).toFixed(2));
+          targetData[dateStr].ot = Number(((targetData[dateStr].ot || 0) + otVal).toFixed(2));
+          if (customVal !== null) targetData[dateStr].customWage = customVal;
         }
       } else {
-        targetData[dateStr] = { days: daysVal, ot: otVal };
+        targetData[dateStr] = newRec;
       }
 
       saveDataFor(y, m, targetData);
@@ -1247,6 +1457,8 @@ function changeMonthBy(delta) {
       document.getElementById('editModalDate').textContent = dateKey;
       document.getElementById('editDaysInput').value = rec.days;
       document.getElementById('editOtInput').value = rec.ot;
+      document.getElementById('editCustomWageInput').value =
+        (rec.customWage !== undefined && rec.customWage !== null) ? rec.customWage : '';
       document.getElementById('editModal').classList.add('active');
     }
 
@@ -1259,11 +1471,16 @@ function changeMonthBy(delta) {
       if (!editingDateKey) return;
       const daysVal = parseFloat(document.getElementById('editDaysInput').value) || 0;
       const otVal = parseFloat(document.getElementById('editOtInput').value) || 0;
+      const customRaw = document.getElementById('editCustomWageInput').value.trim();
+      const hasCustom = customRaw !== '';
+      const customVal = hasCustom ? (parseFloat(customRaw) || 0) : null;
 
-      if (daysVal <= 0 && otVal <= 0) {
+      if (daysVal <= 0 && otVal <= 0 && !hasCustom) {
         delete attendanceData[editingDateKey];
       } else {
-        attendanceData[editingDateKey] = { days: daysVal, ot: otVal };
+        const updated = { days: daysVal, ot: otVal };
+        if (hasCustom) updated.customWage = customVal;
+        attendanceData[editingDateKey] = updated;
       }
       saveDataFor(viewedYear, viewedMonth, attendanceData);
       closeEditModal();
@@ -1295,7 +1512,10 @@ function changeMonthBy(delta) {
     }
 
     function getCalculatedTotals() {
-      let sumDays = 0;
+      let totalWorkDaysDisplay = 0;
+      let standardDaysCount = 0;
+      let customWageTotal = 0;
+      let customDaysCount = 0;
       let sumOT = 0;
       let otDaysCount = 0;
 
@@ -1304,9 +1524,18 @@ function changeMonthBy(delta) {
         const rec = attendanceData[date];
         const d = Number(rec.days || 0);
         const o = Number(rec.ot || 0);
-        sumDays += d;
+        const hasCustom = rec.customWage !== undefined && rec.customWage !== null && rec.customWage !== '';
+
+        totalWorkDaysDisplay += d;
         sumOT += o;
         if (o > 0) otDaysCount += 1;
+
+        if (hasCustom) {
+          customWageTotal += Number(rec.customWage || 0);
+          customDaysCount += (d > 0 ? d : 1);
+        } else {
+          standardDaysCount += d;
+        }
       });
 
       const dailyRate = parseFloat(document.getElementById('dailyRateInput').value) || 0;
@@ -1315,18 +1544,32 @@ function changeMonthBy(delta) {
       const dinnerRate = parseFloat(document.getElementById('dinnerRateInput').value) || 0;
       const diligence = parseFloat(document.getElementById('diligenceInput').value) || 0;
 
-      const regPay = sumDays * dailyRate;
+      const regPay = standardDaysCount * dailyRate;
       const otPay = sumOT * otRate;
-      const lunchPay = sumDays * lunchRate;
-      // Dinner allowance applies to OT days (or regular days if no OT days logged)
-      const dinnerDays = otDaysCount > 0 ? otDaysCount : sumDays;
+      const lunchPay = standardDaysCount * lunchRate;
+      const dinnerDays = otDaysCount > 0 ? otDaysCount : standardDaysCount;
       const dinnerPay = dinnerDays * dinnerRate;
-      const totalPay = regPay + otPay + lunchPay + dinnerPay + diligence;
+      const totalPay = regPay + customWageTotal + otPay + lunchPay + dinnerPay + diligence;
 
       return {
-        sortedDates, sumDays, sumOT, otDaysCount, dinnerDays,
-        dailyRate, otRate, lunchRate, dinnerRate, diligence,
-        regPay, otPay, lunchPay, dinnerPay, totalPay
+        sortedDates,
+        totalWorkDaysDisplay,
+        standardDaysCount,
+        customDaysCount,
+        customWageTotal,
+        sumOT,
+        otDaysCount,
+        dinnerDays,
+        dailyRate,
+        otRate,
+        lunchRate,
+        dinnerRate,
+        diligence,
+        regPay,
+        otPay,
+        lunchPay,
+        dinnerPay,
+        totalPay
       };
     }
 
@@ -1344,15 +1587,30 @@ function changeMonthBy(delta) {
         noteEl.textContent = t.viewingNote(viewedMonth, viewedYear, isCurrent);
       }
 
-document.getElementById('summaryTitle').textContent = t.summaryTitle(viewedMonth, viewedYear, isCurrent);
+      document.getElementById('summaryTitle').textContent = t.summaryTitle(viewedMonth, viewedYear, isCurrent);
 
       const calc = getCalculatedTotals();
 
-      document.getElementById('totalDays').textContent = `${formatNumber(calc.sumDays)} ${t.dayUnit}`;
+      document.getElementById('totalDays').textContent = `${formatNumber(calc.totalWorkDaysDisplay)} ${t.dayUnit}`;
       document.getElementById('totalOT').textContent = `${formatNumber(calc.sumOT)} ${t.hrUnit}`;
 
       document.getElementById('regularPayVal').textContent = formatNumber(calc.regPay);
-      document.getElementById('otPayVal').textContent = formatNumber(calc.otPay);
+
+      const customRow = document.getElementById('customPayRow');
+      if (calc.customWageTotal > 0 || calc.customDaysCount > 0) {
+        customRow.style.display = 'flex';
+        document.getElementById('customPayVal').textContent = formatNumber(calc.customWageTotal);
+      } else {
+        customRow.style.display = 'none';
+      }
+
+      // Show OT calculated value clearly (and if OT hours = 0 but rate > 0, show "0 (နှုန်း: 75)" so user sees rate is active)
+      if (calc.sumOT === 0 && calc.otRate > 0) {
+        document.getElementById('otPayVal').textContent = `0 (${formatNumber(calc.otRate)}/hr)`;
+      } else {
+        document.getElementById('otPayVal').textContent = formatNumber(calc.otPay);
+      }
+
       document.getElementById('lunchPayVal').textContent = formatNumber(calc.lunchPay);
       document.getElementById('dinnerPayVal').textContent = formatNumber(calc.dinnerPay);
       document.getElementById('diligencePayVal').textContent = formatNumber(calc.diligence);
@@ -1366,11 +1624,13 @@ document.getElementById('summaryTitle').textContent = t.summaryTitle(viewedMonth
       } else {
         historyList.innerHTML = calc.sortedDates.map(date => {
           const rec = attendanceData[date];
+          const hasCustom = rec.customWage !== undefined && rec.customWage !== null && rec.customWage !== '';
           const dayBadge = rec.days > 0 ? `<span class="history-badge">${formatNumber(rec.days)} ${t.dayUnit}</span>` : '';
+          const customBadge = hasCustom ? `<span class="history-badge" style="background:#fef3c7; color:#b45309;">${formatNumber(rec.customWage)}</span>` : '';
           const otBadge = rec.ot > 0 ? `<span class="history-badge" style="background:#dcfce7; color:#15803d;">OT ${formatNumber(rec.ot)} ${t.hrUnit}</span>` : '';
           return `
             <div class="history-item">
-              <div><strong>${date}</strong> ${dayBadge} ${otBadge}</div>
+              <div><strong>${date}</strong> ${dayBadge} ${customBadge} ${otBadge}</div>
               <button type="button" class="btn-edit-item" onclick="openEditModal('${date}')">${t.editBtn}</button>
             </div>
           `;
@@ -1378,19 +1638,27 @@ document.getElementById('summaryTitle').textContent = t.summaryTitle(viewedMonth
       }
     }
 
-    // Export Monthly Pay Slip as PDF via Native Print Engine (0 KB overhead)
     function exportPaySlipPDF() {
       const calc = getCalculatedTotals();
       const ymStr = `${viewedYear}-${String(viewedMonth).padStart(2, '0')}`;
       document.getElementById('slipMonthText').textContent = `လစဉ်စာရင်း (Period): ${ymStr}`;
       document.getElementById('slipPrintDate').textContent = `ထုတ်ယူသည့်ရက် (Date): ${todayKey}`;
 
+      const customRowHtml = calc.customDaysCount > 0 ? `
+        <tr>
+          <td>သီးသန့်နေ့စားခ / 75% နားရက် (Special/Shutdown Pay)</td>
+          <td>${formatNumber(calc.customDaysCount)} ရက် (သီးသန့်နှုန်း)</td>
+          <td class="num">${formatNumber(calc.customWageTotal)}</td>
+        </tr>
+      ` : '';
+
       document.getElementById('slipTableBody').innerHTML = `
         <tr>
           <td>ပုံမှန်အလုပ်ဆင်းရက် လုပ်အားခ (Regular Pay)</td>
-          <td>${formatNumber(calc.sumDays)} ရက် × ${formatNumber(calc.dailyRate)}</td>
+          <td>${formatNumber(calc.standardDaysCount)} ရက် × ${formatNumber(calc.dailyRate)}</td>
           <td class="num">${formatNumber(calc.regPay)}</td>
         </tr>
+        ${customRowHtml}
         <tr>
           <td>OT အချိန်ပို လုပ်အားခ (Overtime Pay)</td>
           <td>${formatNumber(calc.sumOT)} နာရီ × ${formatNumber(calc.otRate)}</td>
@@ -1398,7 +1666,7 @@ document.getElementById('summaryTitle').textContent = t.summaryTitle(viewedMonth
         </tr>
         <tr>
           <td>နေ့လည် ထမင်းစရိတ် (Lunch Allowance)</td>
-          <td>${formatNumber(calc.sumDays)} ရက် × ${formatNumber(calc.lunchRate)}</td>
+          <td>${formatNumber(calc.standardDaysCount)} ရက် × ${formatNumber(calc.lunchRate)}</td>
           <td class="num">${formatNumber(calc.lunchPay)}</td>
         </tr>
         <tr>
@@ -1416,8 +1684,7 @@ document.getElementById('summaryTitle').textContent = t.summaryTitle(viewedMonth
           <td class="num">${formatNumber(calc.totalPay)}</td>
         </tr>
       `;
-
-      window.print();
+            window.print();
     }
 
     function setLanguage(lang) {
@@ -1443,9 +1710,9 @@ document.getElementById('summaryTitle').textContent = t.summaryTitle(viewedMonth
       document.getElementById('btnOt5').textContent = t.otButtons['5'];
 
       document.getElementById('btnCurrentMonth').textContent = t.currentMonthBtn;
-      document.getElementById('calWeekdays').innerHTML = t.weekdays.map(w => `<div>${w}</div>`).join('');
       document.getElementById('legWork').textContent = t.legWork;
-      document.getElementById('legOt').textContent = t.legOt;
+      document.getElementById('legCustom').textContent = t.legCustom;
+      document.getElementById('legHoliday').textContent = t.legHoliday;
 
       document.getElementById('daysLabel').textContent = t.daysLabel;
       document.getElementById('otLabel').textContent = t.otLabel;
@@ -1459,6 +1726,7 @@ document.getElementById('summaryTitle').textContent = t.summaryTitle(viewedMonth
       document.getElementById('diligenceLabel').textContent = t.diligenceLabel;
 
       document.getElementById('regularPayLabel').textContent = t.regularPayLabel;
+      document.getElementById('customPayLabel').textContent = t.customPayLabel;
       document.getElementById('otPayLabel').textContent = t.otPayLabel;
       document.getElementById('lunchPayLabel').textContent = t.lunchPayLabel;
       document.getElementById('dinnerPayLabel').textContent = t.dinnerPayLabel;
@@ -1477,12 +1745,16 @@ document.getElementById('summaryTitle').textContent = t.summaryTitle(viewedMonth
       document.getElementById('pastDateLabel').textContent = t.pastDateLabel;
       document.getElementById('pastDaysLabel').textContent = t.pastDaysLabel;
       document.getElementById('pastOtLabel').textContent = t.pastOtLabel;
+      document.getElementById('pastCustomWageLabel').textContent = t.pastCustomWageLabel;
+      document.getElementById('pastCustomHint').textContent = t.pastCustomHint;
       document.getElementById('btnPastCancel').textContent = t.btnCancel;
       document.getElementById('btnPastSave').textContent = t.btnSave;
 
       document.getElementById('modalTitle').textContent = t.modalTitle;
       document.getElementById('editDaysLabel').textContent = t.editDaysLabel;
       document.getElementById('editOtLabel').textContent = t.editOtLabel;
+      document.getElementById('editCustomWageLabel').textContent = t.editCustomWageLabel;
+      document.getElementById('editCustomHint').textContent = t.editCustomHint;
       document.getElementById('btnModalDelete').textContent = t.btnDelete;
       document.getElementById('btnModalCancel').textContent = t.btnCancel;
       document.getElementById('btnModalSave').textContent = t.btnSave;
@@ -1527,9 +1799,14 @@ document.getElementById('summaryTitle').textContent = t.summaryTitle(viewedMonth
     }
 
     // Boot App
+    const savedCountry = safeGetItem('holidayCountry') || 'TH';
+    document.getElementById('holidayCountrySelect').value = savedCountry;
     populateMonthDropdown();
     loadRatesForViewedMonth();
     setLanguage(currentLang);
   </script>
 </body>
 </html>
+
+
+
