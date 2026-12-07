@@ -2,384 +2,499 @@
 <html lang="my">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- Primary SEO Meta Tags -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>OAKKER KYAW - OT & Attendance Tracker</title>
-  <meta name="title" content="OAKKER KYAW - OT & Attendance Tracker" />
-  <meta name="description" content="နေ့စဉ် အလုပ်ဆင်းရက်နှင့် အချိန်ပို (OT) နာရီများကို လွယ်ကူလျင်မြန်စွာ မှတ်သားပြီး လစာတွက်ချက်နိုင်သော App" />
-  <meta name="keywords" content="OT Tracker, Attendance Tracker, အချိန်ပို, လစာတွက်, OAKKER KYAW" />
-  <meta name="author" content="OAKKER KYAW" />
-  <meta name="robots" content="index, follow" />
-
-  <!-- Google Search Console Verification Tag -->
-  <meta name="google-site-verification" content="YOUR_GOOGLE_VERIFICATION_CODE" />
-
-  <!-- Open Graph / Facebook / Telegram Link Preview -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="OAKKER KYAW - OT & Attendance Tracker" />
-  <meta property="og:description" content="နေ့စဉ် အလုပ်ဆင်းရက်နှင့် အချိန်ပို (OT) နာရီများကို လွယ်ကူလျင်မြန်စွာ မှတ်သားနိုင်သော App" />
-
-  <link rel="manifest" href="manifest.json" />
+  <meta name="description" content="နေ့စဉ် အလုပ်ဆင်းရက်နှင့် အချိန်ပို (OT) နာရီများကို လွယ်ကူလျင်မြန်စွာ မှတ်သားပြီး လစာစလစ်ထုတ်နိုင်သော App" />
   <meta name="theme-color" content="#2563eb" />
-
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-67NPT2RYS2"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-67NPT2RYS2');
-  </script>
+  <link rel="manifest" href="manifest.json" />
 
   <style>
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    body { background-color: #f1f5f9; margin: 0; padding: 16px; display: flex; justify-content: center; }
-    .app-card {
-      position: relative;
-      background: #ffffff;
-      width: 100%;
-      max-width: 440px;
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --success-dark: #15803d;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
     }
 
-    /* Top-Right Language Selector */
-    .lang-bar {
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      margin: 0;
+      padding: 12px;
       display: flex;
+      justify-content: center;
+      color: var(--text);
+    }
+
+    .app-card {
+      background: var(--card);
+      width: 100%;
+      max-width: 450px;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
       margin-bottom: 12px;
     }
-    .lang-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: #64748b;
+    .app-badge {
+      font-size: 11px;
+      font-weight: 800;
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid #bfdbfe;
     }
     .lang-switcher {
       display: inline-flex;
       background: #f1f5f9;
       padding: 3px;
       border-radius: 10px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border);
     }
     .lang-btn {
       border: none;
       background: transparent;
       color: #475569;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 5px 10px;
       border-radius: 7px;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
     .lang-btn.active {
-      background: #2563eb;
+      background: var(--primary);
       color: #ffffff;
-      box-shadow: 0 2px 5px rgba(37, 99, 235, 0.25);
     }
+    header { text-align: center; margin-bottom: 14px; }
+    header h1 { margin: 0 0 4px 0; font-size: 21px; font-weight: 800; letter-spacing: 0.4px; }
+    header p { margin: 0; color: var(--muted); font-size: 13px; font-weight: 600; }
 
-    header { text-align: center; margin-bottom: 16px; }
-    header h1 { margin: 0 0 6px 0; color: #0f172a; font-size: 23px; font-weight: 800; letter-spacing: 0.5px; }
-    header p { margin: 0; color: #64748b; font-size: 13px; }
-
-    /* Install App Button */
+    /* Install & Telegram Compact */
     .btn-install {
       display: none;
       width: 100%;
-      padding: 13px;
-      margin-bottom: 14px;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #ffffff;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
       border: none;
       border-radius: 12px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      gap: 6px;
     }
-    .btn-install.show {
-      display: flex;
-    }
-    .btn-install:active { transform: scale(0.98); }
+    .btn-install.show { display: flex; }
 
-    /* Telegram Tutorial Box */
-    .telegram-box {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    /* PRIMARY ACTION ZONE (Highlighted) */
+    .action-zone {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 18px;
     }
-    .telegram-info {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .telegram-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #1e3a8a;
-    }
-    .telegram-sub {
-      font-size: 11.5px;
-      color: #475569;
-    }
-    .btn-telegram {
-      background: #229ED9;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 9px 13px;
-      border-radius: 10px;
-      white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(34, 158, 217, 0.3);
-      transition: background 0.2s, transform 0.1s;
-    }
-    .btn-telegram:active {
-      transform: scale(0.97);
-      background: #1d8ec4;
-    }
-
     .btn-main {
       width: 100%;
       padding: 16px;
-      background: linear-gradient(135deg, #16a34a, #15803d);
+      background: linear-gradient(135deg, var(--success), var(--success-dark));
       color: white;
       border: none;
       border-radius: 14px;
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      margin-bottom: 18px;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
       transition: transform 0.1s ease;
     }
     .btn-main:active { transform: scale(0.98); }
 
-    .section-title { font-size: 13.5px; font-weight: 700; color: #334155; margin-bottom: 10px; }
+    .section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
     .grid-ot {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
     .btn-ot {
-      padding: 13px 10px;
-      background: #f8fafc;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 12px;
-      color: #1d4ed8;
-      font-size: 14.5px;
+      padding: 11px 6px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      color: var(--primary-dark);
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.12s ease;
     }
-    .btn-ot:hover { background: #eff6ff; border-color: #93c5fd; }
-    .btn-ot:active { transform: scale(0.97); background: #dbeafe; }
-
-    .grid-ot-single {
-      margin-bottom: 20px;
-    }
-    .grid-ot-single .btn-ot {
-      width: 100%;
+    .btn-ot:active {
+      transform: scale(0.96);
+      background: #dbeafe;
+      border-color: var(--primary);
     }
 
-    .summary-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+    /* Month Selector & Mini Calendar */
+    .calendar-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 20px;
+      padding: 14px;
+      margin-bottom: 18px;
     }
     .month-bar {
       display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 6px;
+      margin-bottom: 10px;
     }
     .month-select {
       flex: 1;
-      padding: 9px 12px;
+      padding: 8px 10px;
       border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
       font-size: 13.5px;
-      font-weight: 600;
+      font-weight: 700;
       outline: none;
     }
-    .btn-current-month {
-      padding: 9px 12px;
+    .btn-nav {
+      padding: 8px 11px;
       border-radius: 10px;
       border: 1px solid #bfdbfe;
       background: #eff6ff;
-      color: #1d4ed8;
+      color: var(--primary-dark);
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn-current-month:active {
-      background: #dbeafe;
     }
     .viewing-note {
-      font-size: 12px;
+      font-size: 11.5px;
       color: #b45309;
       background: #fef3c7;
       border: 1px solid #fde68a;
-      padding: 7px 10px;
+      padding: 6px 10px;
       border-radius: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-weight: 600;
       display: none;
     }
-    .viewing-note.active {
-      display: block;
+    .viewing-note.active { display: block; }
+
+    /* Mini Calendar Grid */
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
-    .summary-title { font-size: 13px; color: #64748b; font-weight: 600; margin-bottom: 8px; }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .cal-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 9px;
+      border: 1px solid #f1f5f9;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      padding: 2px;
+    }
+ .cal-cell.empty {
+      background: transparent;
+      border: none;
+      cursor: default;
+    }
+    .cal-cell.today {
+      border: 2px solid var(--primary);
+    }
+    .cal-cell.has-work {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #14532d;
+    }
+    .cal-ot-tag {
+      font-size: 9px;
+      font-weight: 800;
+      background: #2563eb;
+      color: #fff;
+      padding: 1px 4px;
+      border-radius: 4px;
+      margin-top: 1px;
+      line-height: 1.1;
+    }
+    .cal-legend {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    /* Summary & Salary Box */
+    .summary-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
     .summary-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 0;
+      padding: 7px 0;
       border-bottom: 1px dashed #cbd5e1;
-      font-size: 14.5px;
+      font-size: 14px;
     }
     .summary-row:last-of-type { border-bottom: none; }
-    .summary-val { font-weight: 800; color: #0f172a; font-size: 16px; }
+    .summary-val { font-weight: 800; font-size: 15.5px; }
 
-    /* Salary Calculator Section */
+    /* Salary & Welfare Calculator */
     .salary-box {
       background: #f0fdf4;
-      border: 1px solid #bbf7d0;
+      border: 1.5px solid #bbf7d0;
       border-radius: 14px;
       padding: 14px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
     .salary-header {
-      font-size: 13.5px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 800;
       color: #166534;
       margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    }
+    .sub-group-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #15803d;
+      margin: 10px 0 6px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
     }
     .rate-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .rate-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
     }
     .rate-field label {
       display: block;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #475569;
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
       margin-bottom: 4px;
+      line-height: 1.25;
     }
     .rate-field input {
       width: 100%;
-      padding: 8px 10px;
-      border: 1px solid #cbd5e1;
+      padding: 8px;
+      border: 1.5px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
-      color: #0f172a;
+      color: var(--text);
       background: #ffffff;
     }
     .rate-field input:focus {
       outline: none;
-      border-color: #16a34a;
+      border-color: var(--success);
+    }
+
+    .salary-breakdown {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 10px;
+      border: 1px solid #dcfce7;
+      margin-top: 8px;
     }
     .salary-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 0;
+      padding: 5px 0;
       font-size: 13px;
       color: #334155;
-      border-bottom: 1px dashed #bbf7d0;
+      border-bottom: 1px dashed #e2e8f0;
     }
     .salary-row:last-child {
       border-bottom: none;
-      padding-top: 10px;
+      padding-top: 8px;
       margin-top: 2px;
     }
     .salary-total-val {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
-      color: #15803d;
+      color: var(--success-dark);
     }
 
+/* PDF Export Button */
+    .btn-pdf {
+      width: 100%;
+      margin-top: 12px;
+      padding: 13px;
+      background: linear-gradient(135deg, #0f172a, #334155);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+    }
+    .btn-pdf:active { transform: scale(0.98); }
+
+    /* History List */
     .history-header-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-    .history-box { max-height: 240px; overflow-y: auto; background: #f8fafc; border-radius: 12px; padding: 10px; border: 1px solid #e2e8f0; }
-    .history-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 6px; border-bottom: 1px solid #e2e8f0; font-size: 13.5px; line-height: 1.4; }
+    .history-box {
+      max-height: 210px;
+      overflow-y: auto;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 8px;
+      border: 1px solid var(--border);
+    }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
     .history-item:last-child { border-bottom: none; }
-    .history-info { color: #334155; }
     .history-badge {
       display: inline-block;
       background: #e0e7ff;
-      color: #1d4ed8;
+      color: var(--primary-dark);
       font-weight: 700;
-      font-size: 12px;
+      font-size: 11.5px;
       padding: 2px 7px;
       border-radius: 6px;
       margin-left: 4px;
     }
     .btn-edit-item {
       background: #eff6ff;
-      color: #1d4ed8;
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-add-past {
+      background: #eff6ff;
+      color: var(--primary-dark);
       border: 1px solid #bfdbfe;
       border-radius: 8px;
       padding: 5px 10px;
       font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      margin-left: 8px;
-    }
-    .btn-edit-item:active { background: #dbeafe; }
-
-    .btn-add-past {
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-add-past:active { background: #dbeafe; }
 
-    .btn-reset { width: 100%; margin-top: 16px; padding: 12px; background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3; border-radius: 12px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
-    .btn-reset:active { background: #ffe4e6; }
+    /* Footer Links & Reset */
+    .telegram-mini {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 14px;
+      font-size: 12px;
+    }
+    .btn-telegram {
+      background: #229ED9;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+    .btn-reset {
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px;
+      background: #fff1f2;
+      color: #e11d48;
+      border: 1px solid #fecdd3;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
-    /* Modal Styles (Edit & Past Date) */
+    /* Modals */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.6);
       z-index: 1000;
       align-items: center;
       justify-content: center;
@@ -389,74 +504,118 @@
     .modal-card {
       background: #ffffff;
       width: 100%;
-      max-width: 370px;
+      max-width: 360px;
       border-radius: 18px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: 0 20px 35px rgba(15, 23, 42, 0.25);
     }
-    .modal-title { font-size: 16px; font-weight: 700; color: #0f172a; margin: 0 0 4px 0; }
-    .modal-subtitle { font-size: 13px; color: #64748b; margin: 0 0 16px 0; }
-    .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+    .modal-title { font-size: 16px; font-weight: 800; margin: 0 0 4px 0; }
+    .modal-subtitle { font-size: 12.5px; color: var(--muted); margin: 0 0 14px 0; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
     .form-group input {
       width: 100%;
-      padding: 10px 12px;
+      padding: 10px;
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
-      font-size: 15px;
-      color: #0f172a;
-      background: #ffffff;
+      font-size: 14.5px;
+      font-weight: 600;
     }
-    .form-group input:focus { outline: none; border-color: #2563eb; }
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 18px;
-    }
+    .modal-actions { display: flex; gap: 8px; margin-top: 16px; }
     .modal-btn {
       flex: 1;
-      padding: 11px;
+      padding: 10px;
       border: none;
       border-radius: 10px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-save { background: #2563eb; color: white; }
+    .btn-save { background: var(--primary); color: white; }
     .btn-cancel { background: #f1f5f9; color: #475569; }
     .btn-delete { background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3; }
-
-    /* Toast Notification */
+   /* Toast */
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: #0f172a;
       color: #ffffff;
       padding: 10px 18px;
       border-radius: 12px;
-      font-size: 13.5px;
-      font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      font-size: 13px;
+      font-weight: 700;
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
       z-index: 2000;
       white-space: nowrap;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* PRINT / PDF PAYSLIP STYLES */
+    #printSlipArea { display: none; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .app-card, .modal-overlay, .toast { display: none !important; }
+      #printSlipArea {
+        display: block !important;
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 24px;
+        border: 2px solid #0f172a;
+        border-radius: 12px;
+        color: #0f172a;
+      }
+      .slip-header {
+        text-align: center;
+        border-bottom: 2px solid #0f172a;
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+      }
+      .slip-header h2 { margin: 0 0 4px 0; font-size: 22px; }
+      .slip-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        margin-bottom: 16px;
+        font-weight: 600;
+      }
+      .slip-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 16px;
+      }
+      .slip-table th, .slip-table td {
+        border: 1px solid #cbd5e1;
+        padding: 9px 12px;
+        text-align: left;
+        font-size: 13.5px;
+      }
+      .slip-table th { background: #f1f5f9; }
+      .slip-table td.num { text-align: right; font-weight: 700; }
+      .slip-total-row {
+        background: #dcfce7 !important;
+        font-size: 16px;
+        font-weight: 800;
+      }
+      .slip-footer {
+        text-align: center;
+        font-size: 11.5px;
+        color: #64748b;
+        margin-top: 20px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="app-card">
-    <!-- Top-Right Language Selector -->
-    <div class="lang-bar">
-      <span class="lang-label" id="langLabel">ဘာသာစကားရွေးရန်</span>
-      <div class="lang-switcher" role="group" aria-label="Language selector">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <span class="app-badge">OT & SALARY PRO</span>
+      <div class="lang-switcher" role="group">
         <button type="button" class="lang-btn active" id="btnLangMy" onclick="setLanguage('my')">မြန်မာ</button>
         <button type="button" class="lang-btn" id="btnLangEn" onclick="setLanguage('en')">English</button>
       </div>
@@ -467,111 +626,160 @@
       <p id="todayDate">ယနေ့ရက်စွဲ -</p>
     </header>
 
-    <!-- Install App Button -->
     <button type="button" class="btn-install" id="btnInstall" onclick="installPWA()">📲 <span id="installBtnText">App ကို Install လုပ်ရန်</span></button>
 
-    <!-- App Tutorial Telegram Link -->
-    <div class="telegram-box">
-      <div class="telegram-info">
-        <span class="telegram-title" id="tutorialTitle">App အသုံးပြုနည်း Tutorial</span>
-        <span class="telegram-sub" id="tutorialSub">Telegram Channel တွင် ဝင်ရောက်ကြည့်ရှုပါ</span>
+    <!-- PRIMARY HIGHLIGHTED SECTION: Daily Work & OT Buttons -->
+    <div class="action-zone">
+      <button type="button" class="btn-main" id="btnRegular" onclick="logAttendance(1, 0)">✅ ပုံမှန်အလုပ်ဆင်းရက် (၁ ရက်)</button>
+
+      <div class="section-title" id="otSectionTitle">+ နေ့စဉ် OT အချိန်ပို နှိပ်ထည့်ရန်</div>
+      <div class="grid-ot">
+        <button type="button" class="btn-ot" id="btnOt05" onclick="logAttendance(0, 0.5)">+ 30 မိနစ် (0.5)</button>
+        <button type="button" class="btn-ot" id="btnOt1" onclick="logAttendance(0, 1)">+ 1 နာရီ</button>
+        <button type="button" class="btn-ot" id="btnOt15" onclick="logAttendance(0, 1.5)">+ 1 နာရီခွဲ</button>
+        <button type="button" class="btn-ot" id="btnOt2" onclick="logAttendance(0, 2)">+ 2 နာရီ</button>
+        <button type="button" class="btn-ot" id="btnOt25" onclick="logAttendance(0, 2.5)">+ 2 နာရီခွဲ</button>
+        <button type="button" class="btn-ot" id="btnOt3" onclick="logAttendance(0, 3)">+ 3 နာရီ</button>
+        <button type="button" class="btn-ot" id="btnOt35" onclick="logAttendance(0, 3.5)">+ 3 နာရီခွဲ</button>
+        <button type="button" class="btn-ot" id="btnOt4" onclick="logAttendance(0, 4)">+ 4 နာရီ</button>
+        <button type="button" class="btn-ot" id="btnOt5" onclick="logAttendance(0, 5)">+ 5 နာရီ</button>
       </div>
-      <a href="https://t.me/kankaung183007" target="_blank" rel="noopener noreferrer" class="btn-telegram" id="telegramBtn">✈️ Channel ဖွင့်မည်</a>
     </div>
 
-    <button type="button" class="btn-main" id="btnRegular" onclick="logAttendance(1, 0)">✅ ပုံမှန်အလုပ်ဆင်းရက် (၁ ရက်)</button>
-
-    <div class="section-title" id="otSectionTitle">+ OT အချိန်ပို ရွေးချယ်ထည့်ရန်</div>
-    <div class="grid-ot">
-      <button type="button" class="btn-ot" id="btnOt05" onclick="logAttendance(0, 0.5)">+ 1 နာရီခွဲ</button>
-      <button type="button" class="btn-ot" id="btnOt1" onclick="logAttendance(0, 1)">+ 1 နာရီ</button>
-      <button type="button" class="btn-ot" id="btnOt15" onclick="logAttendance(0, 1.5)">+ 2 နာရီခွဲ</button>
-      <button type="button" class="btn-ot" id="btnOt2" onclick="logAttendance(0, 2)">+ 2 နာရီ</button>
-      <button type="button" class="btn-ot" id="btnOt25" onclick="logAttendance(0, 2.5)">+ 3 နာရီခွဲ</button>
-      <button type="button" class="btn-ot" id="btnOt3" onclick="logAttendance(0, 3)">+ 3 နာရီ</button>
-      <button type="button" class="btn-ot" id="btnOt35" onclick="logAttendance(0, 3.5)">+ 4 နာရီခွဲ</button>
-      <button type="button" class="btn-ot" id="btnOt4" onclick="logAttendance(0, 4)">+ 4 နာရီ</button>
-    </div>
-    <div class="grid-ot-single">
-      <button type="button" class="btn-ot" id="btnOt5" onclick="logAttendance(0, 5)">+ 5 နာရီ</button>
-    </div>
-
-    <div class="summary-box">
+   <!-- MINI CALENDAR & MONTH ARCHIVE VIEWER -->
+    <div class="calendar-card">
       <div class="month-bar">
+        <button type="button" class="btn-nav" onclick="changeMonthBy(-1)">◀</button>
         <select class="month-select" id="monthSelect" onchange="onMonthSelectChange()"></select>
-        <button type="button" class="btn-current-month" id="btnCurrentMonth" onclick="switchToCurrentMonth()">ယခုလသို့</button>
+        <button type="button" class="btn-nav" onclick="changeMonthBy(1)">▶</button>
+        <button type="button" class="btn-nav" id="btnCurrentMonth" onclick="switchToCurrentMonth()">ယခုလ</button>
       </div>
       <div class="viewing-note" id="viewingNote"></div>
-      <div class="summary-title" id="summaryTitle">ဒီလ စုစုပေါင်း စာရင်း</div>
+
+      <div class="cal-weekdays" id="calWeekdays">
+        <div>တနင်္ဂနွေ</div><div>တနင်္လာ</div><div>အင်္ဂါ</div><div>ဗုဒ္ဓဟူး</div><div>ကြာသပတေး</div><div>သောကြာ</div><div>စနေ</div>
+      </div>
+      <div class="cal-grid" id="calendarGrid"></div>
+      <div class="cal-legend">
+        <span><i class="legend-dot" style="background:#22c55e;"></i><span id="legWork">အလုပ်ဆင်း</span></span>
+        <span><i class="legend-dot" style="background:#2563eb;"></i><span id="legOt">OT နာရီ</span></span>
+      </div>
+    </div>
+
+    <!-- SUMMARY & SALARY + WELFARE CALCULATOR -->
+    <div class="summary-box">
+      <div class="section-title" id="summaryTitle">ဒီလ စုစုပေါင်း စာရင်း</div>
       <div class="summary-row">
-        <span id="daysLabel">အလုပ်ဆင်းရက်</span>
+        <span id="daysLabel">အလုပ်ဆင်းရက် စုစုပေါင်း</span>
         <span class="summary-val" id="totalDays">0 ရက်</span>
       </div>
       <div class="summary-row">
-        <span id="otLabel">OT စုစုပေါင်း</span>
+        <span id="otLabel">OT နာရီ စုစုပေါင်း</span>
         <span class="summary-val" id="totalOT">0 နာရီ</span>
       </div>
 
-      <!-- Salary Calculator -->
+      <!-- Salary & Welfare Box -->
       <div class="salary-box">
-        <div class="salary-header">
-          <span id="salaryTitle">💰 လစာ ခန့်မှန်းတွက်ချက်မှု</span>
-        </div>
+        <div class="salary-header" id="salaryTitle">💰 လုပ်အားခ နှင့် စဝါတီကန်ကြေး တွက်ချက်မှု</div>
+
+        <!-- Basic Rates -->
+        <div class="sub-group-label" id="baseRateGroupLabel">၁။ အခြေခံ လုပ်အားခ နှုန်းထားများ</div>
         <div class="rate-grid">
           <div class="rate-field">
-            <label for="dailyRateInput" id="dailyRateLabel">၁ ရက်စာ လုပ်ခ</label>
+            <label for="dailyRateInput" id="dailyRateLabel">နေ့စား ၁ ရက် လုပ်အားခ</label>
             <input type="number" id="dailyRateInput" min="0" step="any" placeholder="0" oninput="onRateInputChange()" />
           </div>
           <div class="rate-field">
-            <label for="otRateInput" id="otRateLabel">၁ နာရီစာ OT နှုန်း</label>
+            <label for="otRateInput" id="otRateLabel">OT ၁ နာရီ လုပ်အားခ</label>
             <input type="number" id="otRateInput" min="0" step="any" placeholder="0" oninput="onRateInputChange()" />
           </div>
         </div>
-        <div class="salary-row">
-          <span id="regularPayLabel">ပုံမှန်ရက် လုပ်ခ</span>
-          <span id="regularPayVal">0</span>
+
+        <!-- Sawatdikan / Allowances -->
+        <div class="sub-group-label" id="welfareGroupLabel">၂။ စဝါတီကန်ကြေး (ထမင်းစရိတ် / ရက်မှန်ကြေး)</div>
+        <div class="rate-grid-3">
+          <div class="rate-field">
+            <label for="lunchRateInput" id="lunchRateLabel">နေ့လည် ထမင်းစရိတ် (၁ရက်)</label>
+            <input type="number" id="lunchRateInput" min="0" step="any" placeholder="0" oninput="onRateInputChange()" />
+          </div>
+          <div class="rate-field">
+            <label for="dinnerRateInput" id="dinnerRateLabel">ညနေ မုန့်ဖိုး/ထမင်း (၁ရက်)</label>
+            <input type="number" id="dinnerRateInput" min="0" step="any" placeholder="0" oninput="onRateInputChange()" />
+          </div>
+          <div class="rate-field">
+            <label for="diligenceInput" id="diligenceLabel">ရက်မှန်ကြေး (လစဉ်)</label>
+            <input type="number" id="diligenceInput" min="0" step="any" placeholder="0" oninput="onRateInputChange()" />
+          </div>
         </div>
-        <div class="salary-row">
-          <span id="otPayLabel">OT လုပ်ခ</span>
-          <span id="otPayVal">0</span>
+
+        <!-- Live Breakdown -->
+        <div class="salary-breakdown">
+          <div class="salary-row">
+            <span id="regularPayLabel">ပုံမှန်ရက် လုပ်အားခ</span>
+            <strong id="regularPayVal">0</strong>
+          </div>
+          <div class="salary-row">
+            <span id="otPayLabel">OT အချိန်ပို လုပ်အားခ</span>
+            <strong id="otPayVal">0</strong>
+          </div>
+          <div class="salary-row">
+            <span id="lunchPayLabel">နေ့လည် ထမင်းစရိတ် စုစုပေါင်း</span>
+            <strong id="lunchPayVal">0</strong>
+          </div>
+          <div class="salary-row">
+            <span id="dinnerPayLabel">ညနေ ထမင်းစရိတ်/မုန့်ဖိုး စုစုပေါင်း</span>
+            <strong id="dinnerPayVal">0</strong>
+          </div>
+          <div class="salary-row">
+            <span id="diligencePayLabel">ရက်မှန်ကြေး</span>
+            <strong id="diligencePayVal">0</strong>
+          </div>
+          <div class="salary-row">
+            <strong id="totalPayLabel" style="color: #166534; font-size: 14.5px;">စုစုပေါင်း ရရှိမည့်ငွေ</strong>
+            <span class="salary-total-val" id="totalPayVal">0</span>
+          </div>
         </div>
-        <div class="salary-row">
-          <strong id="totalPayLabel" style="color: #166534;">စုစုပေါင်း လစာ</strong>
-          <span class="salary-total-val" id="totalPayVal">0</span>
-        </div>
+
+        <!-- Export PDF Slip Button -->
+        <button type="button" class="btn-pdf" onclick="exportPaySlipPDF()">
+          📄 <span id="btnPdfText">လကုန်စာရင်းချုပ် PDF စလစ် ထုတ်မည်</span>
+        </button>
       </div>
     </div>
 
+    <!-- DAILY RECORDS LIST -->
     <div class="history-header-row">
       <div class="section-title" id="historyTitle" style="margin-bottom: 0;">ရက်အလိုက် မှတ်တမ်းများ</div>
       <button type="button" class="btn-add-past" id="btnAddPast" onclick="openPastDateModal()">+ ရက်ဟောင်းထည့်မည်</button>
     </div>
     <div class="history-box" id="historyList"></div>
 
-    <button type="button" class="btn-reset" id="btnReset" onclick="resetAllData()">စာရင်းအားလုံး ဖျက်မည် (Reset)</button>
+    <!-- Tutorial & Reset -->
+    <div class="telegram-mini">
+      <span id="tutorialTitle" style="font-weight: 700; color: #1e3a8a;">App အသုံးပြုနည်း Tutorial</span>
+      <a href="https://t.me/kankaung183007" target="_blank" rel="noopener noreferrer" class="btn-telegram" id="telegramBtn">✈️ Telegram</a>
+    </div>
+
+    <button type="button" class="btn-reset" id="btnReset" onclick="resetAllData()">ဒီလ စာရင်းအားလုံး ဖျက်မည် (Reset)</button>
   </div>
 
   <!-- Past Date Modal -->
   <div class="modal-overlay" id="pastDateModal">
     <div class="modal-card">
       <h3 class="modal-title" id="pastModalTitle">ရက်ဟောင်း စာရင်းထည့်ရန်</h3>
-      <p class="modal-subtitle" id="pastModalSubtitle">ယခင်ရက်စွဲအတွက် အလုပ်ဆင်းရက်နှင့် OT နာရီထည့်ပါ</p>
-
+      <p class="modal-subtitle" id="pastModalSubtitle">ရက်စွဲရွေးချယ်ပြီး အလုပ်ဆင်းရက်နှင့် OT ထည့်ပါ</p>
       <div class="form-group">
         <label for="pastDateInput" id="pastDateLabel">ရက်စွဲ ရွေးချယ်ပါ</label>
         <input type="date" id="pastDateInput" />
       </div>
-
       <div class="form-group">
         <label for="pastDaysInput" id="pastDaysLabel">အလုပ်ဆင်းရက် (ဥပမာ - 1, 0.5, 0)</label>
         <input type="number" id="pastDaysInput" min="0" step="0.5" value="1" />
       </div>
-
       <div class="form-group">
         <label for="pastOtInput" id="pastOtLabel">OT နာရီ (ဥပမာ - 1, 1.5, 2)</label>
         <input type="number" id="pastOtInput" min="0" step="0.5" value="0" />
       </div>
-
       <div class="modal-actions">
         <button type="button" class="modal-btn btn-cancel" id="btnPastCancel" onclick="closePastDateModal()">မလုပ်တော့ပါ</button>
         <button type="button" class="modal-btn btn-save" id="btnPastSave" onclick="savePastDate()">သိမ်းမည်</button>
@@ -584,17 +792,14 @@
     <div class="modal-card">
       <h3 class="modal-title" id="modalTitle">စာရင်းပြင်ဆင်ရန်</h3>
       <p class="modal-subtitle" id="editModalDate">-</p>
-
       <div class="form-group">
         <label for="editDaysInput" id="editDaysLabel">အလုပ်ဆင်းရက် (ဥပမာ - 1, 0.5, 0)</label>
         <input type="number" id="editDaysInput" min="0" step="0.5" />
       </div>
-
       <div class="form-group">
         <label for="editOtInput" id="editOtLabel">OT နာရီ (ဥပမာ - 1, 1.5, 2)</label>
         <input type="number" id="editOtInput" min="0" step="0.5" />
       </div>
-
       <div class="modal-actions">
         <button type="button" class="modal-btn btn-delete" id="btnModalDelete" onclick="deleteRecord()">ဖျက်မည်</button>
         <button type="button" class="modal-btn btn-cancel" id="btnModalCancel" onclick="closeEditModal()">မလုပ်တော့ပါ</button>
@@ -603,39 +808,49 @@
     </div>
   </div>
 
-  <!-- Toast Message -->
+  <!-- Toast -->
   <div class="toast" id="toastMsg"></div>
 
-  <script>
-    const memoryStore = {};
+  <!-- HIDDEN PRINT / PDF PAYSLIP TEMPLATE -->
+  <div id="printSlipArea">
+    <div class="slip-header">
+      <h2>MONTHLY PAY SLIP (လစာစလစ်)</h2>
+      <div>OAKKER KYAW - OT & Attendance Tracker</div>
+    </div>
+    <div class="slip-meta">
+      <span id="slipMonthText">လစဉ်စာရင်း: -</span>
+      <span id="slipPrintDate">ထုတ်ယူသည့်ရက်စွဲ: -</span>
+    </div>
+    <table class="slip-table">
+      <thead>
+        <tr>
+          <th>အကြောင်းအရာ (Description)</th>
+          <th>အရေအတွက် / နှုန်းထား</th>
+          <th style="text-align:right;">ကျသင့်ငွေ (Amount)</th>
+        </tr>
+      </thead>
+      <tbody id="slipTableBody"></tbody>
+    </table>
+    <div class="slip-footer">
+      Generated by OAKKER KYAW OT & Attendance Tracker App
+    </div>
+  </div>
 
+  <script>
+    // Safe Storage Engine (Crash-free across all Android WebViews & browsers)
+    const memoryStore = {};
     function safeGetItem(key) {
-      try {
-        if (window.localStorage) {
-          return window.localStorage.getItem(key);
-        }
-      } catch (e) {}
+      try { if (window.localStorage) return window.localStorage.getItem(key); } catch (e) {}
       return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
     }
-
     function safeSetItem(key, value) {
-      try {
-        if (window.localStorage) {
-          window.localStorage.setItem(key, value);
-        }
-      } catch (e) {}
+      try { if (window.localStorage) window.localStorage.setItem(key, value); } catch (e) {}
       memoryStore[key] = String(value);
     }
-
     function safeRemoveItem(key) {
-      try {
-        if (window.localStorage) {
-          window.localStorage.removeItem(key);
-        }
-      } catch (e) {}
+      try { if (window.localStorage) window.localStorage.removeItem(key); } catch (e) {}
       delete memoryStore[key];
     }
-
     function safeGetAllKeys() {
       const keys = new Set(Object.keys(memoryStore));
       try {
@@ -649,47 +864,57 @@
       return Array.from(keys);
     }
 
-    const translations = {
+const translations = {
       my: {
-        langLabel: 'ဘာသာစကားရွေးရန်',
         installBtn: 'App ကို Install လုပ်ရန်',
-        tutorialTitle: 'App အသုံးပြုနည်း Tutorial',
-        tutorialSub: 'Telegram Channel တွင် ဝင်ရောက်ကြည့်ရှုပါ',
-        telegramBtn: '✈️ Channel ဖွင့်မည်',
         todayPrefix: 'ယနေ့ရက်စွဲ -',
         btnRegular: '✅ ပုံမှန်အလုပ်ဆင်းရက် (၁ ရက်)',
-        otSection: '+ OT အချိန်ပို ရွေးချယ်ထည့်ရန်',
+        otSection: '+ နေ့စဉ် OT အချိန်ပို နှိပ်ထည့်ရန်',
         otButtons: {
-          '0.5': '+ 1 နာရီခွဲ',
+          '0.5': '+ 30 မိနစ် (0.5)',
           '1': '+ 1 နာရီ',
-          '1.5': '+ 2 နာရီခွဲ',
+          '1.5': '+ 1 နာရီခွဲ',
           '2': '+ 2 နာရီ',
-          '2.5': '+ 3 နာရီခွဲ',
+          '2.5': '+ 2 နာရီခွဲ',
           '3': '+ 3 နာရီ',
-          '3.5': '+ 4 နာရီခွဲ',
+          '3.5': '+ 3 နာရီခွဲ',
           '4': '+ 4 နာရီ',
           '5': '+ 5 နာရီ'
         },
-        currentMonthBtn: 'ယခုလသို့',
-        viewingNote: (m, y, isCurrent) => isCurrent ? '' : `⚠️ ယခုကြည့်ရှုနေသည်မှာ (${y}-${String(m).padStart(2, '0')}) မှတ်တမ်းဟောင်းဖြစ်ပါသည်။ စာရင်းအသစ်မှတ်ရန် ယခုလသို့ ပြန်သွားပါ။`,
+        currentMonthBtn: 'ယခုလ',
+        weekdays: ['တနင်္ဂနွေ', 'တနင်္လာ', 'အင်္ဂါ', 'ဗုဒ္ဓဟူး', 'ကြာသပတေး', 'သောကြာ', 'စနေ'],
+        legWork: 'အလုပ်ဆင်း',
+        legOt: 'OT နာရီ',
+        viewingNote: (m, y, isCurrent) => isCurrent ? '' : `⚠️ ယခုကြည့်ရှုနေသည်မှာ (${y}-${String(m).padStart(2, '0')}) မှတ်တမ်းဟောင်း ဖြစ်ပါသည်။`,
         summaryTitle: (m, y, isCurrent) => isCurrent ? 'ဒီလ စုစုပေါင်း စာရင်း' : `${y}-${String(m).padStart(2, '0')} စုစုပေါင်း စာရင်း`,
-        daysLabel: 'အလုပ်ဆင်းရက်',
-        otLabel: 'OT စုစုပေါင်း',
+        daysLabel: 'အလုပ်ဆင်းရက် စုစုပေါင်း',
+        otLabel: 'OT နာရီ စုစုပေါင်း',
         dayUnit: 'ရက်',
         hrUnit: 'နာရီ',
-        salaryTitle: '💰 လစာ ခန့်မှန်းတွက်ချက်မှု',
-        dailyRateLabel: '၁ ရက်စာ လုပ်ခ',
-        otRateLabel: '၁ နာရီစာ OT နှုန်း',
-        regularPayLabel: 'ပုံမှန်ရက် လုပ်ခ',
-        otPayLabel: 'OT လုပ်ခ',
-        totalPayLabel: 'စုစုပေါင်း လစာ',
+        salaryTitle: '💰 လုပ်အားခ နှင့် စဝါတီကန်ကြေး တွက်ချက်မှု',
+        baseRateGroupLabel: '၁။ အခြေခံ လုပ်အားခ နှုန်းထားများ',
+        dailyRateLabel: 'နေ့စား ၁ ရက် လုပ်အားခ',
+        otRateLabel: 'OT ၁ နာရီ လုပ်အားခ',
+        welfareGroupLabel: '၂။ စဝါတီကန်ကြေး (ထမင်းစရိတ် / ရက်မှန်ကြေး)',
+        lunchRateLabel: 'နေ့လည် ထမင်းစရိတ် (၁ရက်)',
+        dinnerRateLabel: 'ညနေ မုန့်ဖိုး/ထမင်း (၁ရက်)',
+        diligenceLabel: 'ရက်မှန်ကြေး (လစဉ်)',
+        regularPayLabel: 'ပုံမှန်ရက် လုပ်အားခ',
+        otPayLabel: 'OT အချိန်ပို လုပ်အားခ',
+        lunchPayLabel: 'နေ့လည် ထမင်းစရိတ် စုစုပေါင်း',
+        dinnerPayLabel: 'ညနေ ထမင်းစရိတ်/မုန့်ဖိုး စုစုပေါင်း',
+        diligencePayLabel: 'ရက်မှန်ကြေး',
+        totalPayLabel: 'စုစုပေါင်း ရရှိမည့်ငွေ',
+        btnPdfText: 'လကုန်စာရင်းချုပ် PDF စလစ် ထုတ်မည်',
         historyTitle: 'ရက်အလိုက် မှတ်တမ်းများ',
         btnAddPast: '+ ရက်ဟောင်းထည့်မည်',
         emptyHistory: 'မှတ်တမ်း မရှိသေးပါ။',
         editBtn: 'ပြင်ရန်',
-        btnReset: 'စာရင်းအားလုံး ဖျက်မည် (Reset)',
+        tutorialTitle: 'App အသုံးပြုနည်း Tutorial',
+        telegramBtn: '✈️ Telegram',
+        btnReset: 'ဒီလ စာရင်းအားလုံး ဖျက်မည် (Reset)',
         pastModalTitle: 'ရက်ဟောင်း စာရင်းထည့်ရန်',
-        pastModalSubtitle: 'ယခင်ရက်စွဲအတွက် အလုပ်ဆင်းရက်နှင့် OT နာရီထည့်ပါ',
+        pastModalSubtitle: 'ရက်စွဲရွေးချယ်ပြီး အလုပ်ဆင်းရက်နှင့် OT ထည့်ပါ',
         pastDateLabel: 'ရက်စွဲ ရွေးချယ်ပါ',
         pastDaysLabel: 'အလုပ်ဆင်းရက် (ဥပမာ - 1, 0.5, 0)',
         pastOtLabel: 'OT နာရီ (ဥပမာ - 1, 1.5, 2)',
@@ -707,48 +932,58 @@
         toastUpdated: '✅ ပြင်ဆင်ပြီးပါပြီ',
         toastDeleted: '🗑️ မှတ်တမ်းဖျက်ပြီးပါပြီ',
         toastReset: '🗑️ စာရင်းအားလုံး ဖျက်ပြီးပါပြီ',
-        toastInstallHelp: 'Browser Menu (⋮) မှ "Add to Home screen" သို့မဟုတ် "Install app" ကို နှိပ်၍ ထည့်သွင်းနိုင်ပါသည်။'
+        toastInstallHelp: 'Browser Menu (⋮) မှ "Install app" သို့မဟုတ် "Add to Home screen" ကို နှိပ်၍ ထည့်သွင်းနိုင်ပါသည်။'
       },
       en: {
-        langLabel: 'Select Language',
         installBtn: 'Install App',
-        tutorialTitle: 'App Tutorial',
-        tutorialSub: 'Watch guide on Telegram Channel',
-        telegramBtn: '✈️ Open Channel',
         todayPrefix: 'Today -',
         btnRegular: '✅ Regular Workday (1 Day)',
-        otSection: '+ Select OT Hours',
+        otSection: '+ Tap to Log Daily OT Hours',
         otButtons: {
-          '0.5': '+ 1.5 hrs',
+          '0.5': '+ 30 mins (0.5)',
           '1': '+ 1 hr',
-          '1.5': '+ 2.5 hrs',
+          '1.5': '+ 1.5 hrs',
           '2': '+ 2 hrs',
-          '2.5': '+ 3.5 hrs',
+          '2.5': '+ 2.5 hrs',
           '3': '+ 3 hrs',
-          '3.5': '+ 4.5 hrs',
+          '3.5': '+ 3.5 hrs',
           '4': '+ 4 hrs',
           '5': '+ 5 hrs'
         },
-        currentMonthBtn: 'Current Month',
-        viewingNote: (m, y, isCurrent) => isCurrent ? '' : `⚠️ Viewing past records for (${y}-${String(m).padStart(2, '0')}). Switch to Current Month to log new entries.`,
+        currentMonthBtn: 'Today',
+        weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        legWork: 'Worked',
+        legOt: 'OT Hrs',
+        viewingNote: (m, y, isCurrent) => isCurrent ? '' : `⚠️ Viewing past archive for (${y}-${String(m).padStart(2, '0')}).`,
         summaryTitle: (m, y, isCurrent) => isCurrent ? "This Month's Summary" : `${y}-${String(m).padStart(2, '0')} Summary`,
-        daysLabel: 'Workdays',
-        otLabel: 'Total OT',
+        daysLabel: 'Total Workdays',
+        otLabel: 'Total OT Hours',
         dayUnit: 'days',
         hrUnit: 'hrs',
-        salaryTitle: '💰 Estimated Salary',
-        dailyRateLabel: 'Daily Rate',
-        otRateLabel: 'OT Hourly Rate',
-        regularPayLabel: 'Regular Pay',
-        otPayLabel: 'OT Pay',
-        totalPayLabel: 'Total Estimated Pay',
+        salaryTitle: '💰 Wage & Welfare (Sawatdikan) Calculator',
+        baseRateGroupLabel: '1. Basic Wage Rates',
+        dailyRateLabel: 'Daily Wage (1 Day)',
+        otRateLabel: 'OT Hourly Wage (1 Hr)',
+        welfareGroupLabel: '2. Welfare & Allowances',
+        lunchRateLabel: 'Lunch Allowance (/Day)',
+        dinnerRateLabel: 'Dinner/Snack (/Day)',
+        diligenceLabel: 'Diligence Bonus (/Mo)',
+        regularPayLabel: 'Regular Work Pay',
+        otPayLabel: 'OT Overtime Pay',
+        lunchPayLabel: 'Total Lunch Allowance',
+        dinnerPayLabel: 'Total Dinner Allowance',
+        diligencePayLabel: 'Diligence Bonus',
+        totalPayLabel: 'Net Total Salary',
+        btnPdfText: 'Export Monthly Pay Slip (PDF)',
         historyTitle: 'Daily Records',
         btnAddPast: '+ Add Past Date',
         emptyHistory: 'No records yet.',
         editBtn: 'Edit',
-        btnReset: 'Reset All Records',
+        tutorialTitle: 'App Tutorial Guide',
+        telegramBtn: '✈️ Telegram',
+        btnReset: 'Reset This Month',
         pastModalTitle: 'Add Past Date Record',
-        pastModalSubtitle: 'Enter workdays and OT hours for a past date',
+        pastModalSubtitle: 'Select date and enter workdays & OT hours',
         pastDateLabel: 'Select Date',
         pastDaysLabel: 'Workdays (e.g., 1, 0.5, 0)',
         pastOtLabel: 'OT Hours (e.g., 1, 1.5, 2)',
@@ -759,18 +994,17 @@
         btnCancel: 'Cancel',
         btnSave: 'Save',
         alertSelectDate: 'Please select a date.',
-        confirmOverwrite: (d) => `A record already exists for ${d}. Overwrite with new values? (OK = Overwrite / Cancel = Add to existing)`,
-        confirmDelete: (d) => `Are you sure you want to delete ${d}'s record?`,
-        confirmReset: (m, y) => `Are you sure you want to delete all records for ${y}-${String(m).padStart(2, '0')}?`,
-        toastSaved: '✅ Record saved',
-        toastUpdated: '✅ Record updated',
+        confirmOverwrite: (d) => `Record exists for ${d}. Overwrite? (OK = Overwrite / Cancel = Add)`,
+        confirmDelete: (d) => `Delete record for ${d}?`,
+        confirmReset: (m, y) => `Reset all records for ${y}-${String(m).padStart(2, '0')}?`,
+        toastSaved: '✅ Saved successfully',
+        toastUpdated: '✅ Updated successfully',
         toastDeleted: '🗑️ Record deleted',
-        toastReset: '🗑️ All records cleared',
+        toastReset: '🗑️ Month cleared',
         toastInstallHelp: 'Tap Browser Menu (⋮) and select "Install app" or "Add to Home screen".'
       }
     };
-
-    let currentLang = safeGetItem('appLang') || 'my';
+let currentLang = safeGetItem('appLang') || 'my';
     let editingDateKey = null;
 
     const now = new Date();
@@ -785,14 +1019,16 @@
       return `attendance_${y}_${m}`;
     }
 
+    function getRateStorageKey(y, m) {
+      return `rates_${y}_${m}`;
+    }
+
     function loadDataFor(y, m) {
       try {
         const raw = safeGetItem(getStorageKey(y, m));
         const parsed = raw ? JSON.parse(raw) : {};
         return (parsed && typeof parsed === 'object') ? parsed : {};
-      } catch (e) {
-        return {};
-      }
+      } catch (e) { return {}; }
     }
 
     function saveDataFor(y, m, dataObj) {
@@ -811,26 +1047,34 @@
       toast.textContent = msg;
       toast.classList.add('show');
       clearTimeout(toast._timer);
-      toast._timer = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 2200);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
     }
 
+    // Save rates both globally (default for new months) and per-month (so past months keep their exact rates!)
     function onRateInputChange() {
-      const daily = parseFloat(document.getElementById('dailyRateInput').value) || 0;
-      const ot = parseFloat(document.getElementById('otRateInput').value) || 0;
-      safeSetItem('salaryRates', JSON.stringify({ daily, ot }));
+      const rates = {
+        daily: parseFloat(document.getElementById('dailyRateInput').value) || 0,
+        ot: parseFloat(document.getElementById('otRateInput').value) || 0,
+        lunch: parseFloat(document.getElementById('lunchRateInput').value) || 0,
+        dinner: parseFloat(document.getElementById('dinnerRateInput').value) || 0,
+        diligence: parseFloat(document.getElementById('diligenceInput').value) || 0
+      };
+      safeSetItem('salaryRatesDefault', JSON.stringify(rates));
+      safeSetItem(getRateStorageKey(viewedYear, viewedMonth), JSON.stringify(rates));
       updateDisplay();
     }
 
-    function loadRates() {
+    function loadRatesForViewedMonth() {
       try {
-        const raw = safeGetItem('salaryRates');
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed.daily) document.getElementById('dailyRateInput').value = parsed.daily;
-          if (parsed.ot) document.getElementById('otRateInput').value = parsed.ot;
-        }
+        const monthRaw = safeGetItem(getRateStorageKey(viewedYear, viewedMonth));
+        const defaultRaw = safeGetItem('salaryRatesDefault') || safeGetItem('salaryRates');
+        const parsed = monthRaw ? JSON.parse(monthRaw) : (defaultRaw ? JSON.parse(defaultRaw) : {});
+
+        document.getElementById('dailyRateInput').value = parsed.daily || '';
+        document.getElementById('otRateInput').value = parsed.ot || '';
+        document.getElementById('lunchRateInput').value = parsed.lunch || '';
+        document.getElementById('dinnerRateInput').value = parsed.dinner || '';
+        document.getElementById('diligenceInput').value = parsed.diligence || '';
       } catch (e) {}
     }
 
@@ -841,11 +1085,15 @@
       const keys = safeGetAllKeys().filter(k => k.startsWith('attendance_'));
       const ymSet = new Set([`${currentYear}_${currentMonth}`, `${viewedYear}_${viewedMonth}`]);
 
+      // Also include past 12 months so users can easily browse any month/year
+      for (let i = 0; i < 12; i++) {
+        const d = new Date(currentYear, currentMonth - 1 - i, 1);
+        ymSet.add(`${d.getFullYear()}_${d.getMonth() + 1}`);
+      }
+
       keys.forEach(k => {
         const parts = k.split('_');
-        if (parts.length === 3) {
-          ymSet.add(`${parts[1]}_${parts[2]}`);
-        }
+        if (parts.length === 3) ymSet.add(`${parts[1]}_${parts[2]}`);
       });
 
       const sorted = Array.from(ymSet).sort((a, b) => {
@@ -859,20 +1107,27 @@
         const [y, m] = ym.split('_').map(Number);
         const opt = document.createElement('option');
         opt.value = ym;
-        opt.textContent = `${y}-${String(m).padStart(2, '0')}`;
-        if (y === viewedYear && m === viewedMonth) {
-          opt.selected = true;
-        }
+        opt.textContent = `${y} - ${String(m).padStart(2, '0')}`;
+        if (y === viewedYear && m === viewedMonth) opt.selected = true;
         select.appendChild(opt);
       });
     }
 
     function onMonthSelectChange() {
-      const select = document.getElementById('monthSelect');
-      const [y, m] = select.value.split('_').map(Number);
+      const [y, m] = document.getElementById('monthSelect').value.split('_').map(Number);
       viewedYear = y;
       viewedMonth = m;
       attendanceData = loadDataFor(viewedYear, viewedMonth);
+      loadRatesForViewedMonth();
+      updateDisplay();
+    }
+function changeMonthBy(delta) {
+      const d = new Date(viewedYear, viewedMonth - 1 + delta, 1);
+      viewedYear = d.getFullYear();
+      viewedMonth = d.getMonth() + 1;
+      attendanceData = loadDataFor(viewedYear, viewedMonth);
+      populateMonthDropdown();
+      loadRatesForViewedMonth();
       updateDisplay();
     }
 
@@ -881,20 +1136,17 @@
       viewedMonth = currentMonth;
       attendanceData = loadDataFor(viewedYear, viewedMonth);
       populateMonthDropdown();
+      loadRatesForViewedMonth();
       updateDisplay();
     }
 
     function logAttendance(daysToAdd, otToAdd) {
       if (viewedYear !== currentYear || viewedMonth !== currentMonth) {
-        viewedYear = currentYear;
-        viewedMonth = currentMonth;
-        attendanceData = loadDataFor(viewedYear, viewedMonth);
+        switchToCurrentMonth();
       }
-
       if (!attendanceData[todayKey]) {
         attendanceData[todayKey] = { days: 0, ot: 0 };
       }
-
       attendanceData[todayKey].days = Number((attendanceData[todayKey].days + daysToAdd).toFixed(2));
       attendanceData[todayKey].ot = Number((attendanceData[todayKey].ot + otToAdd).toFixed(2));
 
@@ -902,6 +1154,47 @@
       populateMonthDropdown();
       updateDisplay();
       showToast(translations[currentLang].toastSaved);
+    }
+
+    // Mini Calendar Renderer
+    function renderCalendar() {
+      const grid = document.getElementById('calendarGrid');
+      if (!grid) return;
+
+      const firstDayOfWeek = new Date(viewedYear, viewedMonth - 1, 1).getDay();
+      const daysInMonth = new Date(viewedYear, viewedMonth, 0).getDate();
+
+      let html = '';
+      for (let i = 0; i < firstDayOfWeek; i++) {
+        html += `<div class="cal-cell empty"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = `${viewedYear}-${String(viewedMonth).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const rec = attendanceData[dateStr];
+        const isToday = (dateStr === todayKey);
+        const hasWork = rec && (rec.days > 0 || rec.ot > 0);
+        const otBadge = (rec && rec.ot > 0) ? `<span class="cal-ot-tag">+${rec.ot}h</span>` : '';
+
+        html += `
+          <div class="cal-cell ${isToday ? 'today' : ''} ${hasWork ? 'has-work' : ''}" onclick="onCalendarCellClick('${dateStr}')">
+            <span>${day}</span>
+            ${otBadge}
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function onCalendarCellClick(dateStr) {
+      if (attendanceData[dateStr]) {
+        openEditModal(dateStr);
+      } else {
+        document.getElementById('pastDateInput').value = dateStr;
+        document.getElementById('pastDaysInput').value = 1;
+        document.getElementById('pastOtInput').value = 0;
+        document.getElementById('pastDateModal').classList.add('active');
+      }
     }
 
     function openPastDateModal() {
@@ -918,19 +1211,15 @@
     function savePastDate() {
       const t = translations[currentLang];
       const dateStr = document.getElementById('pastDateInput').value;
-      if (!dateStr) {
-        alert(t.alertSelectDate);
-        return;
-      }
+      if (!dateStr) { alert(t.alertSelectDate); return; }
+
       const daysVal = parseFloat(document.getElementById('pastDaysInput').value) || 0;
       const otVal = parseFloat(document.getElementById('pastOtInput').value) || 0;
-
       const [y, m] = dateStr.split('-').map(Number);
       const targetData = loadDataFor(y, m);
 
       if (targetData[dateStr]) {
-        const overwrite = confirm(t.confirmOverwrite(dateStr));
-        if (overwrite) {
+        if (confirm(t.confirmOverwrite(dateStr))) {
           targetData[dateStr] = { days: daysVal, ot: otVal };
         } else {
           targetData[dateStr].days = Number((targetData[dateStr].days + daysVal).toFixed(2));
@@ -947,6 +1236,7 @@
 
       closePastDateModal();
       populateMonthDropdown();
+      loadRatesForViewedMonth();
       updateDisplay();
       showToast(t.toastSaved);
     }
@@ -975,7 +1265,6 @@
       } else {
         attendanceData[editingDateKey] = { days: daysVal, ot: otVal };
       }
-
       saveDataFor(viewedYear, viewedMonth, attendanceData);
       closeEditModal();
       updateDisplay();
@@ -1004,7 +1293,44 @@
       updateDisplay();
       showToast(t.toastReset);
     }
-function updateDisplay() {
+
+    function getCalculatedTotals() {
+      let sumDays = 0;
+      let sumOT = 0;
+      let otDaysCount = 0;
+
+      const sortedDates = Object.keys(attendanceData).sort((a, b) => b.localeCompare(a));
+      sortedDates.forEach(date => {
+        const rec = attendanceData[date];
+        const d = Number(rec.days || 0);
+        const o = Number(rec.ot || 0);
+        sumDays += d;
+        sumOT += o;
+        if (o > 0) otDaysCount += 1;
+      });
+
+      const dailyRate = parseFloat(document.getElementById('dailyRateInput').value) || 0;
+      const otRate = parseFloat(document.getElementById('otRateInput').value) || 0;
+      const lunchRate = parseFloat(document.getElementById('lunchRateInput').value) || 0;
+      const dinnerRate = parseFloat(document.getElementById('dinnerRateInput').value) || 0;
+      const diligence = parseFloat(document.getElementById('diligenceInput').value) || 0;
+
+      const regPay = sumDays * dailyRate;
+      const otPay = sumOT * otRate;
+      const lunchPay = sumDays * lunchRate;
+      // Dinner allowance applies to OT days (or regular days if no OT days logged)
+      const dinnerDays = otDaysCount > 0 ? otDaysCount : sumDays;
+      const dinnerPay = dinnerDays * dinnerRate;
+      const totalPay = regPay + otPay + lunchPay + dinnerPay + diligence;
+
+      return {
+        sortedDates, sumDays, sumOT, otDaysCount, dinnerDays,
+        dailyRate, otRate, lunchRate, dinnerRate, diligence,
+        regPay, otPay, lunchPay, dinnerPay, totalPay
+      };
+    }
+
+    function updateDisplay() {
       const t = translations[currentLang];
       const isCurrent = (viewedYear === currentYear && viewedMonth === currentMonth);
 
@@ -1013,58 +1339,85 @@ function updateDisplay() {
       const noteEl = document.getElementById('viewingNote');
       if (isCurrent) {
         noteEl.classList.remove('active');
-        noteEl.textContent = '';
       } else {
         noteEl.classList.add('active');
         noteEl.textContent = t.viewingNote(viewedMonth, viewedYear, isCurrent);
       }
 
-      document.getElementById('summaryTitle').textContent = t.summaryTitle(viewedMonth, viewedYear, isCurrent);
+document.getElementById('summaryTitle').textContent = t.summaryTitle(viewedMonth, viewedYear, isCurrent);
 
-      let sumDays = 0;
-      let sumOT = 0;
+      const calc = getCalculatedTotals();
 
-      const sortedDates = Object.keys(attendanceData).sort((a, b) => b.localeCompare(a));
+      document.getElementById('totalDays').textContent = `${formatNumber(calc.sumDays)} ${t.dayUnit}`;
+      document.getElementById('totalOT').textContent = `${formatNumber(calc.sumOT)} ${t.hrUnit}`;
 
-      sortedDates.forEach(date => {
-        const rec = attendanceData[date];
-        sumDays += Number(rec.days || 0);
-        sumOT += Number(rec.ot || 0);
-      });
+      document.getElementById('regularPayVal').textContent = formatNumber(calc.regPay);
+      document.getElementById('otPayVal').textContent = formatNumber(calc.otPay);
+      document.getElementById('lunchPayVal').textContent = formatNumber(calc.lunchPay);
+      document.getElementById('dinnerPayVal').textContent = formatNumber(calc.dinnerPay);
+      document.getElementById('diligencePayVal').textContent = formatNumber(calc.diligence);
+      document.getElementById('totalPayVal').textContent = formatNumber(calc.totalPay);
 
-      document.getElementById('totalDays').textContent = `${formatNumber(sumDays)} ${t.dayUnit}`;
-      document.getElementById('totalOT').textContent = `${formatNumber(sumOT)} ${t.hrUnit}`;
+      renderCalendar();
 
-      // Salary calculation
-      const dailyRate = parseFloat(document.getElementById('dailyRateInput').value) || 0;
-      const otRate = parseFloat(document.getElementById('otRateInput').value) || 0;
-      const regPay = sumDays * dailyRate;
-      const otPay = sumOT * otRate;
-      const totalPay = regPay + otPay;
-
-      document.getElementById('regularPayVal').textContent = formatNumber(regPay);
-      document.getElementById('otPayVal').textContent = formatNumber(otPay);
-      document.getElementById('totalPayVal').textContent = formatNumber(totalPay);
-
-      // History list
       const historyList = document.getElementById('historyList');
-      if (sortedDates.length === 0) {
+      if (calc.sortedDates.length === 0) {
         historyList.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:13px; padding:16px 0;">${t.emptyHistory}</div>`;
       } else {
-        historyList.innerHTML = sortedDates.map(date => {
+        historyList.innerHTML = calc.sortedDates.map(date => {
           const rec = attendanceData[date];
           const dayBadge = rec.days > 0 ? `<span class="history-badge">${formatNumber(rec.days)} ${t.dayUnit}</span>` : '';
           const otBadge = rec.ot > 0 ? `<span class="history-badge" style="background:#dcfce7; color:#15803d;">OT ${formatNumber(rec.ot)} ${t.hrUnit}</span>` : '';
           return `
             <div class="history-item">
-              <div class="history-info">
-                <strong>${date}</strong> ${dayBadge} ${otBadge}
-              </div>
+              <div><strong>${date}</strong> ${dayBadge} ${otBadge}</div>
               <button type="button" class="btn-edit-item" onclick="openEditModal('${date}')">${t.editBtn}</button>
             </div>
           `;
         }).join('');
       }
+    }
+
+    // Export Monthly Pay Slip as PDF via Native Print Engine (0 KB overhead)
+    function exportPaySlipPDF() {
+      const calc = getCalculatedTotals();
+      const ymStr = `${viewedYear}-${String(viewedMonth).padStart(2, '0')}`;
+      document.getElementById('slipMonthText').textContent = `လစဉ်စာရင်း (Period): ${ymStr}`;
+      document.getElementById('slipPrintDate').textContent = `ထုတ်ယူသည့်ရက် (Date): ${todayKey}`;
+
+      document.getElementById('slipTableBody').innerHTML = `
+        <tr>
+          <td>ပုံမှန်အလုပ်ဆင်းရက် လုပ်အားခ (Regular Pay)</td>
+          <td>${formatNumber(calc.sumDays)} ရက် × ${formatNumber(calc.dailyRate)}</td>
+          <td class="num">${formatNumber(calc.regPay)}</td>
+        </tr>
+        <tr>
+          <td>OT အချိန်ပို လုပ်အားခ (Overtime Pay)</td>
+          <td>${formatNumber(calc.sumOT)} နာရီ × ${formatNumber(calc.otRate)}</td>
+          <td class="num">${formatNumber(calc.otPay)}</td>
+        </tr>
+        <tr>
+          <td>နေ့လည် ထမင်းစရိတ် (Lunch Allowance)</td>
+          <td>${formatNumber(calc.sumDays)} ရက် × ${formatNumber(calc.lunchRate)}</td>
+          <td class="num">${formatNumber(calc.lunchPay)}</td>
+        </tr>
+        <tr>
+          <td>ညနေ ထမင်းစရိတ်/မုန့်ဖိုး (Dinner Allowance)</td>
+          <td>${formatNumber(calc.dinnerDays)} ရက် × ${formatNumber(calc.dinnerRate)}</td>
+          <td class="num">${formatNumber(calc.dinnerPay)}</td>
+        </tr>
+        <tr>
+          <td>ရက်မှန်ကြေး (Diligence Bonus)</td>
+          <td>လစဉ်ခံစားခွင့်</td>
+          <td class="num">${formatNumber(calc.diligence)}</td>
+        </tr>
+        <tr class="slip-total-row">
+          <td colspan="2">စုစုပေါင်း ရရှိမည့်ငွေ (NET TOTAL SALARY)</td>
+          <td class="num">${formatNumber(calc.totalPay)}</td>
+        </tr>
+      `;
+
+      window.print();
     }
 
     function setLanguage(lang) {
@@ -1075,11 +1428,7 @@ function updateDisplay() {
       document.getElementById('btnLangEn').classList.toggle('active', lang === 'en');
 
       const t = translations[lang];
-      document.getElementById('langLabel').textContent = t.langLabel;
       document.getElementById('installBtnText').textContent = t.installBtn;
-      document.getElementById('tutorialTitle').textContent = t.tutorialTitle;
-      document.getElementById('tutorialSub').textContent = t.tutorialSub;
-      document.getElementById('telegramBtn').textContent = t.telegramBtn;
       document.getElementById('btnRegular').textContent = t.btnRegular;
       document.getElementById('otSectionTitle').textContent = t.otSection;
 
@@ -1094,16 +1443,33 @@ function updateDisplay() {
       document.getElementById('btnOt5').textContent = t.otButtons['5'];
 
       document.getElementById('btnCurrentMonth').textContent = t.currentMonthBtn;
+      document.getElementById('calWeekdays').innerHTML = t.weekdays.map(w => `<div>${w}</div>`).join('');
+      document.getElementById('legWork').textContent = t.legWork;
+      document.getElementById('legOt').textContent = t.legOt;
+
       document.getElementById('daysLabel').textContent = t.daysLabel;
       document.getElementById('otLabel').textContent = t.otLabel;
       document.getElementById('salaryTitle').textContent = t.salaryTitle;
+      document.getElementById('baseRateGroupLabel').textContent = t.baseRateGroupLabel;
       document.getElementById('dailyRateLabel').textContent = t.dailyRateLabel;
       document.getElementById('otRateLabel').textContent = t.otRateLabel;
+      document.getElementById('welfareGroupLabel').textContent = t.welfareGroupLabel;
+      document.getElementById('lunchRateLabel').textContent = t.lunchRateLabel;
+      document.getElementById('dinnerRateLabel').textContent = t.dinnerRateLabel;
+      document.getElementById('diligenceLabel').textContent = t.diligenceLabel;
+
       document.getElementById('regularPayLabel').textContent = t.regularPayLabel;
       document.getElementById('otPayLabel').textContent = t.otPayLabel;
+      document.getElementById('lunchPayLabel').textContent = t.lunchPayLabel;
+      document.getElementById('dinnerPayLabel').textContent = t.dinnerPayLabel;
+      document.getElementById('diligencePayLabel').textContent = t.diligencePayLabel;
       document.getElementById('totalPayLabel').textContent = t.totalPayLabel;
+      document.getElementById('btnPdfText').textContent = t.btnPdfText;
+
       document.getElementById('historyTitle').textContent = t.historyTitle;
       document.getElementById('btnAddPast').textContent = t.btnAddPast;
+      document.getElementById('tutorialTitle').textContent = t.tutorialTitle;
+      document.getElementById('telegramBtn').textContent = t.telegramBtn;
       document.getElementById('btnReset').textContent = t.btnReset;
 
       document.getElementById('pastModalTitle').textContent = t.pastModalTitle;
@@ -1123,22 +1489,17 @@ function updateDisplay() {
 
       updateDisplay();
     }
-   // PWA Install Prompt Handling
+
+    // PWA Install & Service Worker
     let deferredPrompt = null;
     const installBtn = document.getElementById('btnInstall');
-
-    // Show install button if not already installed as standalone app
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    if (!isStandalone && installBtn) {
-      installBtn.classList.add('show');
-    }
+    if (!isStandalone && installBtn) installBtn.classList.add('show');
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      if (installBtn) {
-        installBtn.classList.add('show');
-      }
+      if (installBtn) installBtn.classList.add('show');
     });
 
     async function installPWA() {
@@ -1159,16 +1520,15 @@ function updateDisplay() {
       if (installBtn) installBtn.classList.remove('show');
     });
 
-    // Register Service Worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
 
-    // Initialize App
-    loadRates();
+    // Boot App
     populateMonthDropdown();
+    loadRatesForViewedMonth();
     setLanguage(currentLang);
   </script>
 </body>
