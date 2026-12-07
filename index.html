@@ -194,7 +194,7 @@
       font-size: 13px;
       font-weight: 800;
     }
-       .holiday-select {
+    .holiday-select {
       padding: 6px 8px;
       border-radius: 8px;
       border: 1.5px solid #fecaca;
@@ -347,8 +347,7 @@
       border-radius: 50%;
       margin-right: 3px;
     }
-
-    /* SUMMARY & SALARY BOX */
+        /* SUMMARY & SALARY BOX */
     .summary-box {
       background: #f8fafc;
       border: 1px solid var(--border);
@@ -392,21 +391,15 @@
       gap: 8px;
       margin-bottom: 8px;
     }
-    .rate-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
     .rate-field label {
       display: block;
       font-size: 11px;
       font-weight: 700;
       color: #334155;
       margin-bottom: 3px;
-      line-height: 1.2;
+      line-height: 1.25;
     }
-    .rate-field input {
+    .rate-field input, .rate-field select {
       width: 100%;
       padding: 8px;
       border: 1.5px solid #cbd5e1;
@@ -416,9 +409,25 @@
       color: var(--text);
       background: #ffffff;
     }
-    .rate-field input:focus {
+    .rate-field input:focus, .rate-field select:focus {
       outline: none;
       border-color: var(--success);
+    }
+
+    .transport-row {
+      display: flex;
+      gap: 5px;
+      align-items: stretch;
+    }
+    .transport-row input {
+      flex: 1.15;
+      min-width: 0;
+    }
+    .transport-row select {
+      flex: 0.95;
+      min-width: 0;
+      font-size: 11px;
+      padding: 6px 4px;
     }
 
     .salary-breakdown {
@@ -447,7 +456,8 @@
       font-weight: 800;
       color: var(--success-dark);
     }
-   .btn-pdf {
+
+    .btn-pdf {
       width: 100%;
       margin-top: 12px;
       padding: 13px;
@@ -607,7 +617,6 @@
     .btn-save { background: var(--primary); color: white; }
     .btn-cancel { background: #f1f5f9; color: #475569; }
     .btn-delete { background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3; }
-
     /* Toast */
     .toast {
       position: fixed;
@@ -756,7 +765,8 @@
         <span><i class="legend-dot" style="background:#dc2626;"></i><span id="legHoliday">ရုံးပိတ်ရက်</span></span>
       </div>
     </div>
-   <!-- SUMMARY & SALARY + WELFARE CALCULATOR -->
+
+    <!-- SUMMARY & SALARY + WELFARE CALCULATOR -->
     <div class="summary-box">
       <div class="section-title" id="summaryTitle">ဒီလ စုစုပေါင်း စာရင်း</div>
       <div class="summary-row">
@@ -785,9 +795,9 @@
           </div>
         </div>
 
-        <!-- Sawatdikan / Allowances -->
-        <div class="sub-group-label" id="welfareGroupLabel">၂။ စဝါတီကန်ကြေး (ထမင်းစရိတ် / ရက်မှန်ကြေး)</div>
-        <div class="rate-grid-3">
+        <!-- Sawatdikan / Allowances (2x2 Grid including Car Fare) -->
+        <div class="sub-group-label" id="welfareGroupLabel">၂။ စဝါတီကန်ကြေး (ထမင်းစရိတ် / ရက်မှန်ကြေး / ကားခ)</div>
+        <div class="rate-grid">
           <div class="rate-field">
             <label for="lunchRateInput" id="lunchRateLabel">နေ့လည် ထမင်းစရိတ် (၁ရက်)</label>
             <input type="number" id="lunchRateInput" min="0" step="any" placeholder="0" oninput="onRateInputChange()" onchange="onRateInputChange()" onkeyup="onRateInputChange()" />
@@ -799,6 +809,16 @@
           <div class="rate-field">
             <label for="diligenceInput" id="diligenceLabel">ရက်မှန်ကြေး (လစဉ်)</label>
             <input type="number" id="diligenceInput" min="0" step="any" placeholder="0" oninput="onRateInputChange()" onchange="onRateInputChange()" onkeyup="onRateInputChange()" />
+          </div>
+          <div class="rate-field">
+            <label for="transportInput" id="transportLabel">🚌 ကားခ (Car Fare)</label>
+            <div class="transport-row">
+              <input type="number" id="transportInput" min="0" step="any" placeholder="0" oninput="onRateInputChange()" onchange="onRateInputChange()" onkeyup="onRateInputChange()" />
+              <select id="transportTypeSelect" onchange="onRateInputChange()">
+                <option value="daily">/၁ရက်</option>
+                <option value="monthly">/လစဉ်</option>
+              </select>
+            </div>
           </div>
         </div>
 
@@ -827,6 +847,10 @@
           <div class="salary-row">
             <span id="diligencePayLabel">ရက်မှန်ကြေး</span>
             <strong id="diligencePayVal">0</strong>
+          </div>
+          <div class="salary-row">
+            <span id="transportPayLabel">ကားခ စုစုပေါင်း</span>
+            <strong id="transportPayVal">0</strong>
           </div>
           <div class="salary-row">
             <strong id="totalPayLabel" style="color: #166534; font-size: 14.5px;">စုစုပေါင်း ရရှိမည့်ငွေ</strong>
@@ -911,7 +935,6 @@
       </div>
     </div>
   </div>
-
   <!-- Toast -->
   <div class="toast" id="toastMsg"></div>
 
@@ -968,7 +991,7 @@
       return Array.from(keys);
     }
 
-    // Public Holidays Database (Recurring MM-DD + Specific Year Dates for TH & MM)
+    // Public Holidays Database (TH & MM)
     const publicHolidays = {
       TH: {
         fixed: {
@@ -1064,16 +1087,20 @@
         baseRateGroupLabel: '၁။ အခြေခံ လုပ်အားခ နှုန်းထားများ',
         dailyRateLabel: 'နေ့စား ၁ ရက် လုပ်အားခ',
         otRateLabel: 'OT ၁ နာရီ လုပ်အားခ',
-        welfareGroupLabel: '၂။ စဝါတီကန်ကြေး (ထမင်းစရိတ် / ရက်မှန်ကြေး)',
+        welfareGroupLabel: '၂။ စဝါတီကန်ကြေး (ထမင်းစရိတ် / ရက်မှန်ကြေး / ကားခ)',
         lunchRateLabel: 'နေ့လည် ထမင်းစရိတ် (၁ရက်)',
         dinnerRateLabel: 'ညနေ မုန့်ဖိုး/ထမင်း (၁ရက်)',
         diligenceLabel: 'ရက်မှန်ကြေး (လစဉ်)',
+        transportLabel: '🚌 ကားခ (Car Fare)',
+        transportDailyOpt: '/၁ရက်',
+        transportMonthlyOpt: '/လစဉ်',
         regularPayLabel: 'ပုံမှန်ရက် လုပ်အားခ',
         customPayLabel: 'သီးသန့်ပြင်ထားသော နေ့စားခ (75% စသည်)',
         otPayLabel: 'OT အချိန်ပို လုပ်အားခ',
         lunchPayLabel: 'နေ့လည် ထမင်းစရိတ် စုစုပေါင်း',
         dinnerPayLabel: 'ညနေ ထမင်းစရိတ်/မုန့်ဖိုး စုစုပေါင်း',
         diligencePayLabel: 'ရက်မှန်ကြေး',
+        transportPayLabel: 'ကားခ စုစုပေါင်း',
         totalPayLabel: 'စုစုပေါင်း ရရှိမည့်ငွေ',
         btnPdfText: 'လကုန်စာရင်းချုပ် PDF စလစ် ထုတ်မည်',
         historyTitle: 'ရက်အလိုက် မှတ်တမ်းများ',
@@ -1124,7 +1151,7 @@
           '4': '+ 4 hrs',
           '5': '+ 5 hrs'
         },
-currentMonthBtn: 'Today',
+        currentMonthBtn: 'Today',
         legWork: 'Worked',
         legCustom: 'Custom Day Pay (75%)',
         legHoliday: 'Public Holiday',
@@ -1142,12 +1169,16 @@ currentMonthBtn: 'Today',
         lunchRateLabel: 'Lunch Allowance (/Day)',
         dinnerRateLabel: 'Dinner/Snack (/Day)',
         diligenceLabel: 'Diligence Bonus (/Mo)',
+        transportLabel: '🚌 Car Fare / Transport',
+        transportDailyOpt: '/Day',
+        transportMonthlyOpt: '/Month',
         regularPayLabel: 'Regular Work Pay',
         customPayLabel: 'Custom Single-Day Pay (75% etc.)',
         otPayLabel: 'OT Overtime Pay',
         lunchPayLabel: 'Total Lunch Allowance',
         dinnerPayLabel: 'Total Dinner Allowance',
         diligencePayLabel: 'Diligence Bonus',
+        transportPayLabel: 'Total Car Fare',
         totalPayLabel: 'Net Total Salary',
         btnPdfText: 'Export Monthly Pay Slip (PDF)',
         historyTitle: 'Daily Records',
@@ -1183,7 +1214,6 @@ currentMonthBtn: 'Today',
         toastInstallHelp: 'Tap Browser Menu (⋮) and select "Install app" or "Add to Home screen".'
       }
     };
-
     let currentLang = safeGetItem('appLang') || 'my';
     let editingDateKey = null;
 
@@ -1237,7 +1267,9 @@ currentMonthBtn: 'Today',
         ot: parseFloat(document.getElementById('otRateInput').value) || 0,
         lunch: parseFloat(document.getElementById('lunchRateInput').value) || 0,
         dinner: parseFloat(document.getElementById('dinnerRateInput').value) || 0,
-        diligence: parseFloat(document.getElementById('diligenceInput').value) || 0
+        diligence: parseFloat(document.getElementById('diligenceInput').value) || 0,
+        transport: parseFloat(document.getElementById('transportInput').value) || 0,
+        transportType: document.getElementById('transportTypeSelect').value || 'daily'
       };
       safeSetItem('salaryRatesDefault', JSON.stringify(rates));
       safeSetItem(getRateStorageKey(viewedYear, viewedMonth), JSON.stringify(rates));
@@ -1255,6 +1287,8 @@ currentMonthBtn: 'Today',
         document.getElementById('lunchRateInput').value = parsed.lunch ? parsed.lunch : '';
         document.getElementById('dinnerRateInput').value = parsed.dinner ? parsed.dinner : '';
         document.getElementById('diligenceInput').value = parsed.diligence ? parsed.diligence : '';
+        document.getElementById('transportInput').value = parsed.transport ? parsed.transport : '';
+        document.getElementById('transportTypeSelect').value = parsed.transportType || 'daily';
       } catch (e) {}
     }
 
@@ -1335,7 +1369,8 @@ currentMonthBtn: 'Today',
       updateDisplay();
       showToast(translations[currentLang].toastSaved);
     }
-    // Wall-Calendar Renderer with Holidays & Custom Single-Day Pay
+
+    // Wall-Calendar Renderer
     function renderCalendar() {
       const grid = document.getElementById('calendarGrid');
       if (!grid) return;
@@ -1399,7 +1434,7 @@ currentMonthBtn: 'Today',
       }
     }
 
-    function openPastDateModal() {
+function openPastDateModal() {
       document.getElementById('pastDateInput').value = todayKey;
       document.getElementById('pastDaysInput').value = 1;
       document.getElementById('pastOtInput').value = 0;
@@ -1517,7 +1552,6 @@ currentMonthBtn: 'Today',
       let customWageTotal = 0;
       let customDaysCount = 0;
       let sumOT = 0;
-      let otDaysCount = 0;
 
       const sortedDates = Object.keys(attendanceData).sort((a, b) => b.localeCompare(a));
       sortedDates.forEach(date => {
@@ -1528,7 +1562,6 @@ currentMonthBtn: 'Today',
 
         totalWorkDaysDisplay += d;
         sumOT += o;
-        if (o > 0) otDaysCount += 1;
 
         if (hasCustom) {
           customWageTotal += Number(rec.customWage || 0);
@@ -1538,18 +1571,25 @@ currentMonthBtn: 'Today',
         }
       });
 
+      const activeWorkDays = standardDaysCount + customDaysCount;
+
       const dailyRate = parseFloat(document.getElementById('dailyRateInput').value) || 0;
       const otRate = parseFloat(document.getElementById('otRateInput').value) || 0;
       const lunchRate = parseFloat(document.getElementById('lunchRateInput').value) || 0;
       const dinnerRate = parseFloat(document.getElementById('dinnerRateInput').value) || 0;
       const diligence = parseFloat(document.getElementById('diligenceInput').value) || 0;
+      const transportRate = parseFloat(document.getElementById('transportInput').value) || 0;
+      const transportType = document.getElementById('transportTypeSelect').value || 'daily';
 
       const regPay = standardDaysCount * dailyRate;
       const otPay = sumOT * otRate;
       const lunchPay = standardDaysCount * lunchRate;
-      const dinnerDays = otDaysCount > 0 ? otDaysCount : standardDaysCount;
+      // Fixed: Dinner allowance calculates across total worked days (standard + custom days) rather than only OT days
+      const dinnerDays = activeWorkDays;
       const dinnerPay = dinnerDays * dinnerRate;
-      const totalPay = regPay + customWageTotal + otPay + lunchPay + dinnerPay + diligence;
+      const transportDays = activeWorkDays;
+      const transportPay = transportType === 'daily' ? (transportDays * transportRate) : transportRate;
+      const totalPay = regPay + customWageTotal + otPay + lunchPay + dinnerPay + diligence + transportPay;
 
       return {
         sortedDates,
@@ -1557,18 +1597,22 @@ currentMonthBtn: 'Today',
         standardDaysCount,
         customDaysCount,
         customWageTotal,
+        activeWorkDays,
         sumOT,
-        otDaysCount,
         dinnerDays,
+        transportDays,
         dailyRate,
         otRate,
         lunchRate,
         dinnerRate,
         diligence,
+        transportRate,
+        transportType,
         regPay,
         otPay,
         lunchPay,
         dinnerPay,
+        transportPay,
         totalPay
       };
     }
@@ -1604,16 +1648,17 @@ currentMonthBtn: 'Today',
         customRow.style.display = 'none';
       }
 
-      // Show OT calculated value clearly (and if OT hours = 0 but rate > 0, show "0 (နှုန်း: 75)" so user sees rate is active)
-      if (calc.sumOT === 0 && calc.otRate > 0) {
+      if (calc.sumOT > 0 && calc.otRate > 0) {
+        document.getElementById('otPayVal').textContent = `${formatNumber(calc.otPay)} (${formatNumber(calc.sumOT)}h × ${formatNumber(calc.otRate)})`;
+      } else if (calc.sumOT === 0 && calc.otRate > 0) {
         document.getElementById('otPayVal').textContent = `0 (${formatNumber(calc.otRate)}/hr)`;
       } else {
         document.getElementById('otPayVal').textContent = formatNumber(calc.otPay);
       }
-
-      document.getElementById('lunchPayVal').textContent = formatNumber(calc.lunchPay);
+document.getElementById('lunchPayVal').textContent = formatNumber(calc.lunchPay);
       document.getElementById('dinnerPayVal').textContent = formatNumber(calc.dinnerPay);
       document.getElementById('diligencePayVal').textContent = formatNumber(calc.diligence);
+      document.getElementById('transportPayVal').textContent = formatNumber(calc.transportPay);
       document.getElementById('totalPayVal').textContent = formatNumber(calc.totalPay);
 
       renderCalendar();
@@ -1652,6 +1697,10 @@ currentMonthBtn: 'Today',
         </tr>
       ` : '';
 
+      const transportDesc = calc.transportType === 'daily'
+        ? `${formatNumber(calc.transportDays)} ရက် × ${formatNumber(calc.transportRate)}`
+        : `လစဉ်နှုန်းထား`;
+
       document.getElementById('slipTableBody').innerHTML = `
         <tr>
           <td>ပုံမှန်အလုပ်ဆင်းရက် လုပ်အားခ (Regular Pay)</td>
@@ -1679,12 +1728,18 @@ currentMonthBtn: 'Today',
           <td>လစဉ်ခံစားခွင့်</td>
           <td class="num">${formatNumber(calc.diligence)}</td>
         </tr>
+        <tr>
+          <td>ကားခ (Car Fare / Transport)</td>
+          <td>${transportDesc}</td>
+          <td class="num">${formatNumber(calc.transportPay)}</td>
+        </tr>
         <tr class="slip-total-row">
           <td colspan="2">စုစုပေါင်း ရရှိမည့်ငွေ (NET TOTAL SALARY)</td>
           <td class="num">${formatNumber(calc.totalPay)}</td>
         </tr>
       `;
-            window.print();
+
+      window.print();
     }
 
     function setLanguage(lang) {
@@ -1724,6 +1779,11 @@ currentMonthBtn: 'Today',
       document.getElementById('lunchRateLabel').textContent = t.lunchRateLabel;
       document.getElementById('dinnerRateLabel').textContent = t.dinnerRateLabel;
       document.getElementById('diligenceLabel').textContent = t.diligenceLabel;
+      document.getElementById('transportLabel').textContent = t.transportLabel;
+
+      const tSelect = document.getElementById('transportTypeSelect');
+      tSelect.options[0].text = t.transportDailyOpt;
+      tSelect.options[1].text = t.transportMonthlyOpt;
 
       document.getElementById('regularPayLabel').textContent = t.regularPayLabel;
       document.getElementById('customPayLabel').textContent = t.customPayLabel;
@@ -1731,6 +1791,7 @@ currentMonthBtn: 'Today',
       document.getElementById('lunchPayLabel').textContent = t.lunchPayLabel;
       document.getElementById('dinnerPayLabel').textContent = t.dinnerPayLabel;
       document.getElementById('diligencePayLabel').textContent = t.diligencePayLabel;
+      document.getElementById('transportPayLabel').textContent = t.transportPayLabel;
       document.getElementById('totalPayLabel').textContent = t.totalPayLabel;
       document.getElementById('btnPdfText').textContent = t.btnPdfText;
 
@@ -1807,6 +1868,7 @@ currentMonthBtn: 'Today',
   </script>
 </body>
 </html>
+
 
 
 
